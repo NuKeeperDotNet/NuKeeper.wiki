@@ -14,9 +14,7 @@ Update NuKeeper with:
 
 `dotnet tool update --global NuKeeper`
 
-## Examples of using NuKeeper
-
-### Inspect mode
+## Using NuKeeper in Inspect mode
 
 Use inspect mode to show updates that can be applied to a solution.
 
