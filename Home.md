@@ -1,4 +1,81 @@
-Welcome to the NuKeeper wiki!
+# NuKeeper
 
 * [Getting Started](Getting-Started)
 * [Configuration](Configuration)
+
+
+[![Build Status](https://travis-ci.org/NuKeeperDotNet/NuKeeper.svg?branch=master)](https://travis-ci.org/NuKeeperDotNet/NuKeeper/)
+[![Gitter](https://img.shields.io/gitter/room/NuKeeperDotNet/Lobby.js.svg?maxAge=2592000)](https://gitter.im/NuKeeperDotNet/Lobby)
+
+[On NuGet](https://www.nuget.org/packages/NuKeeper/).
+`dotnet tool install --global NuKeeper`
+
+
+Automagically generate pull requests to update NuGet packages in .NET projects.
+
+## Why
+
+Because .Net developers are bad at applying NuGet package updates. To increase visibility of package updates, and decrease cycle time.
+
+Why do we deploy code changes frequently but seldom update NuGet packages? In [Continuous delivery](https://en.wikipedia.org/wiki/Continuous_delivery), we know that there is a vicious cycle of "deploys are infrequent and contain lots of changes, therefore deploys are hard and dangerous, therefore deploys are infrequent and contain lots of changes" and a virtuous cycle of "deploys are frequent and contain incremental changes, therefore deploys are easy and low risk, therefore deploys are frequent and contain incremental changes" and so we work hard to move into the second cycle, and afterwards, life is easier.
+
+But NuGet package updates are a form of change that should be deployed, and we likewise want to change the cycle from "NuGet package updates are infrequent and contain lots of package changes, therefore NuGet package updates are hard and dangerous..." to "NuGet package updates are frequent and contain small changes, therefore NuGet package updates are easy and routine...".
+
+## What
+
+Automate the routine task of discovering and applying NuGet package updates.
+
+**NuKeeper** will compare the NuGet packages used in your solution to the latest versions available on [Nuget.org](https://www.nuget.org), and make PRs containing updates.
+
+## How
+
+NuKeeper is written in .Net core, using HTTP APIs and command-line tools.
+
+Libraries:
+ * [LibGit2Sharp](https://www.nuget.org/packages/LibGit2Sharp) for git automation
+ * [Octokit](https://www.nuget.org/packages/Octokit/) for GitHub automation
+ * [NuGet.Protocol.Core.v3](https://www.nuget.org/packages/NuGet.Protocol.Core.v3/) for nuget api queries
+
+Command lines called: `nuget.exe` and/or `dotnet`.
+
+NuKeeper can operate on Visual Studio 2017 style projects in cross-platform .NET Core with `<PackageReference>` data in the `.csproj` file, and on Visual Studio 2015 style projects with a package data in `packages.config` file.
+
+NuKeeper will also work in `.vbproj` files.
+
+NuKeeper will invoke `dotnet` or `NuGet.exe` as needed to update packages. NuKeeper can run on both Windows or Linux. However since `NuGet.exe` runs only on Windows, Visual Studio 2015 style, windows-only projects can only be worked with on Windows. The fix to this is to update these projects to the new `<PackageReference>` style, so that they can be worked with using `dotnet` instead of `NuGet.exe`.
+
+
+## When to use NuKeeper
+
+If the project is a library that itself produces a NuGet package, it is usually best not to update it aggressively without cause. Consider carefully whether you want to force your users to also update entire dependency chains.
+
+e.g. if `MyFancyLib` depends upon `Newtonsoft.Json` version `9.0.1` then an application that depends upon `MyFancyLib` can use `Newtonsoft.Json` version `9.0.1` _or a later version_. Updating the reference in `MyFancyLib` to `Newtonsoft.Json` version `10.0.3` takes away some flexibility in the application using `MyFancyLib`.
+[It might even cause problems](https://github.com/Azure/azure-sdk-for-net/issues/3003).
+
+Libraries should, however, update their packages when there is a breaking change in the features that they use or another compelling reason. e.g. If `MyFancyLib` uses `Newtonsoft.Json` version `8.0.1`, but since it only calls `JsonConvert.DeserializeObject<>` many versions of `Newtonsoft.Json` can be used.
+But now I am converting `MyFancyLib` to NetStandard for use in .NET Core. The lowest version of `Newtonsoft.Json` that supports this is `9.0.1`, so we use that.
+Although there are later versions of `Newtonsoft.Json`, this gives `MyFancyLib` what it needs and allows clients the most choice within the constraint of supporting NetStandard. Another compelling reason to update a dependency would be if there is a bug fix that impacts the working of `MyFancyLib`, so users of `MyFancyLib` really should apply it.
+
+In an end-product deployable application, frequent updating of packages is a better tactic.
+Supported by comprehensive automated testing, regular updates will keep your application up to date with security fixes and prevent it from relying on potentially outdated libraries.
+
+This is an application of [Postel's Law](https://en.wikipedia.org/wiki/Robustness_principle): Packages should be liberal in the range of package versions that they can accept, and applications should be strict about using up to date packages when they run.
+
+It is similar to [this rule of preferring to use a parameter of a base type or interface](https://docs.microsoft.com/en-us/visualstudio/code-quality/ca1011-consider-passing-base-types-as-parameters) as it allows wider use.
+
+## Limitations and warnings
+
+NuKeeper works with GitHub and git, no other source control systems are supported. You can however use the public `github.com`, or an internal hosted GitHub instance by specifying its location with the `-api` option.
+
+You will need the command line version of `dotnet` installed.
+
+NuKeeper runs on both Windows and linux. However on Linux, only .NET core project updates are supported. This is due to the older `.csproj` and `packages.config` file format using the `nuget.exe` tool, which is windows only.
+
+For projects using `packages.config`, `NuGet.exe` no longer runs `install.ps1` and `uninstall.ps1` scripts from command line.
+Those are still executed from Visual Studio, resulting in different behaviour for packages relying on this functionality.
+An example of this is [StyleCop.Analyzers](https://www.nuget.org/packages/StyleCop.Analyzers/) which will not update the `<Analyzers>` node in the project file.
+
+
+### Footnote
+
+Inspired by [Greenkeeper](https://greenkeeper.io/).
