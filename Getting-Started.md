@@ -1,6 +1,4 @@
-# Getting Started With NuKeeper
-
-A guide focussed on examples, from simple on upwards.
+Getting Started With NuKeeper, a guide focussed on examples, from simple on upwards.
 
 ## Getting NuKeeper
 
