@@ -92,6 +92,14 @@ I am living on the edge, I will take updates as soon as they are available.
 NuKeeper mode=update age=0
 ````
 
+### Custom NuGet feeds
+
+If you have an internal NugGet package feed, then you can specify a list of NuGet sources on the command line. e.g. 
+```` 
+NuKeeper mode=update sources=https://api.nuget.org/v3/index.json;http://packages.mycompany.com/nugetfeed
+````
+
+If you override this, you can chose to include the public `api.nuget.org` feed or not. You may not need to, if your internal feed proxies the public feed.
 
 ## Repository mode
 
@@ -118,12 +126,6 @@ set NuKeeper_github_token=mygithubtoken
 ### Custom GitHub API server
 
 If you have a a different GitHub server, e.g. one hosted inside your organisation, you need to find out where its API root URL is. You can specify it to Nukeeper with e.g. `api=https://github.mycompany.com/api/v3`. The default is the public API at `https://api.github.com`
-
-### Custom NuGet feeds
-
-If you have an internal NugGet package feed, then you can specify a list of NuGet sources on the command line. e.g. `sources=https://api.nuget.org/v3/index.json;http://packages.mycompany.com/nugetfeed`
-
-If you override this, you can chose to include the public `api.nuget.org` feed or not. You may not need to, if your internal feed proxies this.
 
 ### Options for controlling pull requests
 
