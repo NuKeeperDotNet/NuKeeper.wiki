@@ -1,22 +1,8 @@
-## Usage
+This page details all modes and configuration options in NuKeeper.
 
-### Repository mode
+# Modes
 
-In Repository Mode **NuKeeper** will perform version checks and generate PRs for a single repository. From within the **NuKeeper** folder, point it at the https url of a GitHub repository, like this:
-
-```
-$ dotnet run mode=repository t=<GitToken> github_repository_uri=<RepoUrl>
-```
-
-### Organisation mode
-
-In Organisation Mode **NuKeeper** will perform the checks and generate PRs for all repositories in the specified organisation that the provided `GitToken` has access to.
-
-```
-$ dotnet run mode=organisation t=<GitToken> github_organisation_name=<OrgName>
-```
-
-### Inspect mode
+## Inspect mode
 
 Inspect mode is used to look at files already present on a file system and report possible updates, without any git or GitHub interaction, or changes made locally. A git token is not needed.
 
@@ -26,12 +12,29 @@ The `dir` option can be used to specify the folder to inspect, otherwise the cur
 $ dotnet run mode=inspect dir=c:\code\MyProject
 ```
 
-### Update mode
+## Update mode
 
-Update mode is used to look at files already present on a file system and apply an update locally, without any git or GitHub interaction. A git token is not needed.
+Update mode is used to look at files already present on a file system and apply an update locally, without any git or GitHub interaction. A git token is not needed. Only one update is applied per run.
 
+## Repository mode
 
-### Environment Variables
+In Repository Mode **NuKeeper** will perform version checks and generate pull requests for a single repository. From within the **NuKeeper** folder, point it at the https url of a GitHub repository, like this:
+
+```
+$ dotnet run mode=repository t=<GitToken> github_repository_uri=<RepoUrl>
+```
+
+## Organisation mode
+
+In Organisation Mode **NuKeeper** will perform the checks and generate PRs for all repositories in the specified organisation that the provided `GitToken` has access to.
+
+```
+$ dotnet run mode=organisation t=<GitToken> github_organisation_name=<OrgName>
+```
+
+# Configuring NuKeeper
+
+## Environment Variables
 
 | Name                             | Required?                       | Overridable via CLI? |
 |----------------------------------|---------------------------------|----------------------|
@@ -41,7 +44,7 @@ Update mode is used to look at files already present on a file system and apply 
 
  If you have just created the environment variables, remember to restart your terminal and IDE before proceeding.
 
-### Config Json
+## Config Json
 
 | Name                             | Required          | Overridable via CLI? | Default                             |
 |----------------------------------|-------------------|----------------------|-------------------------------------|
@@ -79,7 +82,7 @@ where the unit is one of `h` for hour, `d` for days, `w` for weeks. A zero with 
 Examples: `0` = zero, `12h` = 12 hours, `3d` = 3 days, `2w` = two weeks.
  * *labels* Semicolon-separated list of labels to apply to GitHub pull requests.
 
-### Command-line arguments
+## Command-line arguments
 
 | Name                             | Required                   |
 |----------------------------------|----------------------------|
@@ -118,7 +121,7 @@ Examples: `0` = zero, `12h` = 12 hours, `3d` = 3 days, `2w` = two weeks.
  * *labels* Overrides `github_labels` in `config.json`.
 
 
-## Branches, forks and pull requests
+# Branches, forks and pull requests
 
 Nukeeper needs a repository that it can pull a copy of the code from, and a repository that it can push a new branch to. These might or might not be the same repository.
 
@@ -150,4 +153,3 @@ If NuKeeper does not find a repository to push to, it will fail to process the u
 Public open-source projects on `github.com` that allow PRs from any outside user are very unlikely to allow that outsider to push to the project's repository, and so this case usually uses the fork workflow. Contributing to an open-source project starts with forking the repo to your own GitHub account.
 
 Some organisations use the single-repository workflow, with all team members allowed to push to the shared repository. This is simpler in most ways.
-
