@@ -178,4 +178,4 @@ NuKeeper mode=org org=myteam
 
 ---
 
-For all possible options and modes, see [Configuration](https://github.com/NuKeeperDotNet/NuKeeper/wiki/Configuration)
+For all possible options and modes, see [Configuration](Configuration)
