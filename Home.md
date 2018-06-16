@@ -1,3 +1,3 @@
 Welcome to the NuKeeper wiki!
 
-[Getting Started](Getting_Started)
+[Getting Started](Getting-Started)
