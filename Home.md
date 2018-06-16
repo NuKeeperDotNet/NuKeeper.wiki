@@ -1,13 +1,14 @@
 Automagically update NuGet packages in .NET projects.
 
-[![Build Status](https://travis-ci.org/NuKeeperDotNet/NuKeeper.svg?branch=master)](https://travis-ci.org/NuKeeperDotNet/NuKeeper/)
-[![Gitter](https://img.shields.io/gitter/room/NuKeeperDotNet/Lobby.js.svg?maxAge=2592000)](https://gitter.im/NuKeeperDotNet/Lobby)
-
-NuKeeper is [On NuGet](https://www.nuget.org/packages/NuKeeper/).
+NuKeeper is [a global tool on NuGet](https://www.nuget.org/packages/NuKeeper/). Install with
 `dotnet tool install --global NuKeeper`
 
 
-## Other pages:
+[![Build Status](https://travis-ci.org/NuKeeperDotNet/NuKeeper.svg?branch=master)](https://travis-ci.org/NuKeeperDotNet/NuKeeper/)
+[![Gitter](https://img.shields.io/gitter/room/NuKeeperDotNet/Lobby.js.svg?maxAge=2592000)](https://gitter.im/NuKeeperDotNet/Lobby)
+
+
+## Other pages
 
 * [Getting Started](Getting-Started)
 * [Configuration](Configuration)
@@ -16,7 +17,7 @@ NuKeeper is [On NuGet](https://www.nuget.org/packages/NuKeeper/).
 
 ## Why
 
-Because .Net developers are bad at applying NuGet package updates. To increase visibility of package updates, and decrease cycle time.
+Package update automation is necessary because .Net developers are bad at applying NuGet package updates. To increase visibility of package updates, and decrease cycle time.
 
 Why do we deploy code changes frequently but seldom update NuGet packages? In [Continuous delivery](https://en.wikipedia.org/wiki/Continuous_delivery), we know that there is a vicious cycle of "deploys are infrequent and contain lots of changes, therefore deploys are hard and dangerous, therefore deploys are infrequent and contain lots of changes" and a virtuous cycle of "deploys are frequent and contain incremental changes, therefore deploys are easy and low risk, therefore deploys are frequent and contain incremental changes" and so we work hard to move into the second cycle, and afterwards, life is easier.
 
@@ -26,16 +27,20 @@ But NuGet package updates are a form of change that should be deployed, and we l
 
 Automate the routine task of discovering and applying NuGet package updates.
 
-**NuKeeper** will compare the NuGet packages used in your solution to the latest versions available on [Nuget.org](https://www.nuget.org), and make PRs containing updates.
+NuKeeper will compare the NuGet packages used in your solution to the latest versions available on [NuGet.org](https://www.nuget.org), and 
+
+* List available NuGet package updates on .NET code on the local file system or on a GitHub server.
+* Apply NuGet package updates to .NET code on the local file system.
+* Make pull requests containing updates to code on a GitHub server.
 
 ## How
 
-NuKeeper is written in .Net core, using HTTP APIs and command-line tools.
+NuKeeper is written in .NET Core 2.1, using HTTP APIs and command-line tools. It runs on Linux and on Windows.
 
 Libraries:
- * [LibGit2Sharp](https://www.nuget.org/packages/LibGit2Sharp) for git automation
- * [Octokit](https://www.nuget.org/packages/Octokit/) for GitHub automation
- * [NuGet.Protocol.Core.v3](https://www.nuget.org/packages/NuGet.Protocol.Core.v3/) for nuget api queries
+ * [LibGit2Sharp](https://www.nuget.org/packages/LibGit2Sharp) for git automation.
+ * [Octokit](https://www.nuget.org/packages/Octokit/) for GitHub automation.
+ * [NuGet.Protocol.Core.v3](https://www.nuget.org/packages/NuGet.Protocol.Core.v3/) for NuGet api queries.
 
 Command lines called: `nuget.exe` and/or `dotnet`.
 
