@@ -44,12 +44,29 @@ Libraries:
 
 Command lines called: `nuget.exe` and/or `dotnet`.
 
-NuKeeper can operate on Visual Studio 2017 style projects in cross-platform .NET Core with `<PackageReference>` data in the `.csproj` file, and on Visual Studio 2015 style projects with a package data in `packages.config` file.
-
 NuKeeper will also work in `.vbproj` files.
 
-NuKeeper will invoke `dotnet` or `NuGet.exe` as needed to update packages. NuKeeper can run on both Windows or Linux. However since `NuGet.exe` runs only on Windows, Visual Studio 2015 style, windows-only projects can only be worked with on Windows. The fix to this is to update these projects to the new `<PackageReference>` style, so that they can be worked with using `dotnet` instead of `NuGet.exe`.
+## Limitations and warnings
 
+### Source control
+
+NuKeeper works with GitHub and git, no other source control systems are supported for raising pull requests. You can however use the public `github.com`, or an internal hosted GitHub instance by specifying its location with the `-api` option. You can also apply changes locally.
+
+### Package tools required
+
+You will need the command line version of `dotnet` installed. NuKeeper can run on all platforms where `dotnet` runs, including Windows, linux and MacOS. Inspection should work on all of these platforms.
+
+However not all update cases work on all platforms. In short: You can update windows-only code on windows, and update cross-platform code on any platform.  
+
+NuKeeper will invoke `dotnet` or the `NuGet.exe` tool as needed to update packages. The "windows only" restriction is due to the older `.csproj` and `packages.config` file format requiring `NuGet.exe`, which is windows only. There are no plans to port `NuGet.exe`; `dotnet` is the portable replacement. This is another reason to update these projects to the new `<PackageReference>` style, so that they can be worked with using `dotnet` instead.
+
+Also, not all linux distributions are supported by [LibGit2Sharp](https://github.com/libgit2/libgit2sharp), which is a c# wrapper for the platform-specific binaries of [Lig2Git](https://libgit2.github.com/).
+
+### Install scripts
+
+For projects using `packages.config`, `NuGet.exe` no longer runs `install.ps1` and `uninstall.ps1` scripts from command line.
+Those are still executed from Visual Studio, resulting in different behaviour for packages relying on this functionality.
+An example of this is [StyleCop.Analyzers](https://www.nuget.org/packages/StyleCop.Analyzers/) which will not update the `<Analyzers>` node in the project file.
 
 ## When to use NuKeeper
 
@@ -68,19 +85,6 @@ Supported by comprehensive automated testing, regular updates will keep your app
 This is an application of [Postel's Law](https://en.wikipedia.org/wiki/Robustness_principle): Packages should be liberal in the range of package versions that they can accept, and applications should be strict about using up to date packages when they run.
 
 It is similar to [this rule of preferring to use a parameter of a base type or interface](https://docs.microsoft.com/en-us/visualstudio/code-quality/ca1011-consider-passing-base-types-as-parameters) as it allows wider use.
-
-## Limitations and warnings
-
-NuKeeper works with GitHub and git, no other source control systems are supported. You can however use the public `github.com`, or an internal hosted GitHub instance by specifying its location with the `-api` option.
-
-You will need the command line version of `dotnet` installed.
-
-NuKeeper runs on both Windows and linux. However on Linux, only .NET core project updates are supported. This is due to the older `.csproj` and `packages.config` file format using the `nuget.exe` tool, which is windows only.
-
-For projects using `packages.config`, `NuGet.exe` no longer runs `install.ps1` and `uninstall.ps1` scripts from command line.
-Those are still executed from Visual Studio, resulting in different behaviour for packages relying on this functionality.
-An example of this is [StyleCop.Analyzers](https://www.nuget.org/packages/StyleCop.Analyzers/) which will not update the `<Analyzers>` node in the project file.
-
 
 ### Footnote
 
