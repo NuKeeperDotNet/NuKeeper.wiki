@@ -60,7 +60,7 @@ However not all update cases work on all platforms. In short: You can update win
 
 NuKeeper will invoke `dotnet` or the `NuGet.exe` tool as needed to update packages. The "windows only" restriction is due to the older `.csproj` and `packages.config` file format requiring `NuGet.exe`, which is windows only. There are no plans to port `NuGet.exe`; `dotnet` is the portable replacement. This is another reason to update these projects to the new `<PackageReference>` style, so that they can be worked with using `dotnet` instead.
 
-Also, not all linux distributions are supported by [LibGit2Sharp](https://github.com/libgit2/libgit2sharp), which is a c# wrapper for the platform-specific binaries of [Lig2Git](https://libgit2.github.com/).
+Also, not all linux distributions are supported by [LibGit2Sharp](https://github.com/libgit2/libgit2sharp), which is a c# wrapper for the platform-specific binaries of [LibGit2](https://libgit2.github.com/).
 
 ### Install scripts
 
