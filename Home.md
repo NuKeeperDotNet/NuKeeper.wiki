@@ -13,6 +13,16 @@ NuKeeper is [a global tool on NuGet](https://www.nuget.org/packages/NuKeeper/). 
 * [Getting Started](Getting-Started)
 * [Configuration](Configuration)
 
+## What
+
+NuKeeper utomates the routine task of discovering and applying NuGet package updates.
+
+NuKeeper will compare the NuGet packages used in your solution to the latest versions available on [NuGet.org](https://www.nuget.org), and 
+
+* List available NuGet package updates on .NET code on the local file system or on a GitHub server.
+* Apply NuGet package updates to .NET code on the local file system.
+* Make pull requests containing updates to code on a GitHub server.
+
 ## Why
 
 Package update automation is necessary because .Net developers are bad at applying NuGet package updates. To increase visibility of package updates, and decrease cycle time.
@@ -20,16 +30,6 @@ Package update automation is necessary because .Net developers are bad at applyi
 Why do we deploy code changes frequently but seldom update NuGet packages? In [Continuous delivery](https://en.wikipedia.org/wiki/Continuous_delivery), we know that there is a vicious cycle of "deploys are infrequent and contain lots of changes, therefore deploys are hard and dangerous, therefore deploys are infrequent and contain lots of changes" and a virtuous cycle of "deploys are frequent and contain incremental changes, therefore deploys are easy and low risk, therefore deploys are frequent and contain incremental changes" and so we work hard to move into the second cycle, and afterwards, life is easier.
 
 But NuGet package updates are a form of change that should be deployed, and we likewise want to change the cycle from "NuGet package updates are infrequent and contain lots of package changes, therefore NuGet package updates are hard and dangerous..." to "NuGet package updates are frequent and contain small changes, therefore NuGet package updates are easy and routine...".
-
-## What
-
-Automate the routine task of discovering and applying NuGet package updates.
-
-NuKeeper will compare the NuGet packages used in your solution to the latest versions available on [NuGet.org](https://www.nuget.org), and 
-
-* List available NuGet package updates on .NET code on the local file system or on a GitHub server.
-* Apply NuGet package updates to .NET code on the local file system.
-* Make pull requests containing updates to code on a GitHub server.
 
 ## How
 
