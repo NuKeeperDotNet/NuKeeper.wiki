@@ -37,7 +37,7 @@ NuKeeper is written in .NET Core 2.1, using HTTP APIs and command-line tools. It
 
 NuKeeper was designed from the start to work on .NET Core and .NET Full Framework solutions. It can work on the new "Visual Studio 2017" format of `.csproj` files, with `<PackageReference>` elements, and on the older "Visual Studio 2015" format, with a `packages.config` file.
 
-NuKeeper will also work in `.vbproj` files.
+NuKeeper will also work in `.vbproj` and `.fsproj` project files.
 
 Libraries:
  * [LibGit2Sharp](https://www.nuget.org/packages/LibGit2Sharp) for git automation.
