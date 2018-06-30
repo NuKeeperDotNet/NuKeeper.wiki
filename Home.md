@@ -15,7 +15,7 @@ NuKeeper is [a global tool on NuGet](https://www.nuget.org/packages/NuKeeper/). 
 
 ## What
 
-NuKeeper utomates the routine task of discovering and applying NuGet package updates.
+NuKeeper automates the routine task of discovering and applying NuGet package updates.
 
 NuKeeper will compare the NuGet packages used in your solution to the latest versions available on [NuGet.org](https://www.nuget.org), and 
 
