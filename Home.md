@@ -66,7 +66,8 @@ Also, not all linux distributions are supported by [LibGit2Sharp](https://github
 
 For projects using `packages.config`, `NuGet.exe` no longer runs `install.ps1` and `uninstall.ps1` scripts from command line.
 Those are still executed from Visual Studio, resulting in different behaviour for packages relying on this functionality.
-An example of this is [StyleCop.Analyzers](https://www.nuget.org/packages/StyleCop.Analyzers/) which will not update the `<Analyzers>` node in the project file.
+An example of this is [StyleCop.Analyzers](https://www.nuget.org/packages/StyleCop.Analyzers/) which (when used with a `packages.config` style project) will not update the `<Analyzers>` node in the project file.
+This does not affect projects using `<PackageReference>` project file format, as that format replaces install scripts with content transformations, which are supported.
 
 ## When to use NuKeeper
 
