@@ -50,6 +50,7 @@ $ dotnet run mode=organisation t=<GitToken> github_organisation_name=<OrgName>
 |----------------------------------|-------------------|----------------------|-------------------------------------|
 | github_api_endpoint              | No                | Yes (`api`)          | https://api.github.com              |
 | max_pull_requests_per_repository | No                | Yes (`maxpr`)        | 3                                   |
+| max_repositories_changed         | No                | Yes (`maxrepo`)      | 10                                  |
 | nuget_sources                    | No                | Yes (`sources`)      | https://api.nuget.org/v3/index.json |
 | log_level                        | No                | Yes (`log`)          | Info                                |
 | allowed_version_change           | No                | Yes (`change`)       | Major                               |
@@ -58,8 +59,9 @@ $ dotnet run mode=organisation t=<GitToken> github_organisation_name=<OrgName>
 | min_package_age                  | No                | Yes (`age`)          | 7d                                  |
 | github_labels                    | No                | Yes (`labels`)       | nukeeper                                  |
 
- * *github_api_endpoint* This is the api endpoint for the GitHub instance you're targetting. If you are using an internal GitHub server and not the public one, you must set it to the api url for your GitHub server. The value will be e.g. `https://github.mycompany.com/api/v3`. This applies to all modes.
- * *max_pull_requests_per_repository* The maximum number of pull requests to raise on any repository.
+ * *github_api_endpoint* This is the api endpoint for the GitHub instance you're targeting. If you are using an internal GitHub server and not the public one, you must set it to the api url for your GitHub server. The value will be e.g. `https://github.mycompany.com/api/v3`. This applies to all modes.
+ * *max_pull_requests_per_repository* The maximum number of pull requests to raise on any repository. Used in Repository and Organisation modes.
+* *max_repositories_changed* The maximum number of repositories to change. Used in Organisation mode.
  * *nuget_sources* Semicolon-separated list of NuGet repositories to use when searching for updates and when installing them.
  * *log_level*. Controls how much output is displayed. Values are, from least output to most output: `Silent`, `Terse`, `Info`, `Verbose`.
  * *allowed_version_change* The greatest level of update that is allowed to packages, based on the version number difference. Values are:  `Major`, `Minor`, `Patch`.
@@ -92,6 +94,7 @@ Examples: `0` = zero, `12h` = 12 hours, `3d` = 3 days, `2w` = two weeks.
 | github_organisation_name (org)   | Yes in Organisation mode   |
 | api                              | No                         |
 | maxpr                            | No                         |
+| maxrepo                          | No                         |
 | log                              | No                         |
 | include (i)                      | No                         |
 | exclude (e)                      | No                         |
@@ -109,6 +112,7 @@ Examples: `0` = zero, `12h` = 12 hours, `3d` = 3 days, `2w` = two weeks.
  * *github_organisation_name* the organisation to scan. Required in `organisation` mode, not used in `repository` mode. Aliased to `org`.
  * *api* Overrides `github_api_endpoint` in `config.json`. Must be a fully qualified URL.
  * *maxpr* Overrides `max_pull_requests_per_repository` in `config.json`.
+ * *maxrepo* Overrides `max_repositories_changed` in `config.json`.
  * *log* Overrides `log_level` in `config.json`.
  * *include* Only consider packages matching this regex pattern.
  * *exclude* Do not consider packages matching this regex pattern.
