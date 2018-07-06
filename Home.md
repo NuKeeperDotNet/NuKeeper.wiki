@@ -42,7 +42,7 @@ NuKeeper will also work in `.vbproj` and `.fsproj` project files.
 Libraries:
  * [LibGit2Sharp](https://www.nuget.org/packages/LibGit2Sharp) for git automation.
  * [Octokit](https://www.nuget.org/packages/Octokit/) for GitHub automation.
- * [NuGet.Protocol.Core.v3](https://www.nuget.org/packages/NuGet.Protocol.Core.v3/) for NuGet api queries.
+ * [NuGet.Protocol](https://www.nuget.org/packages/NuGet.Protocol/) for NuGet api queries.
 
 Command lines called: `nuget.exe` and/or `dotnet`.
 
