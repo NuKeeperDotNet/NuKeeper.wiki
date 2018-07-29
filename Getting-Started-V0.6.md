@@ -125,7 +125,7 @@ NuKeeper update -a 0
 
 If you have an internal NugGet package feed, then you can specify a list of NuGet sources on the command line. e.g. 
 ```` 
-??
+NuKeeper update -s https://api.nuget.org/v3/index.json -s http://packages.mycompany.com/nugetfeed
 ````
 
 If you override this, you can chose to include the global public `api.nuget.org` feed or not. You may not need to, if your internal feed proxies the nuget.org feed.
@@ -141,7 +141,7 @@ Raising a pull request is intended to hook into the automated tests and manual r
 In order to work with GitHub repositories, you will first need [a GitHub personal access token](https://help.github.com/articles/creating-a-personal-access-token-for-the-command-line/).
 
 ````
-??
+NuKeeper repo https://github.com/NuKeeperDotNet/NuKeeper.git -t mygithubtoken
 ````
 
 #### Hidden token
