@@ -68,17 +68,17 @@ NuKeeper update C:\code\MyApp
 
 Apply an update to a particular package:
 ````
-???
+NuKeeper update C:\code\MyApp -i SomePackageThatIWant
 ````
 
 Exclude updates to a particular package:
 ````
-???
+NuKeeper update C:\code\MyApp -e SomePackageThatIDoNotWant
 ````
 
 ### Include and exclude
 
-Include and exclude package names with `i` and `e`.
+Include and exclude package names with `-i` and `-e`.
 e.g. `-i nlog` or `-e aspnet`
 
 Exclude (`-e`) specifies that packages that match the pattern will _not_ be applied. Include (`-i`) specifies that _only_ packages that match the pattern can be applied.
@@ -96,7 +96,7 @@ The patterns are regular expressions. This is not a regular expression tutorial,
 When I do not want major version changes, only minor or patch version changes.
 
 ````
-??
+NuKeeper update -c minor
 ````
 e.g. An update from version `1.2.3` to version `1.5.0` will be selected even if version `2.0.0` is also available. [Semantic versioning](https://semver.org/ "Semantic Versioning documentation") calls these three numbers `major`, `minor` and `patch` versions. If semantic versioning is being well-used, then breaking changes only appear in major versions.
 
@@ -107,7 +107,7 @@ The default value is `major`.
 When I am cautious, only want updates that have been available for 3 weeks or more.
 
 ````
-??
+NuKeeper mode=update -a 3w
 ````
 
 You can specify minimum update age in weeks (`w`), days (`d`) or hours (`h`), e.g. `age=6w`, or `age=12h`. The default is 7 days. You can use zero (`0`) on it's own.
@@ -118,7 +118,7 @@ This is a precaution against being on the "bleeding edge" by taking new packages
 When I am living on the edge, I will take updates as soon as they are available.
 
 ````
-??
+NuKeeper update -a 0
 ````
 
 ### Custom NuGet feeds
