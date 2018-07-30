@@ -1,4 +1,4 @@
-This page details all commands, command arguments and options in NuKeeper.
+This page details all commands, command arguments and options in **NuKeeper*.
 
 In general the syntax is `NuKeeper <command> command-arguments options`.  
 Command must be one of `inspect`, `update`, `repo`, `org`, `global`.  
@@ -30,7 +30,7 @@ NuKeeper update c:\code\MyProject
 
 ## Repository command
 
-With the repository command **NuKeeper** will perform version checks and generate pull requests for a single repository. Point it at the https url of a GitHub repository, like this:
+The repository command is used to perform version checks and generate pull requests for a single repository. Point it at the https url of a GitHub repository, like this:
 
 ```
 NuKeeper repo <RepoUri> <GitToken>
@@ -42,7 +42,7 @@ The repository does not need to be already present on the machine. It will be fe
 
 ## Organisation command
 
-Using the Organisation command **NuKeeper** will perform the checks and generate PRs for all repositories in the specified organisation that the provided `GitToken` has access to.
+The Organisation command is used to perform the checks and generate pull requests for all repositories in the specified organisation that the provided `GitToken` has access to.
 
 ```
 NuKeeper org <OrgName> <GitToken>
