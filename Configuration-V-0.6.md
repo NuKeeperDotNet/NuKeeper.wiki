@@ -71,16 +71,18 @@ The organisation name and the git token are command-specific parameters. The Git
 | fork       | f         | repo, org, global           | PreferFork              |
 | label      | l         | repo, org, global           | 'nukeeper'              |
 | maxpr      | p         | repo, org, global           | 3                       |
-| report     | r         | repo, org, global           | Off                     |
 | maxrepo    | x         | org, global                 | 10                      |
+| report     | r         | repo, org, global           | Off                     |
 
 Options are applied using the short name with `-`, or the long name with `--`, e.g. `-a 7d` and `--age 7d` are equivalent.
 
- * *api* This is the api endpoint for the GitHub instance you're targeting. If you are using an internal GitHub server and not the public one, you must set it to the api url for your GitHub server. The value will be e.g. `https://github.mycompany.com/api/v3`. This applies to all modes.
- * *maxpr* The maximum number of pull requests to raise on any repository. Used in Repository and Organisation modes.
-* *maxrep* The maximum number of repositories to change. Used in Organisation mode.
- * *sources* Semicolon-separated list of NuGet repositories to use when searching for updates and when installing them.
- * *verbosity*. Controls how much log output is displayed. Values are, from least output to most output: `Quiet`, `Minimal`, `Normal`, `Verbose`, `Detailed`.
+ *  *age* The minimum package age. In order to not consume packages immediately after they are released, exclude updates that do not meet a minimum age.
+The default is 7 days.
+This age is the duration between the published date of the selected package update and now.
+ A value can be expressed in command options as an integer and a unit suffix,
+where the unit is one of `h` for hour, `d` for days, `w` for weeks. A zero with no unit is also allowed.
+Examples: `0` = zero, `12h` = 12 hours, `3d` = 3 days, `2w` = two weeks.
+
  * *change* The greatest level of update that is allowed to packages, based on the version number difference. Values are:  `Major`, `Minor`, `Patch`.
  See [Semver](http://semver.org/) for what these mean.
  The default value `Major` will allow updates to the overall latest version even if it means accepting a new major version.
@@ -90,18 +92,18 @@ Options are applied using the short name with `-`, or the long name with `--`, e
     * If you set the allowed version change to `Minor`, you will get an update to `1.3.0` as now changes to the major version number are not allowed. Version `1.2.4` is also allowed, but the largest allowed update is applied.
     * If the allowed version change is `Patch` you will only get an update to version `1.2.4`.
 
+ * *exclude* Do not consider packages matching this regex pattern.
+ * *include* Only consider packages matching this regex pattern.
+ * *source* NuGet repositories to use when searching for updates and when installing them. Can be specified multiple times. 
+ * *verbosity*. Controls how much log output is displayed. Values are, from least output to most output: `Quiet`, `Minimal`, `Normal`, `Verbose`, `Detailed`.
+
+ * *api* This is the api endpoint for the GitHub instance you're targeting. If you are using an internal GitHub server and not the public one, you must set it to the api url for your GitHub server. The value will be e.g. `https://github.mycompany.com/api/v3`. 
  * *fork* Values are `PreferFork`, `PreferSingleRepository` and `SingleRepositoryOnly`. Prefer to make branches on a fork of the target repository, or on that repository itself. See the section "Branches, forks and pull requests" below.
+ * *label* Label to apply to GitHub pull requests. Can be specified multiple times. 
+ * *maxpr* The maximum number of pull requests to raise on any repository. Used in Repository and Organisation modes.
+ * *maxrepo* The maximum number of repositories to change. Used in Organisation mode.
  * *report* Values are `Off`, `On`, `ReportOnly`. This setting controls if a CSV report file of possible updates is generated. The default value `Off` means that no report is generated. `On` will generate it and then proceed with the run, `ReportOnly` is used to generate the report and then exit without making any PRs.
 
- *  *age* The minimum package age. In order to not consume packages immediately after they are released, exclude updates that do not meet a minimum age.
-The default is 7 days.
-This age is the duration between the published date of the selected package update and now.
- A value can be expressed in command options as an integer and a unit suffix,
-where the unit is one of `h` for hour, `d` for days, `w` for weeks. A zero with no unit is also allowed.
-Examples: `0` = zero, `12h` = 12 hours, `3d` = 3 days, `2w` = two weeks.
- * *labels* Semicolon-separated list of labels to apply to GitHub pull requests.
- * *include* Only consider packages matching this regex pattern.
- * *exclude* Do not consider packages matching this regex pattern.
 
 
 # Branches, forks and pull requests
