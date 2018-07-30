@@ -19,17 +19,15 @@ Update NuKeeper with:
 Running `NuKeeper` with no arguments shows the help.
 ````
 NuKeeper --help
-```
+````
 
 Help on a NuKeeper command
 
 ````
 NuKeeper repo --help
-```
+````
 
-
-
-## Using NuKeeper Inspect command
+## Using NuKeeper Inspect code
 
 Use the inspect command to show updates that can be applied to a solution.
 
@@ -96,7 +94,7 @@ Exclude specifies that packages that match the pattern will _not_ be applied. In
 
 The patterns are regular expressions. This is not a regular expression tutorial, but it is worth knowing a few common ways to use it:
 
- * By default, it is substring match. e.g. `i=NLog` will include all package names that contain the text `NLog`.
+ * By default, it is substring match. e.g. `--include NLog` will include all package names that contain the text `NLog`.
  * You can [anchor](https://docs.microsoft.com/en-us/dotnet/standard/base-types/anchors-in-regular-expressions) the match with `^` at the start or `$` at the end to ensure that the package name starts and/or ends with the specified text. Using both start and end anchors means that it must be an exact match for the whole package name. e.g. `i=^NLog$` will include only the package `NLog`.
  * You can use `|` as an "or" to match one of several things. However since on the command line the `|` has special meaning to pipe command output, you have to escape it as `^|`. e.g.  exclude updates to framework packages: `e=(Microsoft^|System^|NETStandard^|AspNet)`
 
@@ -121,7 +119,7 @@ When I am cautious, only want updates that have been available for 3 weeks or mo
 NuKeeper update --age 3w
 ````
 
-You can specify minimum update age in weeks (`w`), days (`d`) or hours (`h`), e.g. `age=6w`, or `age=12h`. The default is 7 days. You can use zero (`0`) on it's own.
+You can specify minimum update age in weeks (`w`), days (`d`) or hours (`h`), e.g. `--age 6w`, or `--age 12h`. The default is 7 days. You can use zero (`0`) on it's own.
 
 
 This is a precaution against being on the "bleeding edge" by taking new packages immediately. Sometimes issues are discovered just after package release, and the package is removed or replaced by a `x.0.1` fix release.
@@ -152,7 +150,7 @@ Raising a pull request is intended to hook into the automated tests and manual r
 In order to work with GitHub repositories, you will first need [a GitHub personal access token](https://help.github.com/articles/creating-a-personal-access-token-for-the-command-line/).
 
 ````
-NuKeeper repo https://github.com/NuKeeperDotNet/NuKeeper.git mygithubtoken
+NuKeeper repo https://github.com/NuKeeperDotNet/NuKeeper mygithubtoken
 ````
 
 #### Hidden token
