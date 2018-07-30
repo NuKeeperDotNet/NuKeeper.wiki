@@ -141,7 +141,7 @@ Raising a pull request is intended to hook into the automated tests and manual r
 In order to work with GitHub repositories, you will first need [a GitHub personal access token](https://help.github.com/articles/creating-a-personal-access-token-for-the-command-line/).
 
 ````
-NuKeeper repo https://github.com/NuKeeperDotNet/NuKeeper.git -t mygithubtoken
+NuKeeper repo https://github.com/NuKeeperDotNet/NuKeeper.git mygithubtoken
 ````
 
 #### Hidden token
@@ -175,7 +175,7 @@ NuKeeper sorts the pull requests, using heuristics so that more impactful update
 Use organisation mode to raise multiple pull requests against multiple GitHub repositories within the same [GitHub Organisation](https://help.github.com/articles/about-organizations/).
 
 ````
-NuKeeper org myteam
+NuKeeper org myteam mygithubtoken
 ````
 
 ---
