@@ -8,6 +8,12 @@ Options are applied using a `-`, the short name, a space and the value, or `--` 
 
 The Inspect command is used to look at files already present on a file system and report possible updates, without any git or GitHub interaction, or changes made locally. A git token is not needed.
 
+```
+cd  c:\code\MyProject
+NuKeeper inspect
+```
+
+
 The path is a command-specific parameter. If not specified, the current folder will be used. e.g.
 
 ```
@@ -24,13 +30,15 @@ NuKeeper update c:\code\MyProject
 
 ## Repository command
 
-With the repository command **NuKeeper** will perform version checks and generate pull requests for a single repository. From within the **NuKeeper** folder, point it at the https url of a GitHub repository, like this:
+With the repository command **NuKeeper** will perform version checks and generate pull requests for a single repository. Point it at the https url of a GitHub repository, like this:
 
 ```
 NuKeeper repo <RepoUri> <GitToken>
 ```
 
 The repository Uri and the git token are command-specific parameters.
+
+The repository does not need to be already present on the machine. It will be fetched over git.
 
 ## Organisation command
 
