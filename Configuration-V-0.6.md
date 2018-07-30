@@ -61,16 +61,16 @@ The organisation name and the git token are command-specific parameters. The Git
 
 | Long name | Short name | Commands that it applies to | Default value           |
 |------------|-----------|-----------------------------|-------------------------|
+| age        | a         | all                         | 7d                      |
 | change     | c         | all                         | Major                   |
+| exclude    | e         | all                         | _null_                  |
+| include    | i         | all                         | _null_                  |
 | source     | s         | all                         | NuGet.org public api url|
 | verbosity  | v         | all                         | Normal                  |
-| age        | a         | all                         | 7d                      |
-| include    | i         | all                         | _null_                  |
-| exclude    | e         | all                         | _null_                  |
 | api        |           | repo, org, global           |GitHub.com public api url|
 | fork       | f         | repo, org, global           | PreferFork              |
-| maxpr      | p         | repo, org, global           | 3                       |
 | label      | l         | repo, org, global           | 'nukeeper'              |
+| maxpr      | p         | repo, org, global           | 3                       |
 | report     | r         | repo, org, global           | Off                     |
 | maxrepo    | x         | org, global                 | 10                      |
 
