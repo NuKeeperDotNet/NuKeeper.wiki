@@ -1,14 +1,12 @@
 This page details all commands and configuration options in NuKeeper.
 
-In general the syntax is `NuKeeper <command> command-specific-parameters options`.
-
-Command must be one of `inspect`, `update`, `repo`, `org`, `global`.
-
-# Commands
+In general the syntax is `NuKeeper <command> command-specific-parameters options`.  
+Command must be one of `inspect`, `update`, `repo`, `org`, `global`.  
+Options are applied using a `-`, the short name, a space and the value, or `--` and the long name. E.g. `-a 7d` and `--age 7d` are equivalent options.
 
 ## Inspect command
 
-Inspect mode is used to look at files already present on a file system and report possible updates, without any git or GitHub interaction, or changes made locally. A git token is not needed.
+The Inspect command is used to look at files already present on a file system and report possible updates, without any git or GitHub interaction, or changes made locally. A git token is not needed.
 
 The path is a command-specific parameter. If not specified, the current folder will be used. e.g.
 
@@ -18,7 +16,7 @@ NuKeeper inspect c:\code\MyProject
 
 ## Update command
 
-Update mode is used to look at files already present on a file system and apply an update locally, without any git or GitHub interaction. A git token is not needed. Only one update is applied per run. The path is a command-specific parameter as in `inspect`.
+The update command is used to look at files already present on a file system and apply an update locally, without any git or GitHub interaction. A git token is not needed. Only one update is applied per run. The path is a command-specific parameter as in `inspect`.
 
 ```
 NuKeeper update c:\code\MyProject
@@ -26,7 +24,7 @@ NuKeeper update c:\code\MyProject
 
 ## Repository command
 
-In Repository Mode **NuKeeper** will perform version checks and generate pull requests for a single repository. From within the **NuKeeper** folder, point it at the https url of a GitHub repository, like this:
+With the repository command **NuKeeper** will perform version checks and generate pull requests for a single repository. From within the **NuKeeper** folder, point it at the https url of a GitHub repository, like this:
 
 ```
 NuKeeper repo <RepoUri> <GitToken>
@@ -36,7 +34,7 @@ The repository Uri and the git token are command-specific parameters.
 
 ## Organisation command
 
-In Organisation Mode **NuKeeper** will perform the checks and generate PRs for all repositories in the specified organisation that the provided `GitToken` has access to.
+Using the Organisation command **NuKeeper** will perform the checks and generate PRs for all repositories in the specified organisation that the provided `GitToken` has access to.
 
 ```
 NuKeeper org <OrgName> <GitToken>
@@ -44,8 +42,13 @@ NuKeeper org <OrgName> <GitToken>
 
 The organisation name and the git token are command-specific parameters. The Git token can be omitted if it is in the environment variables.
 
+## Global command
 
-# Configuring NuKeeper
+The global command is used to apply updates to all repositories on a server. The limitations imposed are the
+* The server cannot be the public `github.com` server, it must be a github enterprise server.
+* An `include` regex must be specified.
+* Processing stops after `maxrepo` repositories have Pull Requests raised against them
+
 
 ## Environment Variables
 
@@ -75,8 +78,6 @@ The organisation name and the git token are command-specific parameters. The Git
 | report     | r         | `repo`, `org`, `global`   | Off                     |
 |            |           |                           |                         |
 | maxrepo    | x         | `org`, `global`           | 10                      |
-
-Options are applied using a `-`, the short name, a space and the value, or `--` and the long name. E.g. `-a 7d` and `--age 7d` are equivalent.
 
  *  *age* The minimum package age. In order to not consume packages immediately after they are released, exclude updates that do not meet a minimum age.
 The default is 7 days.
