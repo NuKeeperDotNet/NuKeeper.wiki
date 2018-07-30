@@ -59,22 +59,22 @@ The organisation name and the git token are command-specific parameters.
 
 ## Options
 
-| Long name | Short name | Commands that it applies to | Default value        |
-|------------|-----------|-----------------------------|----------------------|
-| change     | c         | all                         | Major                |
-| source     | s         | all                         | NuGet.org public api |
-| verbosity  | v         | all                         | Normal               |
-| age        | a         | all                         | 7d                   |
-| include    | i         | all                         | _null_               |
-| exclude    | e         | all                         | _null_               |
-| api        |           | repo, org, global           |GitHub.com public api |
-| fork       | f         | repo, org, global           | PreferFork           |
-| maxpr      | p         | repo, org, global           | 3                    |
-| label      | l         | repo, org, global           | 'nukeeper'           |
-| report     | r         | repo, org, global           | Off                  |
-| maxrepo    | x         | org, global                 | 10                   |
+| Long name | Short name | Commands that it applies to | Default value           |
+|------------|-----------|-----------------------------|-------------------------|
+| change     | c         | all                         | Major                   |
+| source     | s         | all                         | NuGet.org public api url|
+| verbosity  | v         | all                         | Normal                  |
+| age        | a         | all                         | 7d                      |
+| include    | i         | all                         | _null_                  |
+| exclude    | e         | all                         | _null_                  |
+| api        |           | repo, org, global           |GitHub.com public api url|
+| fork       | f         | repo, org, global           | PreferFork              |
+| maxpr      | p         | repo, org, global           | 3                       |
+| label      | l         | repo, org, global           | 'nukeeper'              |
+| report     | r         | repo, org, global           | Off                     |
+| maxrepo    | x         | org, global                 | 10                      |
 
-Options are applied using the short name with `-`, or the long name with `--`, e.g. `--age 7d` and `-a 7d` are equivalent.
+Options are applied using the short name with `-`, or the long name with `--`, e.g. `-a 7d` and `--age 7d` are equivalent.
 
  * *api* This is the api endpoint for the GitHub instance you're targeting. If you are using an internal GitHub server and not the public one, you must set it to the api url for your GitHub server. The value will be e.g. `https://github.mycompany.com/api/v3`. This applies to all modes.
  * *maxpr* The maximum number of pull requests to raise on any repository. Used in Repository and Organisation modes.
