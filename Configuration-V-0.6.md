@@ -16,7 +16,7 @@ The path is a command-specific parameter. If not specified, the current folder w
 NuKeeper inspect c:\code\MyProject
 ```
 
-## Update mode
+## Update command
 
 Update mode is used to look at files already present on a file system and apply an update locally, without any git or GitHub interaction. A git token is not needed. Only one update is applied per run. The path is a command-specific parameter as in `inspect`.
 
@@ -24,7 +24,7 @@ Update mode is used to look at files already present on a file system and apply 
 NuKeeper update c:\code\MyProject
 ```
 
-## Repository mode
+## Repository command
 
 In Repository Mode **NuKeeper** will perform version checks and generate pull requests for a single repository. From within the **NuKeeper** folder, point it at the https url of a GitHub repository, like this:
 
@@ -34,7 +34,7 @@ NuKeeper repo <RepoUri> <GitToken>
 
 The repository Uri and the git token are command-specific parameters.
 
-## Organisation mode
+## Organisation command
 
 In Organisation Mode **NuKeeper** will perform the checks and generate PRs for all repositories in the specified organisation that the provided `GitToken` has access to.
 
@@ -42,7 +42,7 @@ In Organisation Mode **NuKeeper** will perform the checks and generate PRs for a
 NuKeeper org <OrgName> <GitToken>
 ```
 
-The organisation name and the git token are command-specific parameters.
+The organisation name and the git token are command-specific parameters. The Git token can be omitted if it is in the environment variables.
 
 
 # Configuring NuKeeper
