@@ -3,7 +3,7 @@ This page details all commands, command arguments and options in **NuKeeper**.
 In general the syntax is `NuKeeper <command> command-arguments options`.  
 Command must be one of `inspect`, `update`, `repo`, `org`, `global`.  
 Command arguments are specific to each command, and are documented there.  
-Options are e.g. either `--option value` or `-o value`. Options have a short name used with a single dash, and an equivalent a long name used with a double dash. E.g. `-a 7d` and `--age 7d` both set the same option.
+Options are e.g. either `--option value` or `-o value`. Options have a short name used with a single dash, and an equivalent a long name used with a double dash. A value is supplied after a space. E.g. `-a 7d` and `--age 7d` both set the "age" option to "7d".
 
 ## Inspect command
 
