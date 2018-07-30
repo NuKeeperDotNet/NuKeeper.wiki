@@ -1,9 +1,9 @@
 This page details all commands and configuration options in NuKeeper.
 
-In general the syntax is `NuKeeper <command> command-specific params options".
+In general the syntax is `NuKeeper <command> command-specific-params options`.
 
 Command must be one of `inspect`, `update`, `repo`, `org`, `global`.
-Options have a short form and a long form, e.g. `--age 7d` and `-a 7d` are equivalent.
+Options have a short form with `-` and a long form with `--`, e.g. `--age 7d` and `-a 7d` are equivalent.
 
 # Modes
 
