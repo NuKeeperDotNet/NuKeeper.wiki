@@ -76,7 +76,7 @@ The organisation name and the git token are command-specific parameters. The Git
 |            |           |                           |                         |
 | maxrepo    | x         | `org`, `global`           | 10                      |
 
-Options are applied using the short name with `-`, or the long name with `--`, e.g. `-a 7d` and `--age 7d` are equivalent.
+Options are applied using a `-`, the short name, a space and the value, or `--` and the long name. E.g. `-a 7d` and `--age 7d` are equivalent.
 
  *  *age* The minimum package age. In order to not consume packages immediately after they are released, exclude updates that do not meet a minimum age.
 The default is 7 days.
