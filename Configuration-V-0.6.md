@@ -94,7 +94,7 @@ Examples: `0` = zero, `12h` = 12 hours, `3d` = 3 days, `2w` = two weeks.
 
  * *exclude* Do not consider packages matching this regex pattern.
  * *include* Only consider packages matching this regex pattern.
- * *source* NuGet repositories to use when searching for updates and when installing them. Can be specified multiple times. 
+ * *source* Specifies a NuGet package source to use during the operation. This setting overrides all of the sources specified in the `NuGet.config` files. Multiple sources can be provided by specifying this option multiple times. 
  * *verbosity*. Controls how much log output is displayed. Values are, from least output to most output: `Quiet`, `Minimal`, `Normal`, `Verbose`, `Detailed`.
 
  * *api* This is the api endpoint for the GitHub instance you're targeting. If you are using an internal GitHub server and not the public one, you must set it to the api url for your GitHub server. The value will be e.g. `https://github.mycompany.com/api/v3`. 
