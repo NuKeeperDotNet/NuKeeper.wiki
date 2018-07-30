@@ -71,8 +71,8 @@ The organisation name and the git token are command-specific parameters. The Git
 | fork       | f         | repo, org, global           | PreferFork              |
 | label      | l         | repo, org, global           | 'nukeeper'              |
 | maxpr      | p         | repo, org, global           | 3                       |
-| maxrepo    | x         | org, global                 | 10                      |
 | report     | r         | repo, org, global           | Off                     |
+| maxrepo    | x         | org, global                 | 10                      |
 
 Options are applied using the short name with `-`, or the long name with `--`, e.g. `-a 7d` and `--age 7d` are equivalent.
 
