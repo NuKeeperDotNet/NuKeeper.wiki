@@ -3,7 +3,6 @@ This page details all commands and configuration options in NuKeeper.
 In general the syntax is `NuKeeper <command> command-specific-parameters options`.
 
 Command must be one of `inspect`, `update`, `repo`, `org`, `global`.
-Options have a short form with `-` and a long form with `--`, e.g. `--age 7d` and `-a 7d` are equivalent.
 
 # Commands
 
@@ -75,14 +74,14 @@ The organisation name and the git token are command-specific parameters.
 | report     | r         | repo, org, global           | Off                  |
 | maxrepo    | x         | org, global                 | 10                   |
 
-Options are applied with `-short-name value` or `--long-name value` e.g. `-a 7d` or `--age 7d`.
+Options are applied using the short name with `-`, or the long name with `--`, e.g. `--age 7d` and `-a 7d` are equivalent.
 
- * *github_api_endpoint* This is the api endpoint for the GitHub instance you're targeting. If you are using an internal GitHub server and not the public one, you must set it to the api url for your GitHub server. The value will be e.g. `https://github.mycompany.com/api/v3`. This applies to all modes.
- * *max_pull_requests_per_repository* The maximum number of pull requests to raise on any repository. Used in Repository and Organisation modes.
-* *max_repositories_changed* The maximum number of repositories to change. Used in Organisation mode.
- * *nuget_sources* Semicolon-separated list of NuGet repositories to use when searching for updates and when installing them.
- * *log_level*. Controls how much output is displayed. Values are, from least output to most output: `Silent`, `Terse`, `Info`, `Verbose`.
- * *allowed_version_change* The greatest level of update that is allowed to packages, based on the version number difference. Values are:  `Major`, `Minor`, `Patch`.
+ * *api* This is the api endpoint for the GitHub instance you're targeting. If you are using an internal GitHub server and not the public one, you must set it to the api url for your GitHub server. The value will be e.g. `https://github.mycompany.com/api/v3`. This applies to all modes.
+ * *maxpr* The maximum number of pull requests to raise on any repository. Used in Repository and Organisation modes.
+* *maxrep* The maximum number of repositories to change. Used in Organisation mode.
+ * *sources* Semicolon-separated list of NuGet repositories to use when searching for updates and when installing them.
+ * *verbosity*. Controls how much log output is displayed. Values are, from least output to most output: `Quiet`, `Minimal`, `Normal`, `Verbose`, `Detailed`.
+ * *change* The greatest level of update that is allowed to packages, based on the version number difference. Values are:  `Major`, `Minor`, `Patch`.
  See [Semver](http://semver.org/) for what these mean.
  The default value `Major` will allow updates to the overall latest version even if it means accepting a new major version.
 
@@ -91,34 +90,16 @@ Options are applied with `-short-name value` or `--long-name value` e.g. `-a 7d`
     * If you set the allowed version change to `Minor`, you will get an update to `1.3.0` as now changes to the major version number are not allowed. Version `1.2.4` is also allowed, but the largest allowed update is applied.
     * If the allowed version change is `Patch` you will only get an update to version `1.2.4`.
 
- * *fork_mode* Values are `PreferFork`, `PreferSingleRepository` and `SingleRepositoryOnly`. Prefer to make branches on a fork of the target repository, or on that repository itself. See the section "Branches, forks and pull requests" below.
- * *report_mode* Values are `Off`, `On`, `ReportOnly`. This setting controls if a CSV report file of possible updates is generated. The default value `Off` means that no report is generated. `On` will generate it and then proceed with the run, `ReportOnly` is used to generate the report and then exit without making any PRs.
+ * *fork* Values are `PreferFork`, `PreferSingleRepository` and `SingleRepositoryOnly`. Prefer to make branches on a fork of the target repository, or on that repository itself. See the section "Branches, forks and pull requests" below.
+ * *report* Values are `Off`, `On`, `ReportOnly`. This setting controls if a CSV report file of possible updates is generated. The default value `Off` means that no report is generated. `On` will generate it and then proceed with the run, `ReportOnly` is used to generate the report and then exit without making any PRs.
 
- *  *min_package_age* In order to not consume packages immediately after they are released, exclude updates that do not meet a minimum age.
+ *  *age* The minimum package age. In order to not consume packages immediately after they are released, exclude updates that do not meet a minimum age.
 The default is 7 days.
 This age is the duration between the published date of the selected package update and now.
  A value can be expressed in command options as an integer and a unit suffix,
 where the unit is one of `h` for hour, `d` for days, `w` for weeks. A zero with no unit is also allowed.
 Examples: `0` = zero, `12h` = 12 hours, `3d` = 3 days, `2w` = two weeks.
  * *labels* Semicolon-separated list of labels to apply to GitHub pull requests.
-
- * *t* Overrides `NuKeeper_github_token` in environment variables.
- * *github_repository_uri* The repository to scan. Required in `repository` mode, not used `organisation` mode. Aliased to `repo`.
- * *github_organisation_name* the organisation to scan. Required in `organisation` mode, not used in `repository` mode. Aliased to `org`.
- * *api* Overrides `github_api_endpoint` in `config.json`. Must be a fully qualified URL.
- * *maxpr* Overrides `max_pull_requests_per_repository` in `config.json`.
- * *maxrepo* Overrides `max_repositories_changed` in `config.json`.
- * *log* Overrides `log_level` in `config.json`.
- * *include* Only consider packages matching this regex pattern.
- * *exclude* Do not consider packages matching this regex pattern.
- * *sources* Overrides `nuget_sources` in `config.json`.
- * *change* Overrides  `allowed_version_change` in `config.json`
- * *fork* Overrides  `fork_mode` in `config.json`
- * *report* Overrides `report_mode` in `config.json`
- * *age* Overrides `min_package_age` in `config.json`
- * *dir* Directory the folder to inspect in `inspect` mode. Not used in other modes.
- * *labels* Overrides `github_labels` in `config.json`.
-
 
 # Branches, forks and pull requests
 
