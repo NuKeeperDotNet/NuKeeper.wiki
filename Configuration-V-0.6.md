@@ -45,7 +45,7 @@ The organisation name and the git token are command-specific parameters. The Git
 ## Global command
 
 The global command is used to apply updates to all repositories on a server. The limitations imposed are the
-* The server cannot be the public `github.com` server, it must be a github enterprise server.
+* The GitHub API server cannot be the public `github.com` server, it must be a github enterprise server.
 * An `include` regex must be specified.
 * Processing stops after `maxrepo` repositories have Pull Requests raised against them
 
