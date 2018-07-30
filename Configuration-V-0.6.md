@@ -100,6 +100,9 @@ This age is the duration between the published date of the selected package upda
 where the unit is one of `h` for hour, `d` for days, `w` for weeks. A zero with no unit is also allowed.
 Examples: `0` = zero, `12h` = 12 hours, `3d` = 3 days, `2w` = two weeks.
  * *labels* Semicolon-separated list of labels to apply to GitHub pull requests.
+ * *include* Only consider packages matching this regex pattern.
+ * *exclude* Do not consider packages matching this regex pattern.
+
 
 # Branches, forks and pull requests
 
