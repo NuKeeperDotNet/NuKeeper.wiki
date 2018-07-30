@@ -1,17 +1,17 @@
 This page details all commands and configuration options in NuKeeper.
 
-In general the syntax is `NuKeeper <command> command-specific-params options`.
+In general the syntax is `NuKeeper <command> command-specific-parameters options`.
 
 Command must be one of `inspect`, `update`, `repo`, `org`, `global`.
 Options have a short form with `-` and a long form with `--`, e.g. `--age 7d` and `-a 7d` are equivalent.
 
-# Modes
+# Commands
 
-## Inspect mode
+## Inspect command
 
 Inspect mode is used to look at files already present on a file system and report possible updates, without any git or GitHub interaction, or changes made locally. A git token is not needed.
 
-The `dir` option can be used to specify the folder to inspect, otherwise the current folder will be used.
+The path is a command-specific parameter. If not specified, the current folder will be used. e.g.
 
 ```
 NuKeeper inspect c:\code\MyProject
@@ -19,35 +19,62 @@ NuKeeper inspect c:\code\MyProject
 
 ## Update mode
 
-Update mode is used to look at files already present on a file system and apply an update locally, without any git or GitHub interaction. A git token is not needed. Only one update is applied per run.
+Update mode is used to look at files already present on a file system and apply an update locally, without any git or GitHub interaction. A git token is not needed. Only one update is applied per run. The path is a command-specific parameter as in `inspect`.
+
+```
+NuKeeper update c:\code\MyProject
+```
 
 ## Repository mode
 
 In Repository Mode **NuKeeper** will perform version checks and generate pull requests for a single repository. From within the **NuKeeper** folder, point it at the https url of a GitHub repository, like this:
 
 ```
-NuKeeper repo t=<GitToken> github_repository_uri=<RepoUrl>
+NuKeeper repo <RepoUri> <GitToken>
 ```
+
+The repository Uri and the git token are command-specific parameters.
 
 ## Organisation mode
 
 In Organisation Mode **NuKeeper** will perform the checks and generate PRs for all repositories in the specified organisation that the provided `GitToken` has access to.
 
 ```
-NuKeeper org t=<GitToken> github_organisation_name=<OrgName>
+NuKeeper org <OrgName> <GitToken>
 ```
+
+The organisation name and the git token are command-specific parameters.
+
 
 # Configuring NuKeeper
 
 ## Environment Variables
 
-| Name                             | Required?                       | Overridable via CLI? |
-|----------------------------------|---------------------------------|----------------------|
-| NuKeeper_github_token            | Unless provided on command line | Yes (`t`)            |
+| Name                             | Required?                                                       | 
+|----------------------------------|-----------------------------------------------------------------|
+| NuKeeper_github_token            | Required for GitHub operations, unless provided on command line |
 
  * *NuKeeper_github_token* You will need to [create a github personal access token](https://help.github.com/articles/creating-a-personal-access-token-for-the-command-line/) to authorise access to your github server in order to raise PRs. Be sure to check the "repo" scope when creating the token.
 
  If you have just created the environment variables, remember to restart your terminal and IDE before proceeding.
+
+## Options
+
+| Long Name | short Name | Commands that it applies to |
+|------------|-----------|-----------------------------|
+| change     | c         | all                         |
+| source     | s         | all                         |
+| verbosity  | v         | all                         |
+| age        | a         | all                         |
+| include    | i         | all                         |
+| exclude    | e         | all                         |
+| api        |           | repo, org, global           |
+| fork       | f         | repo, org, global           |
+| maxpr      | p         | repo, org, global           |
+| label      | l         | repo, org, global           |
+| report     | r         | repo, org, global           |
+| maxrepo    | x         | org, global                 |
+
 
  * *github_api_endpoint* This is the api endpoint for the GitHub instance you're targeting. If you are using an internal GitHub server and not the public one, you must set it to the api url for your GitHub server. The value will be e.g. `https://github.mycompany.com/api/v3`. This applies to all modes.
  * *max_pull_requests_per_repository* The maximum number of pull requests to raise on any repository. Used in Repository and Organisation modes.
