@@ -59,20 +59,22 @@ The organisation name and the git token are command-specific parameters. The Git
 
 ## Options
 
-| Long name | Short name | Commands that it applies to | Default value           |
-|------------|-----------|-----------------------------|-------------------------|
-| age        | a         | all                         | 7d                      |
-| change     | c         | all                         | Major                   |
-| exclude    | e         | all                         | _null_                  |
-| include    | i         | all                         | _null_                  |
-| source     | s         | all                         | NuGet.org public api url|
-| verbosity  | v         | all                         | Normal                  |
-| api        |           | repo, org, global           |GitHub.com public api url|
-| fork       | f         | repo, org, global           | PreferFork              |
-| label      | l         | repo, org, global           | 'nukeeper'              |
-| maxpr      | p         | repo, org, global           | 3                       |
-| report     | r         | repo, org, global           | Off                     |
-| maxrepo    | x         | org, global                 | 10                      |
+| Long name | Short name | Commands where it applies | Default value           |
+|------------|-----------|---------------------------|-------------------------|
+| age        | a         | _all_                     | 7d                      |
+| change     | c         | _all_                     | Major                   |
+| exclude    | e         | _all_                     | _null_                  |
+| include    | i         | _all_                     | _null_                  |
+| source     | s         | _all_                     | NuGet.org public api url|
+| verbosity  | v         | _all_                     | Normal                  |
+|            |           |                           |                         |
+| api        |           | `repo`, `org`, `global`   |GitHub.com public api url|
+| fork       | f         | `repo`, `org`, `global`   | PreferFork              |
+| label      | l         | `repo`, `org`, `global`   | 'nukeeper'              |
+| maxpr      | p         | `repo`, `org`, `global`   | 3                       |
+| report     | r         | `repo`, `org`, `global`   | Off                     |
+|            |           |                           |                         |
+| maxrepo    | x         | `org`, `global`           | 10                      |
 
 Options are applied using the short name with `-`, or the long name with `--`, e.g. `-a 7d` and `--age 7d` are equivalent.
 
