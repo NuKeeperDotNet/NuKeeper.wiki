@@ -52,8 +52,6 @@ Swashbuckle.AspNetCore to 2.5.0 from 2.4.0 in 1 place since 6 days ago.
 
 [LibYear](https://libyear.com/) is "a simple measure of software dependency freshness". [There is a similar tool for .NET](https://stevedesmond.ca/blog/happy-libyear).
 
-`NuKeeper` with no `mode` argument is short for `NuKeeper mode=inspect`
-
 You can inspect a different folder:
 
 ````
@@ -134,7 +132,7 @@ NuKeeper update --age 0
 
 If you have an internal NugGet package feed, then you can specify a list of NuGet sources on the command line. e.g. 
 ```` 
-NuKeeper update --source https://api.nuget.org/v3/index.json --source  http://packages.mycompany.com/nugetfeed
+NuKeeper update --source https://api.nuget.org/v3/index.json --source http://packages.mycompany.com/nugetfeed
 ````
 
 If you override this, you can chose to include the global public `api.nuget.org` feed or not. You may not need to, if your internal feed proxies the nuget.org feed.
