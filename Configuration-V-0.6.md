@@ -60,21 +60,22 @@ The organisation name and the git token are command-specific parameters.
 
 ## Options
 
-| Long Name | short Name | Commands that it applies to |
-|------------|-----------|-----------------------------|
-| change     | c         | all                         |
-| source     | s         | all                         |
-| verbosity  | v         | all                         |
-| age        | a         | all                         |
-| include    | i         | all                         |
-| exclude    | e         | all                         |
-| api        |           | repo, org, global           |
-| fork       | f         | repo, org, global           |
-| maxpr      | p         | repo, org, global           |
-| label      | l         | repo, org, global           |
-| report     | r         | repo, org, global           |
-| maxrepo    | x         | org, global                 |
+| Long name | Short name | Commands that it applies to | Default value        |
+|------------|-----------|-----------------------------|----------------------|
+| change     | c         | all                         | Major                |
+| source     | s         | all                         | NuGet.org public api |
+| verbosity  | v         | all                         | Normal               |
+| age        | a         | all                         | 7d                   |
+| include    | i         | all                         | _null_               |
+| exclude    | e         | all                         | _null_               |
+| api        |           | repo, org, global           |GitHub.com public api |
+| fork       | f         | repo, org, global           | PreferFork           |
+| maxpr      | p         | repo, org, global           | 3                    |
+| label      | l         | repo, org, global           | 'nukeeper'           |
+| report     | r         | repo, org, global           | Off                  |
+| maxrepo    | x         | org, global                 | 10                   |
 
+Options are applied with `-short-name value` or `--long-name value` e.g. `-a 7d` or `--age 7d`.
 
  * *github_api_endpoint* This is the api endpoint for the GitHub instance you're targeting. If you are using an internal GitHub server and not the public one, you must set it to the api url for your GitHub server. The value will be e.g. `https://github.mycompany.com/api/v3`. This applies to all modes.
  * *max_pull_requests_per_repository* The maximum number of pull requests to raise on any repository. Used in Repository and Organisation modes.
@@ -101,29 +102,6 @@ where the unit is one of `h` for hour, `d` for days, `w` for weeks. A zero with 
 Examples: `0` = zero, `12h` = 12 hours, `3d` = 3 days, `2w` = two weeks.
  * *labels* Semicolon-separated list of labels to apply to GitHub pull requests.
 
-## Command-line arguments
-
-| Name                             | Required                   |
-|----------------------------------|----------------------------|
-| mode (m)                         | Yes                        |
-| t                                | No                         |
-| github_repository_uri (repo)     | Yes in Repository mode     |
-| github_organisation_name (org)   | Yes in Organisation mode   |
-| api                              | No                         |
-| maxpr                            | No                         |
-| maxrepo                          | No                         |
-| log                              | No                         |
-| include (i)                      | No                         |
-| exclude (e)                      | No                         |
-| sources                          | No                         |
-| change                           | No                         |
-| fork                             | No                         |
-| report                           | No                         |
-| age                              | No                         |
-| dir                              | No                         |
-| labels                           | No                         |
-
- * *mode* One of `repository`, `organisation`, `inspect`, `update` or synonyms `repo` and `org`.
  * *t* Overrides `NuKeeper_github_token` in environment variables.
  * *github_repository_uri* The repository to scan. Required in `repository` mode, not used `organisation` mode. Aliased to `repo`.
  * *github_organisation_name* the organisation to scan. Required in `organisation` mode, not used in `repository` mode. Aliased to `org`.
