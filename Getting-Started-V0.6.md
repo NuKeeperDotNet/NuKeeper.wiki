@@ -17,10 +17,21 @@ Update NuKeeper with:
 # Using NuKeeper
 
 Running `NuKeeper` with no arguments shows the help.
+````
+NuKeeper --help
+```
 
-## Using NuKeeper in Inspect mode
+Help on a NuKeeper command
 
-Use inspect mode to show updates that can be applied to a solution.
+````
+NuKeeper repo --help
+```
+
+
+
+## Using NuKeeper Inspect command
+
+Use the inspect command to show updates that can be applied to a solution.
 
 Inspect the current folder:
 
@@ -51,9 +62,9 @@ You can inspect a different folder:
 NuKeeper inspect C:\code\MyApp
 ````
 
-## Update Mode
+## Update command
 
-Use update mode to apply an update to code.
+Use the update command to apply an update to code.
 
 Apply a update chosen by NuKeeper to a solution:
 ````
@@ -107,7 +118,7 @@ The default value is `major`.
 When I am cautious, only want updates that have been available for 3 weeks or more.
 
 ````
-NuKeeper mode=update --age 3w
+NuKeeper update --age 3w
 ````
 
 You can specify minimum update age in weeks (`w`), days (`d`) or hours (`h`), e.g. `age=6w`, or `age=12h`. The default is 7 days. You can use zero (`0`) on it's own.
@@ -130,9 +141,9 @@ NuKeeper update --source https://api.nuget.org/v3/index.json --source  http://pa
 
 If you override this, you can chose to include the global public `api.nuget.org` feed or not. You may not need to, if your internal feed proxies the nuget.org feed.
 
-## Repository mode
+## Repository command 
 
-Use repository mode to raise multiple pull requests against a GitHub repository. The repository does not need to be present on the file system beforehand. It will be fetched to a temporary folder.
+Use the repository command to raise multiple pull requests against a GitHub repository. The repository does not need to be present on the file system beforehand. It will be fetched to a temporary folder.
 
 If you run these command lines regularly, you can automatically get update pull requests [like this one](https://github.com/NuKeeperDotNet/NuKeeper/pull/280) and always keep a project's dependencies up to date.
 
@@ -170,9 +181,9 @@ NuKeeper sorts the pull requests, using heuristics so that more impactful update
 
 `--age 10d` Do not apply any version change until it has been available for 10 days. The default is 7 days. You can also specify this value in weeks with e.g. `age=6w` or hours with e.g. `age=12h`.
 
-## Organisation mode
+## Organisation command 
 
-Use organisation mode to raise multiple pull requests against multiple GitHub repositories within the same [GitHub Organisation](https://help.github.com/articles/about-organizations/).
+Use the organisation command to raise multiple pull requests against multiple GitHub repositories within the same [GitHub Organisation](https://help.github.com/articles/about-organizations/).
 
 ````
 NuKeeper org myteam mygithubtoken
