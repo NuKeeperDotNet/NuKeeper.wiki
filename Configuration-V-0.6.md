@@ -1,7 +1,9 @@
 This page details all commands, command arguments and options in **NuKeeper**.
 
-In general the syntax is `NuKeeper <command> command-arguments options`.  
-Command must be one of `inspect`, `update`, `repo`, `org`, `global`.  
+In general the syntax is `NuKeeper <command> command-arguments options`. We aim for these to work in a similar way to [dotnet](https://docs.microsoft.com/en-us/dotnet/core/tools/dotnet).
+
+Command must be one of `inspect`, `update`, `repo`, `org`, `global`.  if no command is given, help is shown.
+
 Command arguments are specific to each command, and are documented there.  
 Options are e.g. either `--option value` or `-o value`. Options have a short name used with a single dash, and an equivalent a long name used with a double dash. A value is supplied after a space. E.g. `-a 7d` and `--age 7d` both set the "age" option to "7d".
 
@@ -73,6 +75,7 @@ The global command is used to apply updates to all repositories on a server. The
 
 | Long name | Short name | Commands where it applies | Default value           |
 |------------|-----------|---------------------------|-------------------------|
+| help       | h         | _all_                     |                         |
 | age        | a         | _all_                     | 7d                      |
 | change     | c         | _all_                     | Major                   |
 | exclude    | e         | _all_                     | _null_                  |
