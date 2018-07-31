@@ -80,7 +80,7 @@ The global command is used to apply updates to all repositories on a server. The
 | source     | s         | _all_                     | NuGet.org public api url|
 | verbosity  | v         | _all_                     | Normal                  |
 |            |           |                           |                         |
-| api        |           | `repo`, `org`, `global`   |GitHub.com public api url|
+| api        | g         | `repo`, `org`, `global`   |GitHub.com public api url|
 | fork       | f         | `repo`, `org`, `global`   | PreferFork              |
 | label      | l         | `repo`, `org`, `global`   | 'nukeeper'              |
 | maxpr      | p         | `repo`, `org`, `global`   | 3                       |
