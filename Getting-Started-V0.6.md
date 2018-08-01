@@ -161,7 +161,7 @@ set NuKeeper_github_token=mygithubtoken
 
 ### Custom GitHub API server
 
-If you have a a different GitHub server, e.g. one hosted inside your organisation, you need to find out where its API root URL is. You can specify it to Nukeeper with e.g. `api=https://github.mycompany.com/api/v3`. The default is the public API at `https://api.github.com`
+If you have a a different GitHub server, e.g. one hosted inside your organisation, you need to find out where its API root URL is. You can specify it to Nukeeper with e.g. `--api=https://github.mycompany.com/api/v3`. The default is the public API at `https://api.github.com`
 
 ### Options for controlling pull requests
 
