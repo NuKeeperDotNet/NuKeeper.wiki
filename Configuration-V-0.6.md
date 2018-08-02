@@ -156,3 +156,5 @@ If NuKeeper does not find a repository to push to, it will fail to process the u
 Public open-source projects on `github.com` that allow PRs from any outside user are very unlikely to allow that outsider to push to the project's repository, and so this case usually uses the fork workflow. Contributing to an open-source project starts with forking the repo to your own GitHub account.
 
 Some organisations use the single-repository workflow, with all team members allowed to push to the shared repository. This is simpler in most ways.
+
+![NuKeeper Logo](https://github.com/NuKeeperDotNet/NuKeeper/blob/master/Logo/NuKeeperBottomBar.jpg)
