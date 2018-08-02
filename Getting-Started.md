@@ -181,3 +181,5 @@ NuKeeper mode=org org=myteam
 ---
 
 For all possible options and modes, see [Configuration](Configuration)
+
+![NuKeeper Logo](https://github.com/NuKeeperDotNet/NuKeeper/blob/master/Logo/NuKeeperBottomBar.jpg)
