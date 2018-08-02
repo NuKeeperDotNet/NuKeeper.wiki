@@ -1,3 +1,5 @@
+![NuKeeper Logo](https://github.com/NuKeeperDotNet/NuKeeper/blob/master/Logo/NuKeeperTopBar.jpg)
+
 Getting Started With NuKeeper. A guide focused on examples, from simple on upwards.
 
 # Getting NuKeeper
