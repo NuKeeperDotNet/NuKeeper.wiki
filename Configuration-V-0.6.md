@@ -1,4 +1,4 @@
-![NuKeeper Logo](https://github.com/NuKeeperDotNet/NuKeeper/blob/master/Logo/NuKeeperTopBar.jpg)
+![NuKeeper Logo](https://github.com/NuKeeperDotNet/NuKeeper/blob/master/assets/NuKeeperTopBar.jpg)
 
 This page details all commands, command arguments and options in **NuKeeper**.
 
@@ -157,4 +157,4 @@ Public open-source projects on `github.com` that allow PRs from any outside user
 
 Some organisations use the single-repository workflow, with all team members allowed to push to the shared repository. This is simpler in most ways.
 
-![NuKeeper Logo](https://github.com/NuKeeperDotNet/NuKeeper/blob/master/Logo/NuKeeperBottomBar.jpg)
+![NuKeeper Logo](https://github.com/NuKeeperDotNet/NuKeeper/blob/master/assets/NuKeeperBottomBar.jpg)
