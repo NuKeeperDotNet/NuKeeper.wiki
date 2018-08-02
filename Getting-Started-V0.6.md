@@ -187,7 +187,7 @@ NuKeeper org myteam mygithubtoken
 
 ## Global command
 
-Use the globla command to update a particular package across your entire github server. 
+Use the global command to update a particular package across your entire github server. 
 
 ````
 NuKeeper global mygithubtoken --include PackageToUpdate --api https://github.mycompany.com/api/v3
