@@ -185,6 +185,14 @@ Use the organisation command to raise multiple pull requests against multiple Gi
 NuKeeper org myteam mygithubtoken
 ````
 
+## Global command
+
+Use the globla command to update a particular package across your entire github server. 
+
+````
+NuKeeper global mygithubtoken --include PackageToUpdate --api https://github.mycompany.com/api/v3
+````
+
 ---
 
 For all possible options and modes, see [Configuration](Configuration)
