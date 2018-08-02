@@ -1,4 +1,4 @@
-![NuKeeper Logo](https://github.com/NuKeeperDotNet/NuKeeper/blob/master/Logo/NuKeeperTopBar.jpg)
+![NuKeeper Logo](https://github.com/NuKeeperDotNet/NuKeeper/blob/master/assets/NuKeeperTopBar.jpg)
 
 Getting Started With NuKeeper. A guide focused on examples, from simple on upwards.
 
@@ -182,4 +182,4 @@ NuKeeper mode=org org=myteam
 
 For all possible options and modes, see [Configuration](Configuration)
 
-![NuKeeper Logo](https://github.com/NuKeeperDotNet/NuKeeper/blob/master/Logo/NuKeeperBottomBar.jpg)
+![NuKeeper Logo](https://github.com/NuKeeperDotNet/NuKeeper/blob/master/assets/NuKeeperBottomBar.jpg)
