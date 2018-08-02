@@ -198,5 +198,3 @@ NuKeeper global mygithubtoken --include PackageToUpdate --api https://github.myc
 ---
 
 For all possible options and modes, see [Configuration](Configuration)
-
-![NuKeeper Logo](https://github.com/NuKeeperDotNet/NuKeeper/blob/master/assets/NuKeeperBottomBar.jpg)
