@@ -93,4 +93,6 @@ It is similar to [this rule of preferring to use a parameter of a base type or i
 
 Inspired by [Greenkeeper](https://greenkeeper.io/).
 
-![NuKeeper Logo](https://github.com/NuKeeperDotNet/NuKeeper/blob/master/assets/Footer.svg)
+<p align="center">
+  <img src="https://github.com/NuKeeperDotNet/NuKeeper/blob/master/assets/Footer.svg" />
+</p>
