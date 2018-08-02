@@ -181,7 +181,3 @@ NuKeeper mode=org org=myteam
 ---
 
 For all possible options and modes, see [Configuration](Configuration)
-
-<p align="center">
-  <img src="https://github.com/NuKeeperDotNet/NuKeeper/blob/master/assets/Footer.svg" />
-</p>
