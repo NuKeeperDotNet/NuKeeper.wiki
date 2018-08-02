@@ -1,0 +1,1 @@
+![NuKeeper Logo](https://github.com/NuKeeperDotNet/NuKeeper/blob/master/Logo/NuKeeperBottomBar.jpg)
