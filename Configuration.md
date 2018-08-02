@@ -1,3 +1,5 @@
+![NuKeeper Logo](https://github.com/NuKeeperDotNet/NuKeeper/blob/master/Logo/NuKeeperTopBar.jpg)
+
 This page details all modes and configuration options in NuKeeper.
 
 # Modes
