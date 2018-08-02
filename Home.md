@@ -1,3 +1,5 @@
+![NuKeeper Logo](https://github.com/NuKeeperDotNet/NuKeeper/blob/master/Logo/NuKeeperTopBar.jpg)
+
 Automagically update NuGet packages in .NET projects.
 
 NuKeeper is [a global tool on NuGet](https://www.nuget.org/packages/NuKeeper/). Install with
