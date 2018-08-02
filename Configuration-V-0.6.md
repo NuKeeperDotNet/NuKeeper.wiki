@@ -1,3 +1,5 @@
+![NuKeeper Logo](https://github.com/NuKeeperDotNet/NuKeeper/blob/master/Logo/NuKeeperTopBar.jpg)
+
 This page details all commands, command arguments and options in **NuKeeper**.
 
 In general the syntax is `NuKeeper <command> command-arguments options`. We aim for these to work in a similar way to [dotnet](https://docs.microsoft.com/en-us/dotnet/core/tools/dotnet).
