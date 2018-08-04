@@ -18,15 +18,26 @@ Update NuKeeper with:
 
 # Using NuKeeper
 
-## Using NuKeeper in Inspect mode
+Running `NuKeeper` with no arguments shows the help.
+````
+NuKeeper --help
+````
 
-Use inspect mode to show updates that can be applied to a solution.
+Help on a NuKeeper command
+
+````
+NuKeeper repo --help
+````
+
+## Using NuKeeper Inspect code
+
+Use the inspect command to show updates that can be applied to a solution.
 
 Inspect the current folder:
 
 ````
 cd C:\code\MyApp
-NuKeeper
+NuKeeper inspect
 ````
 
 This produces output e.g.
@@ -43,49 +54,47 @@ Swashbuckle.AspNetCore to 2.5.0 from 2.4.0 in 1 place since 6 days ago.
 
 [LibYear](https://libyear.com/) is "a simple measure of software dependency freshness". [There is a similar tool for .NET](https://stevedesmond.ca/blog/happy-libyear).
 
-`NuKeeper` with no `mode` argument is short for `NuKeeper mode=inspect`
-
 You can inspect a different folder:
 
 ````
-NuKeeper dir=C:\code\MyApp
+NuKeeper inspect C:\code\MyApp
 ````
 
-## Update Mode
+## Update command
 
-Use update mode to apply an update to code.
+Use the update command to apply an update to code.
 
 Apply a update chosen by NuKeeper to a solution:
 ````
 cd C:\code\MyApp
-NuKeeper mode=update
+NuKeeper update
 ````
 or
 
 ````
-NuKeeper mode=update dir=C:\code\MyApp
+NuKeeper update C:\code\MyApp
 ````
 
 Apply an update to a particular package:
 ````
-NuKeeper mode=update i=SomePackageThatIWant
+NuKeeper update C:\code\MyApp --include SomePackageThatIWant
 ````
 
 Exclude updates to a particular package:
 ````
-NuKeeper mode=update e=SomePackageThatIDoNotWant
+NuKeeper update C:\code\MyApp --exclude SomePackageThatIDoNotWant
 ````
 
 ### Include and exclude
 
-Include and exclude package names with `i` and `e`.
-e.g. `i=nlog` or `e=aspnet`
+Include and exclude package names with `--include` and `--exclude`.
+e.g. `--include nlog` or `--exclude aspnet`
 
-Exclude (`e`) specifies that packages that match the pattern will _not_ be applied. Include (`i`) specifies that _only_ packages that match the pattern can be applied.
+Exclude specifies that packages that match the pattern will _not_ be applied. Include specifies that _only_ packages that match the pattern can be applied.
 
 The patterns are regular expressions. This is not a regular expression tutorial, but it is worth knowing a few common ways to use it:
 
- * By default, it is substring match. e.g. `i=NLog` will include all package names that contain the text `NLog`.
+ * By default, it is substring match. e.g. `--include NLog` will include all package names that contain the text `NLog`.
  * You can [anchor](https://docs.microsoft.com/en-us/dotnet/standard/base-types/anchors-in-regular-expressions) the match with `^` at the start or `$` at the end to ensure that the package name starts and/or ends with the specified text. Using both start and end anchors means that it must be an exact match for the whole package name. e.g. `i=^NLog$` will include only the package `NLog`.
  * You can use `|` as an "or" to match one of several things. However since on the command line the `|` has special meaning to pipe command output, you have to escape it as `^|`. e.g.  exclude updates to framework packages: `e=(Microsoft^|System^|NETStandard^|AspNet)`
 
@@ -96,7 +105,7 @@ The patterns are regular expressions. This is not a regular expression tutorial,
 When I do not want major version changes, only minor or patch version changes.
 
 ````
-NuKeeper mode=update change=minor
+NuKeeper update --change minor
 ````
 e.g. An update from version `1.2.3` to version `1.5.0` will be selected even if version `2.0.0` is also available. [Semantic versioning](https://semver.org/ "Semantic Versioning documentation") calls these three numbers `major`, `minor` and `patch` versions. If semantic versioning is being well-used, then breaking changes only appear in major versions.
 
@@ -107,10 +116,10 @@ The default value is `major`.
 When I am cautious, only want updates that have been available for 3 weeks or more.
 
 ````
-NuKeeper mode=update age=3w
+NuKeeper update --age 3w
 ````
 
-You can specify minimum update age in weeks (`w`), days (`d`) or hours (`h`), e.g. `age=6w`, or `age=12h`. The default is 7 days. You can use zero (`0`) on it's own.
+You can specify minimum update age in weeks (`w`), days (`d`) or hours (`h`), e.g. `--age 6w`, or `--age 12h`. The default is 7 days. You can use zero (`0`) on it's own.
 
 
 This is a precaution against being on the "bleeding edge" by taking new packages immediately. Sometimes issues are discovered just after package release, and the package is removed or replaced by a `x.0.1` fix release.
@@ -118,21 +127,21 @@ This is a precaution against being on the "bleeding edge" by taking new packages
 When I am living on the edge, I will take updates as soon as they are available.
 
 ````
-NuKeeper mode=update age=0
+NuKeeper update --age 0
 ````
 
 ### Custom NuGet feeds
 
 If you have an internal NugGet package feed, then you can specify a list of NuGet sources on the command line. e.g. 
 ```` 
-NuKeeper mode=update sources=https://api.nuget.org/v3/index.json;http://packages.mycompany.com/nugetfeed
+NuKeeper update --source https://api.nuget.org/v3/index.json --source http://packages.mycompany.com/nugetfeed
 ````
 
 If you override this, you can chose to include the global public `api.nuget.org` feed or not. You may not need to, if your internal feed proxies the nuget.org feed.
 
-## Repository mode
+## Repository command 
 
-Use repository mode to raise multiple pull requests against a GitHub repository. The repository does not need to be present on the file system beforehand. It will be fetched to a temporary folder.
+Use the repository command to raise multiple pull requests against a GitHub repository. The repository does not need to be present on the file system beforehand. It will be fetched to a temporary folder.
 
 If you run these command lines regularly, you can automatically get update pull requests [like this one](https://github.com/NuKeeperDotNet/NuKeeper/pull/280) and always keep a project's dependencies up to date.
 
@@ -141,7 +150,7 @@ Raising a pull request is intended to hook into the automated tests and manual r
 In order to work with GitHub repositories, you will first need [a GitHub personal access token](https://help.github.com/articles/creating-a-personal-access-token-for-the-command-line/).
 
 ````
-NuKeeper mode=repository github_repository_uri=https://github.com/NuKeeperDotNet/NuKeeper.git t=mygithubtoken
+NuKeeper repo https://github.com/NuKeeperDotNet/NuKeeper mygithubtoken
 ````
 
 #### Hidden token
@@ -154,7 +163,7 @@ set NuKeeper_github_token=mygithubtoken
 
 ### Custom GitHub API server
 
-If you have a a different GitHub server, e.g. one hosted inside your organisation, you need to find out where its API root URL is. You can specify it to Nukeeper with e.g. `api=https://github.mycompany.com/api/v3`. The default is the public API at `https://api.github.com`
+If you have a a different GitHub server, e.g. one hosted inside your organisation, you need to find out where its API root URL is. You can specify it to Nukeeper with e.g. `--api=https://github.mycompany.com/api/v3`. The default is the public API at `https://api.github.com`
 
 ### Options for controlling pull requests
 
@@ -164,18 +173,26 @@ NuKeeper sorts the pull requests, using heuristics so that more impactful update
 
 #### Examples
 
-`maxpr=2` Limit to two pull requests generated by a run. The default value is 3.
+`--maxpr 2` Limit to two pull requests generated by a run. The default value is 3.
 
-`Change=minor` Do not allow major version changes.
+`--change minor` Do not allow major version changes.
 
-`age=10d` Do not apply any version change until it has been available for 10 days. The default is 7 days. You can also specify this value in weeks with e.g. `age=6w` or hours with e.g. `age=12h`.
+`--age 10d` Do not apply any version change until it has been available for 10 days. The default is 7 days. You can also specify this value in weeks with e.g. `age=6w` or hours with e.g. `age=12h`.
 
-## Organisation mode
+## Organisation command 
 
-Use organisation mode to raise multiple pull requests against multiple GitHub repositories within the same [GitHub Organisation](https://help.github.com/articles/about-organizations/).
+Use the organisation command to raise multiple pull requests against multiple GitHub repositories within the same [GitHub Organisation](https://help.github.com/articles/about-organizations/).
 
 ````
-NuKeeper mode=org org=myteam
+NuKeeper org myteam mygithubtoken
+````
+
+## Global command
+
+Use the global command to update a particular package across your entire github server. 
+
+````
+NuKeeper global mygithubtoken --include PackageToUpdate --api https://github.mycompany.com/api/v3
 ````
 
 ---
