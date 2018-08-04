@@ -1,72 +1,107 @@
 ![NuKeeper Logo](https://github.com/NuKeeperDotNet/NuKeeper/blob/master/assets/NuKeeperTopBar.jpg)
 
-This page details all modes and configuration options in NuKeeper.
+This page details all commands, command arguments and options in **NuKeeper**.
 
-# Modes
+In general the syntax is `NuKeeper <command> command-arguments options`. We aim for these to work in a similar way to [dotnet](https://docs.microsoft.com/en-us/dotnet/core/tools/dotnet).
 
-## Inspect mode
+Command must be one of `inspect`, `update`, `repo`, `org`, `global`.  if no command is given, help is shown.
 
-Inspect mode is used to look at files already present on a file system and report possible updates, without any git or GitHub interaction, or changes made locally. A git token is not needed.
+Command arguments are specific to each command, and are documented there.  
 
-The `dir` option can be used to specify the folder to inspect, otherwise the current folder will be used.
+Options are e.g. either of the form `--option value` or `-o value` - they have a short name used with a single dash, and an equivalent a long name used with a double dash. A value is supplied after a space. E.g. `-a 7d` and `--age 7d` both set the `age` option to the value `7d`.
 
-```
-$ dotnet run mode=inspect dir=c:\code\MyProject
-```
+## Inspect command
 
-## Update mode
-
-Update mode is used to look at files already present on a file system and apply an update locally, without any git or GitHub interaction. A git token is not needed. Only one update is applied per run.
-
-## Repository mode
-
-In Repository Mode **NuKeeper** will perform version checks and generate pull requests for a single repository. From within the **NuKeeper** folder, point it at the https url of a GitHub repository, like this:
+The Inspect command is used to look at files already present on a file system and report possible updates, without any git or GitHub interaction, or changes made locally. A git token is not needed.
 
 ```
-$ dotnet run mode=repository t=<GitToken> github_repository_uri=<RepoUrl>
+cd  c:\code\MyProject
+NuKeeper inspect
 ```
 
-## Organisation mode
 
-In Organisation Mode **NuKeeper** will perform the checks and generate PRs for all repositories in the specified organisation that the provided `GitToken` has access to.
+The path is a command-specific parameter. If not specified, the current folder will be used. e.g.
 
 ```
-$ dotnet run mode=organisation t=<GitToken> github_organisation_name=<OrgName>
+NuKeeper inspect c:\code\MyProject
 ```
 
-# Configuring NuKeeper
+## Update command
+
+The update command is used to look at files already present on a file system and apply an update locally, without any git or GitHub interaction. A git token is not needed. Only one update is applied per run. The path is a command-specific parameter as in `inspect`.
+
+```
+NuKeeper update c:\code\MyProject
+```
+
+## Repository command
+
+The repository command is used to perform version checks and generate pull requests for a single repository. Point it at the https url of a GitHub repository, like this:
+
+```
+NuKeeper repo <RepoUri> <GitToken>
+```
+
+The repository Uri and the git token are command-specific parameters.
+
+The repository does not need to be already present on the machine. It will be fetched over git.
+
+## Organisation command
+
+The Organisation command is used to perform the checks and generate pull requests for all repositories in the specified organisation that the provided `GitToken` has access to.
+
+```
+NuKeeper org <OrgName> <GitToken>
+```
+
+The organisation name and the git token are command-specific parameters. The Git token can be omitted if it is in the environment variables.
+
+## Global command
+
+The global command is used to apply updates to all repositories on a server. The limitations imposed are the
+* The GitHub API server cannot be the public `github.com` server, it must be a github enterprise server.
+* An `include` regex must be specified.
+* Processing stops after `maxrepo` repositories have Pull Requests raised against them
+
 
 ## Environment Variables
 
-| Name                             | Required?                       | Overridable via CLI? |
-|----------------------------------|---------------------------------|----------------------|
-| NuKeeper_github_token            | Unless provided on command line | Yes (`t`)            |
+| Name                             | Required?                                                       | 
+|----------------------------------|-----------------------------------------------------------------|
+| NuKeeper_github_token            | Required for GitHub operations, unless provided on command line |
 
  * *NuKeeper_github_token* You will need to [create a github personal access token](https://help.github.com/articles/creating-a-personal-access-token-for-the-command-line/) to authorise access to your github server in order to raise PRs. Be sure to check the "repo" scope when creating the token.
 
  If you have just created the environment variables, remember to restart your terminal and IDE before proceeding.
 
-## Config Json
+## Options
 
-| Name                             | Required          | Overridable via CLI? | Default                             |
-|----------------------------------|-------------------|----------------------|-------------------------------------|
-| github_api_endpoint              | No                | Yes (`api`)          | https://api.github.com              |
-| max_pull_requests_per_repository | No                | Yes (`maxpr`)        | 3                                   |
-| max_repositories_changed         | No                | Yes (`maxrepo`)      | 10                                  |
-| nuget_sources                    | No                | Yes (`sources`)      | https://api.nuget.org/v3/index.json |
-| log_level                        | No                | Yes (`log`)          | Info                                |
-| allowed_version_change           | No                | Yes (`change`)       | Major                               |
-| fork_mode                        | No                | Yes (`fork`)         | PreferFork                          |
-| report_mode                      | No                | Yes (`report`)       | Off                                 |
-| min_package_age                  | No                | Yes (`age`)          | 7d                                  |
-| github_labels                    | No                | Yes (`labels`)       | nukeeper                                  |
+| Long name | Short name | Commands where it applies | Default value           |
+|------------|-----------|---------------------------|-------------------------|
+| help       | h         | _all_                     |                         |
+| age        | a         | _all_                     | 7d                      |
+| change     | c         | _all_                     | Major                   |
+| exclude    | e         | _all_                     | _null_                  |
+| include    | i         | _all_                     | _null_                  |
+| source     | s         | _all_                     | NuGet.org public api url|
+| verbosity  | v         | _all_                     | Normal                  |
+|            |           |                           |                         |
+| api        | g         | `repo`, `org`, `global`   |GitHub.com public api url|
+| fork       | f         | `repo`, `org`, `global`   | PreferFork              |
+| label      | l         | `repo`, `org`, `global`   | 'nukeeper'              |
+| maxpr      | p         | `repo`, `org`, `global`   | 3                       |
+| report     | r         | `repo`, `org`, `global`   | Off                     |
+|            |           |                           |                         |
+| maxrepo    | x         | `org`, `global`           | 10                      |
 
- * *github_api_endpoint* This is the api endpoint for the GitHub instance you're targeting. If you are using an internal GitHub server and not the public one, you must set it to the api url for your GitHub server. The value will be e.g. `https://github.mycompany.com/api/v3`. This applies to all modes.
- * *max_pull_requests_per_repository* The maximum number of pull requests to raise on any repository. Used in Repository and Organisation modes.
-* *max_repositories_changed* The maximum number of repositories to change. Used in Organisation mode.
- * *nuget_sources* Semicolon-separated list of NuGet repositories to use when searching for updates and when installing them.
- * *log_level*. Controls how much output is displayed. Values are, from least output to most output: `Silent`, `Terse`, `Info`, `Verbose`.
- * *allowed_version_change* The greatest level of update that is allowed to packages, based on the version number difference. Values are:  `Major`, `Minor`, `Patch`.
+ *  *age* The minimum package age. In order to not consume packages immediately after they are released, exclude updates that do not meet a minimum age.
+The default is 7 days.
+This age is the duration between the published date of the selected package update and now.
+ A value can be expressed in command options as an integer and a unit suffix,
+where the unit is one of `h` for hour, `d` for days, `w` for weeks. A zero with no unit is also allowed.
+Examples: `0` = zero, `12h` = 12 hours, `3d` = 3 days, `2w` = two weeks.
+
+ * *change* The greatest level of update that is allowed to packages, based on the version number difference. Values are:  `Major`, `Minor`, `Patch`.
  See [Semver](http://semver.org/) for what these mean.
  The default value `Major` will allow updates to the overall latest version even if it means accepting a new major version.
 
@@ -75,56 +110,18 @@ $ dotnet run mode=organisation t=<GitToken> github_organisation_name=<OrgName>
     * If you set the allowed version change to `Minor`, you will get an update to `1.3.0` as now changes to the major version number are not allowed. Version `1.2.4` is also allowed, but the largest allowed update is applied.
     * If the allowed version change is `Patch` you will only get an update to version `1.2.4`.
 
- * *fork_mode* Values are `PreferFork`, `PreferSingleRepository` and `SingleRepositoryOnly`. Prefer to make branches on a fork of the target repository, or on that repository itself. See the section "Branches, forks and pull requests" below.
- * *report_mode* Values are `Off`, `On`, `ReportOnly`. This setting controls if a CSV report file of possible updates is generated. The default value `Off` means that no report is generated. `On` will generate it and then proceed with the run, `ReportOnly` is used to generate the report and then exit without making any PRs.
-
- *  *min_package_age* In order to not consume packages immediately after they are released, exclude updates that do not meet a minimum age.
-The default is 7 days.
-This age is the duration between the published date of the selected package update and now.
- A value can be expressed in command options as an integer and a unit suffix,
-where the unit is one of `h` for hour, `d` for days, `w` for weeks. A zero with no unit is also allowed.
-Examples: `0` = zero, `12h` = 12 hours, `3d` = 3 days, `2w` = two weeks.
- * *labels* Semicolon-separated list of labels to apply to GitHub pull requests.
-
-## Command-line arguments
-
-| Name                             | Required                   |
-|----------------------------------|----------------------------|
-| mode (m)                         | Yes                        |
-| t                                | No                         |
-| github_repository_uri (repo)     | Yes in Repository mode     |
-| github_organisation_name (org)   | Yes in Organisation mode   |
-| api                              | No                         |
-| maxpr                            | No                         |
-| maxrepo                          | No                         |
-| log                              | No                         |
-| include (i)                      | No                         |
-| exclude (e)                      | No                         |
-| sources                          | No                         |
-| change                           | No                         |
-| fork                             | No                         |
-| report                           | No                         |
-| age                              | No                         |
-| dir                              | No                         |
-| labels                           | No                         |
-
- * *mode* One of `repository`, `organisation`, `inspect`, `update` or synonyms `repo` and `org`.
- * *t* Overrides `NuKeeper_github_token` in environment variables.
- * *github_repository_uri* The repository to scan. Required in `repository` mode, not used `organisation` mode. Aliased to `repo`.
- * *github_organisation_name* the organisation to scan. Required in `organisation` mode, not used in `repository` mode. Aliased to `org`.
- * *api* Overrides `github_api_endpoint` in `config.json`. Must be a fully qualified URL.
- * *maxpr* Overrides `max_pull_requests_per_repository` in `config.json`.
- * *maxrepo* Overrides `max_repositories_changed` in `config.json`.
- * *log* Overrides `log_level` in `config.json`.
- * *include* Only consider packages matching this regex pattern.
  * *exclude* Do not consider packages matching this regex pattern.
- * *sources* Overrides `nuget_sources` in `config.json`.
- * *change* Overrides  `allowed_version_change` in `config.json`
- * *fork* Overrides  `fork_mode` in `config.json`
- * *report* Overrides `report_mode` in `config.json`
- * *age* Overrides `min_package_age` in `config.json`
- * *dir* Directory the folder to inspect in `inspect` mode. Not used in other modes.
- * *labels* Overrides `github_labels` in `config.json`.
+ * *include* Only consider packages matching this regex pattern.
+ * *source* Specifies a NuGet package source to use during the operation. This setting overrides all of the sources specified in the `NuGet.config` files. Multiple sources can be provided by specifying this option multiple times. 
+ * *verbosity*. Controls how much log output is displayed. Values are, from least output to most output: `Quiet`, `Minimal`, `Normal`, `Detailed`. `Quiet` should produce no output unless there is an error, and `Detailed` is suitable for debugging issues.  You can also use short names for these log levels: `Q`, `M`, `N`, `D`.
+
+ * *api* This is the api endpoint for the GitHub instance you're targeting. If you are using an internal GitHub server and not the public one, you must set it to the api url for your GitHub server. The value will be e.g. `https://github.mycompany.com/api/v3`. 
+ * *fork* Values are `PreferFork`, `PreferSingleRepository` and `SingleRepositoryOnly`. Prefer to make branches on a fork of the target repository, or on that repository itself. See the section "Branches, forks and pull requests" below.
+ * *label* Label to apply to GitHub pull requests. Can be specified multiple times. 
+ * *maxpr* The maximum number of pull requests to raise on any repository. Used in Repository and Organisation modes.
+ * *maxrepo* The maximum number of repositories to change. Used in Organisation mode.
+ * *report* Values are `Off`, `On`, `ReportOnly`. This setting controls if a CSV report file of possible updates is generated. The default value `Off` means that no report is generated. `On` will generate it and then proceed with the run, `ReportOnly` is used to generate the report and then exit without making any PRs.
+
 
 
 # Branches, forks and pull requests
