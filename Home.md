@@ -52,7 +52,7 @@ Command lines called: `nuget.exe` and/or `dotnet`.
 
 ### Source control
 
-NuKeeper works with GitHub and git, no other source control systems are supported for raising pull requests. You can however use the public `github.com`, or an internal hosted GitHub instance by specifying its location with the `-api` option. You can also apply changes locally.
+NuKeeper works with GitHub and git, no other source control systems are supported for raising pull requests. You can however use the public `github.com`, or an internal hosted GitHub instance by specifying its location with the `--api` option. You can also apply changes locally.
 
 ### Package tools required
 
