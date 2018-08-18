@@ -1,5 +1,3 @@
-# NuKeeper Configuration
-
 ![NuKeeper Logo](https://github.com/NuKeeperDotNet/NuKeeper/blob/master/assets/NuKeeperTopBar.jpg)
 
 This page details all commands, command arguments and options in **NuKeeper**.
