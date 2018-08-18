@@ -9,7 +9,6 @@ NuKeeper is [a global tool on NuGet](https://www.nuget.org/packages/NuKeeper/). 
 [![Gitter](https://img.shields.io/gitter/room/NuKeeperDotNet/Lobby.js.svg?maxAge=2592000)](https://gitter.im/NuKeeperDotNet/Lobby)
 [![NuGet](https://img.shields.io/nuget/v/NuKeeper.svg?maxAge=3600)](https://www.nuget.org/packages/NuKeeper/)
 
-
 ## Other pages
 
 * [Getting Started](Getting-Started)
@@ -17,9 +16,9 @@ NuKeeper is [a global tool on NuGet](https://www.nuget.org/packages/NuKeeper/). 
 
 ## What
 
-NuKeeper automates the routine task of discovering and applying NuGet package updates.
+**NuKeeper** automates the routine task of discovering and applying NuGet package updates.
 
-NuKeeper will compare the NuGet packages used in your solution to the latest versions available on [NuGet.org](https://www.nuget.org), and 
+NuKeeper will compare the NuGet packages used in your solution to the latest versions available on [NuGet.org](https://www.nuget.org), and:
 
 * List available NuGet package updates on .NET code on the local file system or on a GitHub server.
 * Apply NuGet package updates to .NET code on the local file system.
@@ -27,7 +26,7 @@ NuKeeper will compare the NuGet packages used in your solution to the latest ver
 
 ## Why
 
-Package update automation is necessary because .Net developers are bad at applying NuGet package updates. To increase visibility of package updates, and decrease cycle time.
+Package update automation is necessary because .NET developers are bad at applying NuGet package updates. To increase visibility of package updates, and decrease cycle time.
 
 Why do we deploy code changes frequently but seldom update NuGet packages? In [Continuous delivery](https://en.wikipedia.org/wiki/Continuous_delivery), we know that there is a vicious cycle of "deploys are infrequent and contain lots of changes, therefore deploys are hard and dangerous, therefore deploys are infrequent and contain lots of changes" and a virtuous cycle of "deploys are frequent and contain incremental changes, therefore deploys are easy and low risk, therefore deploys are frequent and contain incremental changes" and so we work hard to move into the second cycle, and afterwards, life is easier.
 
@@ -42,9 +41,9 @@ NuKeeper was designed from the start to work on .NET Core and .NET Full Framewor
 NuKeeper will also work in `.vbproj` and `.fsproj` project files.
 
 Libraries:
- * [LibGit2Sharp](https://www.nuget.org/packages/LibGit2Sharp) for git automation.
- * [Octokit](https://www.nuget.org/packages/Octokit/) for GitHub automation.
- * [NuGet.Protocol](https://www.nuget.org/packages/NuGet.Protocol/) for NuGet api queries.
+* [LibGit2Sharp](https://www.nuget.org/packages/LibGit2Sharp) for git automation.
+* [Octokit](https://www.nuget.org/packages/Octokit/) for GitHub automation.
+* [NuGet.Protocol](https://www.nuget.org/packages/NuGet.Protocol/) for NuGet api queries.
 
 Command lines called: `nuget.exe` and/or `dotnet`.
 
