@@ -19,15 +19,16 @@ Update NuKeeper with:
 # Using NuKeeper
 
 Running `NuKeeper` with no arguments shows the help.
-````
+
+```bat
 NuKeeper --help
-````
+```
 
 Help on a NuKeeper command
 
-````
+```bat
 NuKeeper repo --help
-````
+```
 
 ## Using NuKeeper Inspect code
 
@@ -35,14 +36,14 @@ Use the inspect command to show updates that can be applied to a solution.
 
 Inspect the current folder:
 
-````
+```bat
 cd C:\code\MyApp
 NuKeeper inspect
 ````
 
 This produces output e.g.
 
-````
+```txt
 Found 2 package updates
 Total package age:
  Days: 12
@@ -50,38 +51,42 @@ Total package age:
 
 Microsoft.Extensions.Configuration.Json to 2.1.0 from 2.0.2 in 1 place since 13 days ago.
 Swashbuckle.AspNetCore to 2.5.0 from 2.4.0 in 1 place since 6 days ago.
-````
+```
 
 [LibYear](https://libyear.com/) is "a simple measure of software dependency freshness". [There is a similar tool for .NET](https://stevedesmond.ca/blog/happy-libyear).
 
 You can inspect a different folder:
 
-````
+```bat
 NuKeeper inspect C:\code\MyApp
-````
+```
 
 ## Update command
 
 Use the update command to apply an update to code.
 
 Apply a update chosen by NuKeeper to a solution:
-````
+
+```bat
 cd C:\code\MyApp
 NuKeeper update
-````
+```
+
 or
 
-````
+```bat
 NuKeeper update C:\code\MyApp
-````
+```
 
 Apply an update to a particular package:
-````
+
+```bat
 NuKeeper update C:\code\MyApp --include SomePackageThatIWant
-````
+```
 
 Exclude updates to a particular package:
-````
+
+```bat
 NuKeeper update C:\code\MyApp --exclude SomePackageThatIDoNotWant
 ````
 
@@ -94,9 +99,9 @@ Exclude specifies that packages that match the pattern will _not_ be applied. In
 
 The patterns are regular expressions. This is not a regular expression tutorial, but it is worth knowing a few common ways to use it:
 
- * By default, it is substring match. e.g. `--include NLog` will include all package names that contain the text `NLog`.
- * You can [anchor](https://docs.microsoft.com/en-us/dotnet/standard/base-types/anchors-in-regular-expressions) the match with `^` at the start or `$` at the end to ensure that the package name starts and/or ends with the specified text. Using both start and end anchors means that it must be an exact match for the whole package name. e.g. `i=^NLog$` will include only the package `NLog`.
- * You can use `|` as an "or" to match one of several things. However since on the command line the `|` has special meaning to pipe command output, you have to escape it as `^|`. e.g.  exclude updates to framework packages: `e=(Microsoft^|System^|NETStandard^|AspNet)`
+* By default, it is substring match. e.g. `--include NLog` will include all package names that contain the text `NLog`.
+* You can [anchor](https://docs.microsoft.com/en-us/dotnet/standard/base-types/anchors-in-regular-expressions) the match with `^` at the start or `$` at the end to ensure that the package name starts and/or ends with the specified text. Using both start and end anchors means that it must be an exact match for the whole package name. e.g. `i=^NLog$` will include only the package `NLog`.
+* You can use `|` as an "or" to match one of several things. However since on the command line the `|` has special meaning to pipe command output, you have to escape it as `^|`. e.g.  exclude updates to framework packages: `e=(Microsoft^|System^|NETStandard^|AspNet)`
 
 ### Restricting updates
 
@@ -104,9 +109,10 @@ The patterns are regular expressions. This is not a regular expression tutorial,
 
 When I do not want major version changes, only minor or patch version changes.
 
-````
+```bat
 NuKeeper update --change minor
-````
+```
+
 e.g. An update from version `1.2.3` to version `1.5.0` will be selected even if version `2.0.0` is also available. [Semantic versioning](https://semver.org/ "Semantic Versioning documentation") calls these three numbers `major`, `minor` and `patch` versions. If semantic versioning is being well-used, then breaking changes only appear in major versions.
 
 The default value is `major`.
@@ -115,31 +121,31 @@ The default value is `major`.
 
 When I am cautious, only want updates that have been available for 3 weeks or more.
 
-````
+```bat
 NuKeeper update --age 3w
-````
+```
 
 You can specify minimum update age in weeks (`w`), days (`d`) or hours (`h`), e.g. `--age 6w`, or `--age 12h`. The default is 7 days. You can use zero (`0`) on it's own.
-
 
 This is a precaution against being on the "bleeding edge" by taking new packages immediately. Sometimes issues are discovered just after package release, and the package is removed or replaced by a `x.0.1` fix release.
 
 When I am living on the edge, I will take updates as soon as they are available.
 
-````
+```bat
 NuKeeper update --age 0
-````
+```
 
 ### Custom NuGet feeds
 
-If you have an internal NugGet package feed, then you can specify a list of NuGet sources on the command line. e.g. 
-```` 
+If you have an internal NugGet package feed, then you can specify a list of NuGet sources on the command line. e.g.
+
+```bat
 NuKeeper update --source https://api.nuget.org/v3/index.json --source http://packages.mycompany.com/nugetfeed
-````
+```
 
 If you override this, you can chose to include the global public `api.nuget.org` feed or not. You may not need to, if your internal feed proxies the nuget.org feed.
 
-## Repository command 
+## Repository command
 
 Use the repository command to raise multiple pull requests against a GitHub repository. The repository does not need to be present on the file system beforehand. It will be fetched to a temporary folder.
 
@@ -149,17 +155,17 @@ Raising a pull request is intended to hook into the automated tests and manual r
 
 In order to work with GitHub repositories, you will first need [a GitHub personal access token](https://help.github.com/articles/creating-a-personal-access-token-for-the-command-line/).
 
-````
+```bat
 NuKeeper repo https://github.com/NuKeeperDotNet/NuKeeper mygithubtoken
-````
+```
 
-#### Hidden token
+### Hidden token
 
 The GitHub token is a secret; often you don't want to put it on the command line, e.g. if this command line is in a script stored in a public repository. In that case, you can put it in the environment variable `NuKeeper_github_token` and NuKeeper will automatically read it from there.
 
-````
+```bat
 set NuKeeper_github_token=mygithubtoken
-````
+```
 
 ### Custom GitHub API server
 
@@ -179,21 +185,21 @@ NuKeeper sorts the pull requests, using heuristics so that more impactful update
 
 `--age 10d` Do not apply any version change until it has been available for 10 days. The default is 7 days. You can also specify this value in weeks with e.g. `age=6w` or hours with e.g. `age=12h`.
 
-## Organisation command 
+## Organisation command
 
 Use the organisation command to raise multiple pull requests against multiple GitHub repositories within the same [GitHub Organisation](https://help.github.com/articles/about-organizations/).
 
-````
+```bat
 NuKeeper org myteam mygithubtoken
-````
+```
 
 ## Global command
 
-Use the global command to update a particular package across your entire github server. 
+Use the global command to update a particular package across your entire github server.
 
-````
+```bat
 NuKeeper global mygithubtoken --include PackageToUpdate --api https://github.mycompany.com/api/v3
-````
+```
 
 ---
 
