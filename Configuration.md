@@ -27,7 +27,7 @@ NuKeeper inspect c:\code\MyProject
 
 ## Update command
 
-The update command is used to look at files already present on a file system and apply an update locally, without any git or GitHub interaction. A git token is not needed. Only one update is applied per run. The path is a command-specific parameter as in `inspect`.
+The update command is used to look at files already present on a file system and apply an update locally, without any git or GitHub interaction. A git token is not needed. One update is applied per run, unless this limit is increased with the `maxupdate` option. The path is a command-specific parameter as in `inspect`.
 
 ```bat
 NuKeeper update c:\code\MyProject
