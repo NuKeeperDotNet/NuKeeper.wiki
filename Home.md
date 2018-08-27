@@ -44,6 +44,8 @@ Libraries:
 * [LibGit2Sharp](https://www.nuget.org/packages/LibGit2Sharp) for git automation.
 * [Octokit](https://www.nuget.org/packages/Octokit/) for GitHub automation.
 * [NuGet.Protocol](https://www.nuget.org/packages/NuGet.Protocol/) for NuGet api queries.
+* [NuGet.CommandLine](https://www.nuget.org/packages/NuGet.CommandLine/) for updating `packages.config` style projects.
+* [McMaster.Extensions.CommandLineUtils](https://www.nuget.org/packages/McMaster.Extensions.CommandLineUtils/) for command line parsing.
 
 Command lines called: `nuget.exe` and/or `dotnet`.
 
