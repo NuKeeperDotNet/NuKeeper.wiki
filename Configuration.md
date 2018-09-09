@@ -133,6 +133,11 @@ Examples: `0` = zero, `12h` = 12 hours, `3d` = 3 days, `2w` = two weeks.
 * *maxupdate* The default value is 1. When changed, multiple updates can be applied in a single `update` run. If multiple applicable updates are found, up to this number will be applied.
 * *includerepos* A regex to filter repositories by name. Only consider repositories where the name matches this regex pattern. Used in Organisation and Global mode.
 * *excluderepos* A regex to filter repositories by name. Do not consider repositories where the name matches this regex pattern. Used in Organisation and Global mode.
+
+## Options stored in file
+
+Some options can be stored in a file. If a file is found in the current folder with name `nukeeper.settings.json` then the following settings will be read from it: `Age`, `Api`, `Include`, `Exclude`, `IncludeRepos`, `ExcludeRepos`, `Label`. All command-line values will take precedence over the file values.
+
 ## Branches, forks and pull requests
 
 Nukeeper needs a repository that it can pull a copy of the code from, and a repository that it can push a new branch to. These might or might not be the same repository.
