@@ -136,7 +136,19 @@ Examples: `0` = zero, `12h` = 12 hours, `3d` = 3 days, `2w` = two weeks.
 
 ## Options stored in file
 
-Some options can be stored in a file. If a file is found in the current folder with name `nukeeper.settings.json` then the following settings will be read from it: `Age`, `Api`, `Include`, `Exclude`, `IncludeRepos`, `ExcludeRepos`, `Label`. All command-line values will take precedence over the file values.
+Some options can be stored in a file, in order to make the commandline shorter or re-use values across runs. If a file is found in the current folder with name `nukeeper.settings.json` then the following settings will be read from it: `Age`, `Api`, `Include`, `Exclude`, `IncludeRepos`, `ExcludeRepos`, `Label`. All command-line values will take precedence over the file values.
+
+
+e.g. 
+
+```json
+{
+  "age": "8d",
+  "api": "https://github.contoso.com/api/v3",
+  "exclude": "^Microsoft.AspNetCore",
+  "label": "automated"
+}
+```
 
 ## Branches, forks and pull requests
 
