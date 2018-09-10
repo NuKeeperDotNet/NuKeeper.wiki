@@ -100,8 +100,8 @@ The global command is used to apply updates to all repositories on a server. The
 |             |           |                           |                         |
 | maxrepo     | x         | `org`, `global`           | 10                      |
 | maxupdate   | m         | `update`                  | 1                       |
-| includerepos| er        | `org`, `global            | _null_                  |
-| excluderepos| ir        | `org`, `global            | _null_                  |
+| includerepos| ir        | `org`, `global`           | _null_                  |
+| excluderepos| er        | `org`, `global`           | _null_                  |
 
 *  *age* The minimum package age. In order to not consume packages immediately after they are released, exclude updates that do not meet a minimum age.
 The default is 7 days.
