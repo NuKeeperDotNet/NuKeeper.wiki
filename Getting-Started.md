@@ -137,15 +137,18 @@ NuKeeper update --age 0
 
 ### Custom NuGet feeds
 
-It is recommended that you use a `NuGet.config` file in your repository, that will be used by other tools as well as by NuKeeper in order to specify which package sources to get new packages from. 
-
-If you do not have this file, then NuKeeper will fall back to using only the public NuGet.org feed at `https://api.nuget.org/v3/index.json`. If neither of these options are what you need, then you can specify a list of NuGet sources on the command line. e.g.
+If you have a custom or private NuGet feed, it is recommended that you use [a `NuGet.config` file](https://docs.microsoft.com/en-us/nuget/reference/nuget-config-file#packagesources) in your repository. It will be used by NuKeeper, and by other tools. You can specify a list of NuGet sources on the command line. e.g.
 
 ```bat
 NuKeeper update --source https://api.nuget.org/v3/index.json --source http://packages.mycompany.com/nugetfeed
 ```
 
 If you override this, you can chose to include the global public `api.nuget.org` feed or not. You may not need to, if your internal feed proxies the nuget.org feed.
+
+The order of precedence is:
+ 1) sources on command line
+ 2) `NuGet.config` file
+ 3) Default public Nuget.org feed
 
 ## Repository command
 
