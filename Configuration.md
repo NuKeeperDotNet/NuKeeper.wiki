@@ -12,7 +12,7 @@ Options are e.g. either of the form `--option value` or `-o value` - they have a
 
 ## Inspect command
 
-The Inspect command is used to look at files already present on a file system and report possible updates, without any git or GitHub interaction, or changes made locally. A git token is not needed.
+The Inspect command is used to look at files already present on a file system and report possible updates, without any git or GitHub interaction, or changes made locally.
 
 ```bat
 cd  c:\code\MyProject
@@ -27,7 +27,7 @@ NuKeeper inspect c:\code\MyProject
 
 ## Update command
 
-The update command is used to look at files already present on a file system and apply an update locally, without any git or GitHub interaction. A git token is not needed. The path is a command-specific parameter as in `inspect`.
+The update command is used to look at files already present on a file system and apply an update locally, without any git or GitHub interaction. The path is an optional parameter as in `inspect`.
 
 ```bat
 NuKeeper update c:\code\MyProject
