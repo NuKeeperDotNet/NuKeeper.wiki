@@ -148,7 +148,7 @@ If you override this, you can chose to include the global public `api.nuget.org`
 The order of precedence is:
  1) sources on command line
  2) `NuGet.config` file
- 3) Default public Nuget.org feed
+ 3) Default public NuGet.org feed
 
 ## Repository command
 
