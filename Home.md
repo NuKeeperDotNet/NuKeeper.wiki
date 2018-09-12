@@ -40,6 +40,8 @@ NuKeeper was designed from the start to work on .NET Core and .NET Full Framewor
 
 NuKeeper will also work in `.vbproj` and `.fsproj` project files.
 
+Private package sources are supported. To specify package sources other than the public NuGet.org feed, it is recommended that you use [a `NuGet.config` file](https://docs.microsoft.com/en-us/nuget/reference/nuget-config-file#packagesources) in your repository. It will be used by NuKeeper, and by other tools. NuKeeper also allows these sources to be specified on the command line. 
+
 Libraries:
 * [LibGit2Sharp](https://www.nuget.org/packages/LibGit2Sharp) for git automation.
 * [Octokit](https://www.nuget.org/packages/Octokit/) for GitHub automation.
