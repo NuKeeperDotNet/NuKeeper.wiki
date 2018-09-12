@@ -48,7 +48,7 @@ The repository command is used to perform version checks and generate pull reque
 NuKeeper repo <RepoUri> <GitToken>
 ```
 
-The repository Uri and the git token are command-specific parameters.
+The repository Uri and the git token are command-specific required parameters.
 
 The repository does not need to be already present on the machine. It will be fetched over git.
 
@@ -60,7 +60,7 @@ The Organisation command is used to perform the checks and generate pull request
 NuKeeper org <OrgName> <GitToken>
 ```
 
-The organisation name and the git token are command-specific parameters. The Git token can be omitted if it is in the environment variables.
+The organisation name and the git token are required command-specific parameters. The Git token can be omitted if it is found in the environment variables.
 
 ## Global command
 
@@ -76,7 +76,7 @@ The global command is used to apply updates to all repositories on a server. The
 |----------------------------------|-----------------------------------------------------------------|
 | NuKeeper_github_token            | Required for GitHub operations, unless provided on command line |
 
-* *NuKeeper_github_token* You will need to [create a github personal access token](https://help.github.com/articles/creating-a-personal-access-token-for-the-command-line/) to authorise access to your github server in order to raise PRs. Be sure to check the "repo" scope when creating the token.
+* *NuKeeper_github_token* You will need to [create a GitHub personal access token](https://help.github.com/articles/creating-a-personal-access-token-for-the-command-line/) to authorise access to your GitHub server in order to raise pull requests. Be sure to check the "repo" scope when creating the token.
 
  If you have just created the environment variables, remember to restart your terminal and IDE before proceeding.
 
