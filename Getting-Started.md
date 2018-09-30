@@ -78,6 +78,12 @@ or
 NuKeeper update C:\code\MyApp
 ```
 
+Apply up to ten package updates in a run:
+
+```bat
+NuKeeper update C:\code\MyApp --maxupdate 10
+```
+
 Apply an update to a particular package:
 
 ```bat
@@ -89,6 +95,9 @@ Exclude updates to a particular package:
 ```bat
 NuKeeper update C:\code\MyApp --exclude SomePackageThatIDoNotWant
 ````
+
+Apply updates to all packages of the AWS SDK:
+NuKeeper update C:\code\MyApp --include ^AWSSDK. --maxupdate 30
 
 ### Include and exclude
 
@@ -161,7 +170,19 @@ Raising a pull request is intended to hook into the automated tests and manual r
 In order to work with GitHub repositories, you will first need [a GitHub personal access token](https://help.github.com/articles/creating-a-personal-access-token-for-the-command-line/).
 
 ```bat
-NuKeeper repo https://github.com/NuKeeperDotNet/NuKeeper mygithubtoken
+NuKeeper repo https://github.com/myorg/myrepo mygithubtoken
+```
+
+I want one Pull Request that applies a top ten updates to my repository
+
+```bat
+NuKeeper repo https://github.com/myorg/myrepo mygithubtoken --maxpr 10 --consolidate
+```
+
+I want one Pull Request that applies  updates to all packages of the AWS SDK:
+
+```bat
+NuKeeper repo https://github.com/myorg/myrepo mygithubtoken --maxpr 30 --include ^AWSSDK. --consolidate
 ```
 
 ### Hidden token
