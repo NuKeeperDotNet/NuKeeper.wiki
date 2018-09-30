@@ -39,7 +39,6 @@ A maximum of one applicable update is applied per run, unless this limit is incr
 NuKeeper update c:\code\MyProject --maxupdate 5
 ```
 
-
 ## Repository command
 
 The repository command is used to perform version checks and generate pull requests for a single repository. Point it at the https url of a GitHub repository, like this:
@@ -91,17 +90,20 @@ The global command is used to apply updates to all repositories on a server. The
 | include     | i         | _all_                     | _null_                  |
 | source      | s         | _all_                     |[NuGet.org public api url](https://api.nuget.org/v3/index.json)|
 | verbosity   | v         | _all_                     | Normal                  |
+| logfile     | lf        | _all_                     | _null_                  |
 |             |           |                           |                         |
 | api         | g         | `repo`, `org`, `global`   |[GitHub.com public api url](https://api.github.com/)|
 | fork        | f         | `repo`, `org`, `global`   | PreferFork              |
 | label       | l         | `repo`, `org`, `global`   | 'nukeeper'              |
 | maxpr       | p         | `repo`, `org`, `global`   | 3                       |
 | report      | r         | `repo`, `org`, `global`   | Off                     |
+| consolidate | co        | `repo`, `org`, `global`   | false                   |
 |             |           |                           |                         |
 | maxrepo     | x         | `org`, `global`           | 10                      |
 | maxupdate   | m         | `update`                  | 1                       |
 | includerepos| ir        | `org`, `global`           | _null_                  |
 | excluderepos| er        | `org`, `global`           | _null_                  |
+
 
 *  *age* The minimum package age. In order to not consume packages immediately after they are released, exclude updates that do not meet a minimum age.
 The default is 7 days.
@@ -114,15 +116,16 @@ Examples: `0` = zero, `12h` = 12 hours, `3d` = 3 days, `2w` = two weeks.
  See [Semver](http://semver.org/) for what these mean.
  The default value `Major` will allow updates to the overall latest version even if it means accepting a new major version.
 
-    For example, if you are currently using package `Foo` at version `1.2.3` and these new versions are available: `1.2.4` - a patch version change, `1.3.0` - a minor version change and `2.0.0` - a new major version.
-    * If the allowed version change is `Major` (the default) you will get an update to the overall latest version, i.e. `2.0.0`.
-    * If you set the allowed version change to `Minor`, you will get an update to `1.3.0` as now changes to the major version number are not allowed. Version `1.2.4` is also allowed, but the largest allowed update is applied.
-    * If the allowed version change is `Patch` you will only get an update to version `1.2.4`.
+  For example, if you are currently using package `Foo` at version `1.2.3` and these new versions are available: `1.2.4` - a patch version change, `1.3.0` - a minor version change and `2.0.0` - a new major version.
+  * If the allowed version change is `Major` (the default) you will get an update to the overall latest version, i.e. `2.0.0`.
+  * If you set the allowed version change to `Minor`, you will get an update to `1.3.0` as now changes to the major version number are not allowed. Version `1.2.4` is also allowed, but the largest allowed update is applied.
+  * If the allowed version change is `Patch` you will only get an update to version `1.2.4`.
 
 * *exclude* Do not consider packages matching this regex pattern.
 * *include* Only consider packages matching this regex pattern.
 * *source* Specifies a NuGet package source to use during the operation. This setting overrides all of the sources specified in the `NuGet.config` files. Multiple sources can be provided by specifying this option multiple times. 
 * *verbosity*. Controls how much log output is displayed. Values are, from least output to most output: `Quiet`, `Minimal`, `Normal`, `Detailed`. `Quiet` should produce no output unless there is an error, and `Detailed` is suitable for debugging issues.  You can also use short names for these log levels: `Q`, `M`, `N`, `D`.
+* *logfile* when set, log output will be appended to the named file instead of going to console.
 
 * *api* This is the api endpoint for the GitHub instance you're targeting. If you are using an internal GitHub server and not the public one, you must set it to the api url for your GitHub server. The value will be e.g. `https://github.mycompany.com/api/v3`. 
 * *fork* Values are `PreferFork`, `PreferSingleRepository` and `SingleRepositoryOnly`. Prefer to make branches on a fork of the target repository, or on that repository itself. See the section "Branches, forks and pull requests" below.
@@ -130,22 +133,25 @@ Examples: `0` = zero, `12h` = 12 hours, `3d` = 3 days, `2w` = two weeks.
 * *maxpr* The maximum number of pull requests to raise on any repository. Used in Repository, Organisation and Global modes.
 * *maxrepo* The maximum number of repositories to change. Used in Organisation and Global mode.
 * *report* Values are `Off`, `On`, `ReportOnly`. This setting controls if a CSV report file of possible updates is generated. The default value `Off` means that no report is generated. `On` will generate it and then proceed with the run, `ReportOnly` is used to generate the report and then exit without making any PRs.
+* *consolidate* Consolidate updates into a single pull request, instead of the default of 1 pull request per package.
+
 * *maxupdate* The default value is 1. When changed, multiple updates can be applied in a single `update` run. If multiple applicable updates are found, up to this number will be applied.
 * *includerepos* A regex to filter repositories by name. Only consider repositories where the name matches this regex pattern. Used in Organisation and Global mode.
 * *excluderepos* A regex to filter repositories by name. Do not consider repositories where the name matches this regex pattern. Used in Organisation and Global mode.
 
 ## Options stored in file
 
-Some options can be stored in a file, in order to make the commandline shorter or re-use values across runs. If a file is found in the current folder with name `nukeeper.settings.json` then the following settings can be read from file: `Age`, `Api`, `Include`, `Exclude`, `Verbosity`, `Change`, `IncludeRepos`, `ExcludeRepos`, `Label`, `MaxPr`, `MaxRepo`. Keys in the file are not case sensitive. The value for `Label` should be an array of strings, and other values are either number or string as appropriate. 
+Some options can be stored in a file, in order to make the commandline shorter or re-use values across runs. If a file is found in the current folder with name `nukeeper.settings.json` then the following settings can be read from file: `Age`, `Api`, `Consolidate`, `Include`, `Exclude`, `Verbosity`, `Change`, `IncludeRepos`, `ExcludeRepos`, `Label`, `LogFile`, `MaxPr`, `MaxRepo`. Keys in the file are not case sensitive. The value for `Label` should be an array of strings, and other values are either number, bool or string as appropriate.
 
 When a value is present on both commandline and file, command-line values will take precedence over the file values, i.e. the fallback sequence is the first command-line value, then file, then the default.
 
-e.g. 
+e.g.
 
 ```json
 {
   "age": "8d",
   "api": "https://github.contoso.com/api/v3",
+  "onsolidate": true,
   "exclude": "^Microsoft.AspNetCore",
   "label": [ "automated", "nukeeper" ],
   "maxPr": 10
