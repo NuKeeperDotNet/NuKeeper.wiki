@@ -94,10 +94,13 @@ Exclude updates to a particular package:
 
 ```bat
 NuKeeper update C:\code\MyApp --exclude SomePackageThatIDoNotWant
-````
+```
 
 Apply updates to all packages of the AWS SDK:
+
+```bat
 NuKeeper update C:\code\MyApp --include ^AWSSDK. --maxupdate 30
+```
 
 ### Include and exclude
 
