@@ -2,7 +2,7 @@
 
 This page details all commands, command arguments and options in **NuKeeper**.
 
-In general the syntax is `NuKeeper <command> command-arguments options`. We aim for these to work in a similar way to [dotnet](https://docs.microsoft.com/en-us/dotnet/core/tools/dotnet).
+In general the syntax is `nukeeper <command> command-arguments options`. We aim for these to work in a similar way to [dotnet](https://docs.microsoft.com/en-us/dotnet/core/tools/dotnet).
 
 Command must be one of `inspect`, `update`, `repo`, `org`, `global`.  if no command is given, help is shown.
 
@@ -16,13 +16,13 @@ The Inspect command is used to look at files already present on a file system an
 
 ```bat
 cd  c:\code\MyProject
-NuKeeper inspect
+nukeeper inspect
 ```
 
 The path is a command-specific parameter. If not specified, the current folder will be used. e.g.
 
 ```bat
-NuKeeper inspect c:\code\MyProject
+nukeeper inspect c:\code\MyProject
 ```
 
 ## Update command
@@ -30,13 +30,13 @@ NuKeeper inspect c:\code\MyProject
 The update command is used to look at files already present on a file system and apply an update locally, without any git or GitHub interaction. The path is an optional parameter as in `inspect`.
 
 ```bat
-NuKeeper update c:\code\MyProject
+nukeeper update c:\code\MyProject
 ```
 
 A maximum of one applicable update is applied per run, unless this limit is increased with the `--maxupdate` option.
 
 ```bat
-NuKeeper update c:\code\MyProject --maxupdate 5
+nukeeper update c:\code\MyProject --maxupdate 5
 ```
 
 ## Repository command
@@ -44,7 +44,7 @@ NuKeeper update c:\code\MyProject --maxupdate 5
 The repository command is used to perform version checks and generate pull requests for a single repository. Point it at the https url of a GitHub repository, like this:
 
 ```bat
-NuKeeper repo <RepoUri> <GitToken>
+nukeeper repo <RepoUri> <GitToken>
 ```
 
 The repository Uri and the git token are command-specific required parameters.
@@ -56,7 +56,7 @@ The repository does not need to be already present on the machine. It will be fe
 The Organisation command is used to perform the checks and generate pull requests for all repositories in the specified organisation that the provided `GitToken` has access to.
 
 ```bat
-NuKeeper org <OrgName> <GitToken>
+nukeeper org <OrgName> <GitToken>
 ```
 
 The organisation name and the git token are required command-specific parameters. The Git token can be omitted if it is found in the environment variables.
