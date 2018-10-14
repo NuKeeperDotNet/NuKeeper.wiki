@@ -10,15 +10,15 @@ NuKeeper [can be found on NuGet as a global tool](https://www.nuget.org/packages
 
 Install NuKeeper with:
 
-`dotnet tool install --global nukeeper`
+`dotnet tool install nukeeper --global`
 
 Update NuKeeper with:
 
-`dotnet tool update --global nukeeper`
+`dotnet tool update nukeeper --global`
 
 # Using NuKeeper
 
-Running `NuKeeper` with no arguments shows the help.
+Running `nukeeper` with no arguments shows the help.
 
 ```bat
 nukeeper --help
