@@ -10,24 +10,24 @@ NuKeeper [can be found on NuGet as a global tool](https://www.nuget.org/packages
 
 Install NuKeeper with:
 
-`dotnet tool install --global NuKeeper`
+`dotnet tool install --global nukeeper`
 
 Update NuKeeper with:
 
-`dotnet tool update --global NuKeeper`
+`dotnet tool update --global nukeeper`
 
 # Using NuKeeper
 
 Running `NuKeeper` with no arguments shows the help.
 
 ```bat
-NuKeeper --help
+nukeeper --help
 ```
 
 Help on a NuKeeper command
 
 ```bat
-NuKeeper repo --help
+nukeeper repo --help
 ```
 
 ## Using NuKeeper Inspect code
@@ -38,7 +38,7 @@ Inspect the current folder:
 
 ```bat
 cd C:\code\MyApp
-NuKeeper inspect
+nukeeper inspect
 ````
 
 This produces output e.g.
@@ -58,7 +58,7 @@ Swashbuckle.AspNetCore to 2.5.0 from 2.4.0 in 1 place since 6 days ago.
 You can inspect a different folder:
 
 ```bat
-NuKeeper inspect C:\code\MyApp
+nukeeper inspect C:\code\MyApp
 ```
 
 ## Update command
@@ -69,37 +69,37 @@ Apply a update chosen by NuKeeper to a solution:
 
 ```bat
 cd C:\code\MyApp
-NuKeeper update
+nukeeper update
 ```
 
 or
 
 ```bat
-NuKeeper update C:\code\MyApp
+nukeeper update C:\code\MyApp
 ```
 
 Apply up to ten package updates in a run:
 
 ```bat
-NuKeeper update C:\code\MyApp --maxupdate 10
+nukeeper update C:\code\MyApp --maxupdate 10
 ```
 
 Apply an update to a particular package:
 
 ```bat
-NuKeeper update C:\code\MyApp --include SomePackageThatIWant
+nukeeper update C:\code\MyApp --include SomePackageThatIWant
 ```
 
 Exclude updates to a particular package:
 
 ```bat
-NuKeeper update C:\code\MyApp --exclude SomePackageThatIDoNotWant
+nukeeper update C:\code\MyApp --exclude SomePackageThatIDoNotWant
 ```
 
 Apply updates to all packages of [the AWS SDK](https://aws.amazon.com/sdk-for-net/), a set of closely-related packages with names that all start with `AWSSDK.`:
 
 ```bat
-NuKeeper update C:\code\MyApp --include ^AWSSDK. --maxupdate 30
+nukeeper update C:\code\MyApp --include ^AWSSDK. --maxupdate 30
 ```
 
 ### Include and exclude
@@ -122,7 +122,7 @@ The patterns are regular expressions. This is not a regular expression tutorial,
 When I do not want major version changes, only minor or patch version changes.
 
 ```bat
-NuKeeper update --change minor
+nukeeper update --change minor
 ```
 
 e.g. An update from version `1.2.3` to version `1.5.0` will be selected even if version `2.0.0` is also available. [Semantic versioning](https://semver.org/ "Semantic Versioning documentation") calls these three numbers `major`, `minor` and `patch` versions. If semantic versioning is being well-used, then breaking changes only appear in major versions.
@@ -134,7 +134,7 @@ The default value is `major`.
 When I am cautious, only want updates that have been available for 3 weeks or more.
 
 ```bat
-NuKeeper update --age 3w
+nukeeper update --age 3w
 ```
 
 You can specify minimum update age in weeks (`w`), days (`d`) or hours (`h`), e.g. `--age 6w`, or `--age 12h`. The default is 7 days. You can use zero (`0`) on it's own.
@@ -144,7 +144,7 @@ This is a precaution against being on the "bleeding edge" by taking new packages
 When I am living on the edge, I will take updates as soon as they are available.
 
 ```bat
-NuKeeper update --age 0
+nukeeper update --age 0
 ```
 
 ### Custom NuGet feeds
@@ -152,7 +152,7 @@ NuKeeper update --age 0
 If you have a custom or private NuGet feed, it is recommended that you use [a `NuGet.config` file](https://docs.microsoft.com/en-us/nuget/reference/nuget-config-file#packagesources) in your repository. It will be used by NuKeeper, and by other tools. You can specify a list of NuGet sources on the command line. e.g.
 
 ```bat
-NuKeeper update --source https://api.nuget.org/v3/index.json --source http://packages.mycompany.com/nugetfeed
+nukeeper update --source https://api.nuget.org/v3/index.json --source http://packages.mycompany.com/nugetfeed
 ```
 
 If you override this, you can chose to include the global public `api.nuget.org` feed or not. You may not need to, if your internal feed proxies the nuget.org feed.
@@ -173,19 +173,19 @@ Raising a pull request is intended to hook into the automated tests and manual r
 In order to work with GitHub repositories, you will first need [a GitHub personal access token](https://help.github.com/articles/creating-a-personal-access-token-for-the-command-line/).
 
 ```bat
-NuKeeper repo https://github.com/myorg/myrepo mygithubtoken
+nukeeper repo https://github.com/myorg/myrepo mygithubtoken
 ```
 
 I want one Pull Request that applies a top ten updates to my repository
 
 ```bat
-NuKeeper repo https://github.com/myorg/myrepo mygithubtoken --maxpr 10 --consolidate
+nukeeper repo https://github.com/myorg/myrepo mygithubtoken --maxpr 10 --consolidate
 ```
 
 I want one Pull Request that applies  updates to all packages of the AWS SDK:
 
 ```bat
-NuKeeper repo https://github.com/myorg/myrepo mygithubtoken --maxpr 30 --include ^AWSSDK. --consolidate
+nukeeper repo https://github.com/myorg/myrepo mygithubtoken --maxpr 30 --include ^AWSSDK. --consolidate
 ```
 
 ### Hidden token
@@ -219,7 +219,7 @@ NuKeeper sorts the pull requests, using heuristics so that more impactful update
 Use the organisation command to raise multiple pull requests against multiple GitHub repositories within the same [GitHub Organisation](https://help.github.com/articles/about-organizations/).
 
 ```bat
-NuKeeper org myteam mygithubtoken
+nukeeper org myteam mygithubtoken
 ```
 
 ## Global command
@@ -227,7 +227,7 @@ NuKeeper org myteam mygithubtoken
 Use the global command to update a particular package across your entire github server.
 
 ```bat
-NuKeeper global mygithubtoken --include PackageToUpdate --api https://github.mycompany.com/api/v3
+nukeeper global mygithubtoken --include PackageToUpdate --api https://github.mycompany.com/api/v3
 ```
 
 ---
