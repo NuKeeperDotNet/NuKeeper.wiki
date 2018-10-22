@@ -91,7 +91,8 @@ The global command is used to apply updates to all repositories on a server. The
 | source           | s         | _all_                     |[NuGet.org public api url](https://api.nuget.org/v3/index.json)|
 |                  |           |                           |                         |
 | verbosity        | v         | _all_                     | Normal                  |
-| logfile          | lf        | _all_                     | _null_                  |
+| logdestination   | ld        | _all_                     | Console                 |
+| logfile          | lf        | _all_                     | 'nukeeper.log'          |
 | ouputformat      | om        | _all_                     | Text                    |
 | ouputdestination | od        | _all_                     | Console                 |
 | ouputfile        | of        | _all_                     | 'nukeeper.out'          |
@@ -129,6 +130,7 @@ Examples: `0` = zero, `12h` = 12 hours, `3d` = 3 days, `2w` = two weeks.
 * *source* Specifies a NuGet package source to use during the operation. This setting overrides all of the sources specified in the `NuGet.config` files. Multiple sources can be provided by specifying this option multiple times.
 
 * *verbosity*. Controls how much log data is produced. Values are, from least output to most output: `Quiet`, `Minimal`, `Normal`, `Detailed`. `Quiet` should produce no output unless there is an error, and `Detailed` is suitable for debugging issues.  You can also use short names for these log levels: `Q`, `M`, `N`, `D`.
+* *logdestination*: Where log data is sent: One of: `Console`, `File`, `Off`. Default is `Console`.
 * *logfile* when set, log data will be appended to the named file instead of going to console.
 * *outputformat*. Format for output. One of: `None`, `Text`, `Csv`, `Metrics`,`Libyears`. Default is `Text`.
 * *outputdestination*: Where output is sent: One of: `Console`, `File`, `Off`. Default is `Console`.
@@ -149,9 +151,9 @@ Examples: `0` = zero, `12h` = 12 hours, `3d` = 3 days, `2w` = two weeks.
 ## Output and logging
 
 Text produced by NuKeeper falls into two categories: *logging* and *output*.
-Both can be independently sent to console, or to file. Both default to the console.
+Both can be independently sent to `console`, or to `file`, or turned `off`. Both default to the console.
 
-Options related to logging are `verbosity` and `logfile`. Options related to output are `outputformat`, `outputdestination`, `outputfile`
+Options related to logging are `verbosity`, `logdestination` and `logfile`. Options related to output are `outputformat`, `outputdestination`, and `outputfile`
 
 If the run of NuKeeper is intended to produce Pull Requests, then output and logging is less important. But if the run is intended to inspect local code or remote repositories, the output is the primary result of the run. Logging is important for debugging issues.
 
@@ -166,6 +168,14 @@ Output has different formats for what you intend to use the output for.
 * `libyears` outputs only the libyears number.
 
 We may add to the output formats over time based on what people need.
+
+For both logging and outpt, both destination and file options can be specified on the command-line or in the settings file. The usual fallback applies - values taken are (in order) from command line, from settings file, from the default value.
+
+In both cases, destination is an enum, one of `Console`, `File` or `Off`. `Off` makes a null object that does not record the data at all. `File` appends to the named file.
+
+In both cases, if the destination is `File` and no file name is given, then a default file name is used, `nukeeper.log` for logging, and `nukeeper.out` for output. So if you specify `--logdestination file` on the command-line and nothing else log-related, logging will go to the file `nukeeper.log`.
+
+In both cases, the default destination is `Console`, unless a file name is given on the command-line, in which case the default is `File`. So if you specify `--outputfile somefile.out` on the command-line and nothing else output-related, output will go to the file `somefile.out`.
 
 ## Options stored in file
 
