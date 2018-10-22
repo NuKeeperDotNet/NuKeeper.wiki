@@ -13,6 +13,7 @@ NuKeeper is [a global tool on NuGet](https://www.nuget.org/packages/NuKeeper/). 
 
 * [Getting Started](Getting-Started)
 * [Configuration](Configuration)
+* [Links](Links)
 
 ## What
 
