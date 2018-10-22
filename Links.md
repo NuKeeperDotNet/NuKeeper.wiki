@@ -1,13 +1,11 @@
 ![NuKeeper Logo](https://github.com/NuKeeperDotNet/NuKeeper/blob/master/assets/NuKeeperTopBar.jpg)
 
-## Links
-
 ### Other tools similar to NuKeeper
 
 * [Greenkeeper](https://greenkeeper.io/) for NPM package management.
 * [Dependabot](https://dependabot.com/) is a commercial service that supports many platforms, including .NET cCore.
 * [Renovate](https://renovatebot.com/) is another commercial multiplatform update automation tool.
-* [dotnet-outdated](https://github.com/jerriep/dotnet-outdated) is a global tool to fid outdated pakages in .NET Core code.
+* [dotnet-outdated](https://github.com/jerriep/dotnet-outdated) is a global tool to find outdated packages in .NET Core code.
 
 ### People and blogs.
 
