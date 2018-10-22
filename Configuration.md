@@ -8,7 +8,7 @@ Command must be one of `inspect`, `update`, `repo`, `org`, `global`.  if no comm
 
 Command arguments are specific to each command, and are documented there.  
 
-Options are e.g. either of the form `--option value` or `-o value` - they have a short name used with a single dash, and an equivalent a long name used with a double dash. A value is supplied after a space. E.g. `-a 7d` and `--age 7d` both set the `age` option to the value `7d`. Not every option applies to every command.
+Options are e.g. either of the form `--option value` or `-o value` - they have a short name used with a single dash, and an equivalent a long name used with a double dash. A value is supplied after a space. E.g. `-a 7d` and `--age 7d` both set the `age` option to the value `7d`. Not every option applies to every command. Options typically do not need to be supplied in every run, they have sensible defaults.
 
 ## Inspect command
 
@@ -89,8 +89,12 @@ The global command is used to apply updates to all repositories on a server. The
 | exclude     | e         | _all_                     | _null_                  |
 | include     | i         | _all_                     | _null_                  |
 | source      | s         | _all_                     |[NuGet.org public api url](https://api.nuget.org/v3/index.json)|
+|             |           |                           |                         |
 | verbosity   | v         | _all_                     | Normal                  |
 | logfile     | lf        | _all_                     | _null_                  |
+| ouputformat | om          | _all_                          | Text                     |
+| ouputdestination | od          | _all_                          | Console                     |
+| ouputfilename | of          | _all_                          | 'nukeeper.out'                     |
 |             |           |                           |                         |
 | api         | g         | `repo`, `org`, `global`   |[GitHub.com public api url](https://api.github.com/)|
 | fork        | f         | `repo`, `org`, `global`   | PreferFork              |
@@ -103,7 +107,6 @@ The global command is used to apply updates to all repositories on a server. The
 | maxupdate   | m         | `update`                  | 1                       |
 | includerepos| ir        | `org`, `global`           | _null_                  |
 | excluderepos| er        | `org`, `global`           | _null_                  |
-
 
 *  *age* The minimum package age. In order to not consume packages immediately after they are released, exclude updates that do not meet a minimum age.
 The default is 7 days.
@@ -123,9 +126,13 @@ Examples: `0` = zero, `12h` = 12 hours, `3d` = 3 days, `2w` = two weeks.
 
 * *exclude* Do not consider packages matching this regex pattern.
 * *include* Only consider packages matching this regex pattern.
-* *source* Specifies a NuGet package source to use during the operation. This setting overrides all of the sources specified in the `NuGet.config` files. Multiple sources can be provided by specifying this option multiple times. 
-* *verbosity*. Controls how much log output is displayed. Values are, from least output to most output: `Quiet`, `Minimal`, `Normal`, `Detailed`. `Quiet` should produce no output unless there is an error, and `Detailed` is suitable for debugging issues.  You can also use short names for these log levels: `Q`, `M`, `N`, `D`.
-* *logfile* when set, log output will be appended to the named file instead of going to console.
+* *source* Specifies a NuGet package source to use during the operation. This setting overrides all of the sources specified in the `NuGet.config` files. Multiple sources can be provided by specifying this option multiple times.
+
+* *verbosity*. Controls how much log data is produced. Values are, from least output to most output: `Quiet`, `Minimal`, `Normal`, `Detailed`. `Quiet` should produce no output unless there is an error, and `Detailed` is suitable for debugging issues.  You can also use short names for these log levels: `Q`, `M`, `N`, `D`.
+* *logfile* when set, log data will be appended to the named file instead of going to console.
+* *outputformat*. Format for output. One of: `None`, `Text`, `Csv`, `Metrics`,`Libyears`. Default is `Text`.
+* *outputdestination*: Where output is sent: One of: `Console`, `File`, `Off`. Default is `Console`.
+* *outputfilename* : Name of file to send output to. Used when output destination is `File`. default is `nukeeper.out`. 
 
 * *api* This is the api endpoint for the GitHub instance you're targeting. If you are using an internal GitHub server and not the public one, you must set it to the api url for your GitHub server. The value will be e.g. `https://github.mycompany.com/api/v3`. 
 * *fork* Values are `PreferFork`, `PreferSingleRepository` and `SingleRepositoryOnly`. Prefer to make branches on a fork of the target repository, or on that repository itself. See the section "Branches, forks and pull requests" below.
@@ -141,7 +148,7 @@ Examples: `0` = zero, `12h` = 12 hours, `3d` = 3 days, `2w` = two weeks.
 
 ## Options stored in file
 
-Some options can be stored in a file, in order to make the commandline shorter or re-use values across runs. If a file is found in the current folder with name `nukeeper.settings.json` then the following settings can be read from file: `Age`, `Api`, `Consolidate`, `Include`, `Exclude`, `Verbosity`, `Change`, `IncludeRepos`, `ExcludeRepos`, `Label`, `LogFile`, `MaxPr`, `MaxRepo`. Keys in the file are not case sensitive. The value for `Label` should be an array of strings, and other values are either number, bool or string as appropriate.
+Some options can be stored in a file, in order to make the commandline shorter or re-use values across runs. If a file is found in the current folder with name `nukeeper.settings.json` then the following settings can be read from file: `Age`, `Api`, `Consolidate`, `Include`, `Exclude`, `Verbosity`, `Change`, `IncludeRepos`, `ExcludeRepos`, `Label`, `LogFile`, `OutputFormat`, `OutputDestination`, `OutputFileName`,  `MaxPr`, `MaxRepo`. Keys in the file are not case sensitive. The value for `Label` should be an array of strings, and other values are either number, bool or string as appropriate.
 
 When a value is present on both commandline and file, command-line values will take precedence over the file values, i.e. the fallback sequence is the first command-line value, then file, then the default.
 
@@ -154,7 +161,8 @@ e.g.
   "onsolidate": true,
   "exclude": "^Microsoft.AspNetCore",
   "label": [ "automated", "nukeeper" ],
-  "maxPr": 10
+  "maxPr": 10,
+  "outputFormat": "Metrics"
 }
 ```
 
