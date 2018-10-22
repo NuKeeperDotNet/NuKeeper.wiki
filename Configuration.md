@@ -94,7 +94,7 @@ The global command is used to apply updates to all repositories on a server. The
 | logfile     | lf        | _all_                     | _null_                  |
 | ouputformat | om          | _all_                          | Text                     |
 | ouputdestination | od          | _all_                          | Console                     |
-| ouputfilename | of          | _all_                          | 'nukeeper.out'                     |
+| ouputfile | of          | _all_                          | 'nukeeper.out'                     |
 |             |           |                           |                         |
 | api         | g         | `repo`, `org`, `global`   |[GitHub.com public api url](https://api.github.com/)|
 | fork        | f         | `repo`, `org`, `global`   | PreferFork              |
