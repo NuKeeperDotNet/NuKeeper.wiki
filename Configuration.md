@@ -151,7 +151,7 @@ Examples: `0` = zero, `12h` = 12 hours, `3d` = 3 days, `2w` = two weeks.
 Text produced by NuKeeper falls into two categories: *logging* and *output*.
 Both can be independently sent to console, or to file. Both default to the console.
 
-Options related to putout and logging are `verbosity`, `logfile`, `outputformat`, `outputdestination`, `outputfile`
+Options related to logging are `verbosity` and `logfile`. Options related to output are `outputformat`, `outputdestination`, `outputfile`
 
 If the run of NuKeeper is intended to produce Pull Requests, then output and logging is less important. But if the run is intended to inspect local code or remote repositories, the output is the primary result of the run. Logging is important for debugging issues.
 
