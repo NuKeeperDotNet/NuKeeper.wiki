@@ -7,7 +7,7 @@
 * [Renovate](https://renovatebot.com/) is another commercial multiplatform update automation tool.
 * [dotnet-outdated](https://github.com/jerriep/dotnet-outdated) is a global tool to find outdated packages in .NET Core code.
 
-### People and blogs.
+### People and blogs
 
 Scott Hanselman has written on [NuKeeper](https://www.hanselman.com/blog/NuKeeperForAutomatedNuGetPackageReferenceUpdatesOnBuildServers.aspx), [DotNet Outdated](https://www.hanselman.com/blog/dotnetOutdatedHelpsYouKeepYourProjectsUpToDate.aspx) and [Dependabot](https://www.hanselman.com/blog/DependabotForNETCoreDependencyTrackingInGitHub.aspx).
 
