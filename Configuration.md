@@ -146,6 +146,28 @@ Examples: `0` = zero, `12h` = 12 hours, `3d` = 3 days, `2w` = two weeks.
 * *includerepos* A regex to filter repositories by name. Only consider repositories where the name matches this regex pattern. Used in Organisation and Global mode.
 * *excluderepos* A regex to filter repositories by name. Do not consider repositories where the name matches this regex pattern. Used in Organisation and Global mode.
 
+## Output and logging
+
+Text produced by NuKeeper falls into two categories: *logging* and *output*.
+Both can be independently sent to console, or to file. Both default to the console.
+
+Options related to outout and logging are `verbosity`, `logfile`, `outputformat`, `outputdestination`, `outputfile`
+
+
+If the run of NuKeeper is intended to produce Pull Requests, then output and logging is less important. But if the run is intended to inspect local code or remote repositories, the output is the primary result of the run. Logging is important for debugging issues.
+
+Logging has verbosity so that it can produce more lines or fewer lines. Verbosity is one of `Quiet`, `Minimal`, `Normal`, `Detailed`.
+
+Output has different formats for what you intend to use the output for.
+
+* `Text` is the default format, and is intended to be human readable.
+* `None` turns it off entirely. No output is produced.
+* `Csv` produces a Cvs format report with one line for each possible update.
+* `Metrics` produces several code metrics, one per line, each with a "name: number" format. The `libyears` metric is included.
+* `libyears` outputs only the libyears number.
+
+We may add to the output formats over time based on what people need.
+
 ## Options stored in file
 
 Some options can be stored in a file, in order to make the commandline shorter or re-use values across runs. If a file is found in the current folder with name `nukeeper.settings.json` then the following settings can be read from file: `Age`, `Api`, `Consolidate`, `Include`, `Exclude`, `Verbosity`, `Change`, `IncludeRepos`, `ExcludeRepos`, `Label`, `LogFile`, `OutputFormat`, `OutputDestination`, `OutputFileName`,  `MaxPr`, `MaxRepo`. Keys in the file are not case sensitive. The value for `Label` should be an array of strings, and other values are either number, bool or string as appropriate.
