@@ -163,9 +163,9 @@ Output has different formats, intended for different consumers, be it human or m
 
 * `Text` is the default format, and is intended to be human readable.
 * `None` turns it off entirely. No output is produced.
-* `Csv` produces a report in Comma-Separated vValue format, with one line for each package update found.
-* `Metrics` produces several code metrics, one per line, each with a "name: number" format. The `libyears` metric is included.
-* `libyears` outputs only the libyears number.
+* `Csv` produces a report in Comma-Separated Value format, with one line for each package update found.
+* `Metrics` produces several code metrics, one per line, each with a "name: number" format. [The `libyears` metric](https://libyear.com/) is included.
+* `libyears` outputs only the [libyears](https://libyear.com/) number.
 
 We may add to the output formats over time based on what people need.
 
