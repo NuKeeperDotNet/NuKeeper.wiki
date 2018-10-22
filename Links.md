@@ -2,7 +2,7 @@
 
 ### Other tools similar to NuKeeper
 
-* [Greenkeeper](https://greenkeeper.io/) for NPM package management.
+* [Greenkeeper](https://greenkeeper.io/) is well-known for NPM package management in the node ecosystem.
 * [Dependabot](https://dependabot.com/) is a commercial service that supports many platforms, including .NET cCore.
 * [Renovate](https://renovatebot.com/) is another commercial multiplatform update automation tool.
 * [dotnet-outdated](https://github.com/jerriep/dotnet-outdated) is a global tool to find outdated packages in .NET Core code.
