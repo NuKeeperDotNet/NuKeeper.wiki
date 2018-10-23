@@ -262,7 +262,7 @@ Csv report to file as output
 nukeeper inspect nukeeper inspect C:\code\MyApp --outputformat csv --outputfile packages.csv
 ```
 
-Run Nukeeper n a remote repository, and just generate project metrics but don't make Pull Requests.
+Run Nukeeper on a remote repository, and just generate project metrics but don't make Pull Requests.
 
 ```bat
 nukeeper repo https://github.com/myorg/myrepo mygithubtoken --maxpr 0 --outputformat metrics
