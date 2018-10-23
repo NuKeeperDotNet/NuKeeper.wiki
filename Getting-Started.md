@@ -259,7 +259,7 @@ nukeeper inspect C:\code\MyApp --logdestination off --outputformat metrics
 Csv report to file as output
 
 ```bat
-nukeeper inspect nukeeper inspect C:\code\MyApp --logdestination off --outputformat csv --outputfile packages.csv
+nukeeper inspect nukeeper inspect C:\code\MyApp --outputformat csv --outputfile packages.csv
 ```
 
 Run NuKeeper on a repository without any logging or output at all, just pull requests generated
