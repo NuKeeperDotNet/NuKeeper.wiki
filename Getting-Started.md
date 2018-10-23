@@ -232,40 +232,40 @@ nukeeper global mygithubtoken --include PackageToUpdate --api https://github.myc
 
 ## Output and debug logging
 
-Logging more debug details
+To make logging show more details.
 
 ```bat
 nukeeper inspect C:\code\MyApp --verbosity detailed
 ```
 
-Send debug logs in a file
+Send debug logs to a file instead of console.
 
 ```bat
 nukeeper inspect C:\code\MyApp --logfile somefile.log
 ```
 
-Turn off logging entirely
+To turn off logging entirely.
 
 ```bat
 nukeeper inspect C:\code\MyApp --logdestination off
 ```
 
-Code metrics as output
+Code metrics as the only output
 
 ```bat
 nukeeper inspect C:\code\MyApp --logdestination off --outputformat metrics
 ```
 
-Csv report to file as output
+Report updates in Comma-separated value format, to file as output.
 
 ```bat
 nukeeper inspect nukeeper inspect C:\code\MyApp --outputformat csv --outputfile packages.csv
 ```
 
-Run Nukeeper on a remote repository, and just generate project metrics but don't make Pull Requests.
+Run Nukeeper on a remote repository, and just generate project metrics, no Pull Requests.
 
 ```bat
-nukeeper repo https://github.com/myorg/myrepo mygithubtoken --maxpr 0 --outputformat metrics
+nukeeper repo https://github.com/myorg/myrepo mygithubtoken --maxpr 0 --logdestination off --outputformat metrics
 ```
 
 Run NuKeeper on a remote repository without any logging or output at all, just Pull Requests generated
