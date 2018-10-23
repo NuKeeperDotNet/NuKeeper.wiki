@@ -262,6 +262,12 @@ Csv report to file as output
 nukeeper inspect nukeeper inspect C:\code\MyApp --logdestination off --outputformat csv --outputfile packages.csv
 ```
 
+Run NuKeeper on a repository without any logging or output at all, just pull requests generated
+
+```bat
+ nukeeper repo https://github.com/myorg/myrepo mygithubtoken --logdestination off --outputdestination off
+```
+
 ---
 
 For all possible options and modes, see [Configuration](Configuration)
