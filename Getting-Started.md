@@ -230,6 +230,38 @@ Use the global command to update a particular package across your entire github 
 nukeeper global mygithubtoken --include PackageToUpdate --api https://github.mycompany.com/api/v3
 ```
 
+## Output and debug logging
+
+Logging more debug details
+
+```bat
+nukeeper inspect C:\code\MyApp --verbosity detailed
+```
+
+Send debug logs in a file
+
+```bat
+nukeeper inspect C:\code\MyApp --logfile somefile.log
+```
+
+Turn off logging entirely
+
+```bat
+nukeeper inspect C:\code\MyApp --logdestination off
+```
+
+Code metrics as output
+
+```bat
+nukeeper inspect C:\code\MyApp --logdestination off --outputformat metrics
+```
+
+Csv report to file as output
+
+```bat
+nukeeper inspect nukeeper inspect C:\code\MyApp --logdestination off --outputformat csv --outputfile packages.csv
+```
+
 ---
 
 For all possible options and modes, see [Configuration](Configuration)
