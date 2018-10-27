@@ -9,7 +9,7 @@
 
 ### Using NuKeeper
 
-(Using Azure DevOps Pipelines and NuKeeper to Automate NuGet Package updates)[http://tattoocoder.com/using-azuredevops-pipelines-and-nukeeper-to-automate-nuget-package-updates/]
+[Using Azure DevOps Pipelines and NuKeeper to Automate NuGet Package updates](http://tattoocoder.com/using-azuredevops-pipelines-and-nukeeper-to-automate-nuget-package-updates/)
 
 ### People and blogs
 
