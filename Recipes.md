@@ -9,10 +9,10 @@ The other pages give examples of running NuKeeper on your command line. But Nuke
 ### Preparing the machine
 
 Sign into AWS console, go to EC2.  
-Launch a new instance. I use a the `.NET Core 2.1 with Ubuntu Server 18.04 - Version 1.0 - ami-14fb1073` machine image, and `t2 micro` type.    
-Take care to save a new key or use an existing key pair, as you will need to connect over `ssh`. We can call this e.g. `awskeypair.pem`.   
+Launch a new instance. I use a the `.NET Core 2.1 with Ubuntu Server 18.04 - Version 1.0 - ami-14fb1073` machine image, and `t2 micro` type.  
+Take care to save a new key or use an existing key pair, as you will need to connect over `ssh`. We can call this e.g. `awskeypair.pem`, saved locally.  
 The machine has a "Public DNS" in the form `ec2-serial.region.compute.amazonaws.com`.  
-When it starts, I can connect to it with ssh (in WSL) using e.g. `ssh -i ~/.ssh/keypair.pem ubuntu@ec2-serial.region.compute.amazonaws.com`. In fact I make a local batch file for this.  
+When it starts, I can connect to it with ssh (in WSL) using e.g. `ssh -i ~/.ssh/awskeypair.pem ubuntu@ec2-serial.region.compute.amazonaws.com`. In fact I make a local batch file for this.  
 
 When I log in for the first time, I execute:
 
@@ -66,7 +66,7 @@ MAILTO=""
 This requires a log file for the output, so I create it and make it writable with
 
 ```bash
-sudo nano /var/log/nukeeper.log
+sudo nano /var/log/nukeeper.log (I enter a few chars here and save it)
 sudo chmod ugo+w /var/log/nukeeper.log
 ```
 
