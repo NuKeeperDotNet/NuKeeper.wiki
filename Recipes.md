@@ -72,12 +72,11 @@ sudo chmod ugo+w /var/log/nukeeper.log
 
 ### NuKeeper runs
 
-
 Now I can finally make NuKeeper run to keep my code new.
 
 e.g. I make a file called `awswatchmanupdateaws`, to check the `AwsWatchman` project for updates to `AWSSDK.*` libraries and make a consolidated PR for these. It contains:
 
-```
+```bash
 #!/bin/bash
 git config --global user.name "Anthony Steele"
 git config --global user.email "my.email@host.com"
@@ -85,9 +84,7 @@ git config --global user.email "my.email@host.com"
 /home/ubuntu/.dotnet/tools/nukeeper repo https://github.com/justeat/AwsWatchman mygithubtoken --maxpr 30 --include ^AWSSDK. --consolidate --logfile /var/log/nukeeper.log
 ```
 
-Note that I use the same log file.
-
-It gets a line in the crontab to run it daily:
+Note that I use the same log file. It also gets a line in the crontab to run it daily:
 
 ```crontab
 0 02 * * * /home/ubuntu/awswatchmanupdateaws
@@ -102,7 +99,7 @@ I do another one called `awswatchmanupdate` which does updates to all other pack
 git config --global user.name "Anthony Steele"
 git config --global user.email "my.email@host.com"
 
-/home/ubuntu/.dotnet/tools/nukeeper repo https://github.com/justeat/AwsWatchman mygithubtoken --maxpr 3 --exclude ^AWSSDK.  
+/home/ubuntu/.dotnet/tools/nukeeper repo https://github.com/justeat/AwsWatchman mygithubtoken --maxpr 3 --exclude ^AWSSDK.  --logfile /var/log/nukeeper.log
 ```
 
 It is also marked executable with `chmod ugo+x awswatchmanupdate`.
@@ -112,3 +109,7 @@ It also has a crontab
 ```crontab
 0 03 * * * /home/ubuntu/awswatchmanupdate
 ```
+
+You can off course test these by running them, e.g. `./awswatchmanupdate` and then see the output with `cat /var/log/nukeeper.log`.
+
+Still to do: I should proably look into running `logrotate` daily to manage that log file.
