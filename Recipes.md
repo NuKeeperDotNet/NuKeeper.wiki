@@ -6,6 +6,8 @@ The other pages give examples of running NuKeeper on your command line. But Nuke
 
 ## NuKeeper on an AWS EC2 machine
 
+### Preparing the machine
+
 Sign into AWS console, go to EC2.  
 Launch a new instance. I use a the `.NET Core 2.1 with Ubuntu Server 18.04 - Version 1.0 - ami-14fb1073` machine image, and `t2 micro` type.    
 Take care to save a new key or use an existing key pair, as you will need to connect over `ssh`. We can call this e.g. `awskeypair.pem`.   
@@ -37,14 +39,16 @@ dotnet tool list --global
 nukeeper
 ```
 
-Then I set up a daily check for an update to NuKeeper. It is in the file  `~/toolupdate` and the contents are
+### NuKeeper self-update
+
+ I set up a daily check for an update to NuKeeper. It is in the file  `~/toolupdate` and the contents are
 
 ```bash
 #!/bin/bash
 dotnet tool update --global nukeeper
 ```
 
-Then I make it executable: `chmod ugo+x ./toolupdate`. I confirm that it can run with `./toolupdate`.
+Then I make it executable: `chmod ugo+x toolupdate`. I confirm that it can run with `./toolupdate`.
 The output should be something like:
 
 ```text
@@ -66,6 +70,9 @@ sudo nano /var/log/nukeeper.log
 sudo chmod ugo+w /var/log/nukeeper.log
 ```
 
+### NuKeeper runs
+
+
 Now I can finally make NuKeeper run to keep my code new.
 
 e.g. I make a file called `awswatchmanupdateaws`, to check the `AwsWatchman` project for updates to `AWSSDK.*` libraries and make a consolidated PR for these. It contains:
@@ -78,8 +85,30 @@ git config --global user.email "my.email@host.com"
 /home/ubuntu/.dotnet/tools/nukeeper repo https://github.com/justeat/AwsWatchman mygithubtoken --maxpr 30 --age 4d --include ^AWSSDK. --consolidate --logfile /var/log/nukeeper.log
 ```
 
-And it gets a line in the crontab:
+Note that I use the same log file.
 
-```
+It gets a line in the crontab to run it daily:
+
+```crontab
 0 02 * * * /home/ubuntu/awswatchmanupdateaws
+```
+
+It is marked executable with `chmod ugo+x awswatchmanupdateaws`.
+
+I do another one called `awswatchmanupdate` which does updates to all other packages:
+
+```bash
+#!/bin/bash
+git config --global user.name "Anthony Steele"
+git config --global user.email "my.email@host.com"
+
+/home/ubuntu/.dotnet/tools/nukeeper repo https://github.com/justeat/AwsWatchman mygithubtoken --maxpr 3 --exclude ^AWSSDK.  
+```
+
+It is also marked executable with `chmod ugo+x awswatchmanupdate`.
+
+It also has a crontab
+
+```crontab
+0 03 * * * /home/ubuntu/awswatchmanupdate
 ```
