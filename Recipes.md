@@ -84,7 +84,7 @@ git config --global user.email "my.email@host.com"
 /home/ubuntu/.dotnet/tools/nukeeper repo https://github.com/justeat/AwsWatchman mygithubtoken --maxpr 30 --include ^AWSSDK. --consolidate --logfile /var/log/nukeeper.log
 ```
 
-Note that I use the same log file. It also gets a line in the crontab to run it daily:
+Note that I use the same log file. This batch file also gets a line in the crontab to run it daily:
 
 ```crontab
 0 02 * * * /home/ubuntu/awswatchmanupdateaws
@@ -112,4 +112,14 @@ It also has a crontab
 
 You can off course test these by running them, e.g. `./awswatchmanupdate` and then see the output with `cat /var/log/nukeeper.log`.
 
-Still to do: I should proably look into running `logrotate` daily to manage that log file.
+I also do the "self-maintainence" on Nukeeper like this:
+
+```bash
+#!/bin/bash
+git config --global user.name "Anthony Steele"
+git config --global user.email "my.email@host.com"
+
+/home/ubuntu/.dotnet/tools/nukeeper repo https://github.com/NuKeeperDotNet/NuKeeper.git mygithubtoken --logfile /var/log/nukeeper.log
+```
+
+Still to do: I should look into running `logrotate` daily to manage that log file.
