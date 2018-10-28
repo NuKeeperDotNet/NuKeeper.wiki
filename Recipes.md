@@ -82,7 +82,7 @@ e.g. I make a file called `awswatchmanupdateaws`, to check the `AwsWatchman` pro
 git config --global user.name "Anthony Steele"
 git config --global user.email "my.email@host.com"
 
-/home/ubuntu/.dotnet/tools/nukeeper repo https://github.com/justeat/AwsWatchman mygithubtoken --maxpr 30 --age 4d --include ^AWSSDK. --consolidate --logfile /var/log/nukeeper.log
+/home/ubuntu/.dotnet/tools/nukeeper repo https://github.com/justeat/AwsWatchman mygithubtoken --maxpr 30 --include ^AWSSDK. --consolidate --logfile /var/log/nukeeper.log
 ```
 
 Note that I use the same log file.
