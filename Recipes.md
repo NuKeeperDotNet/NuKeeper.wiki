@@ -66,7 +66,7 @@ MAILTO=""
 This requires a log file for the output, so I create it and make it writable with
 
 ```bash
-sudo nano /var/log/nukeeper.log (I enter a few chars here and save it)
+sudo touch /var/log/nukeeper.log
 sudo chmod ugo+w /var/log/nukeeper.log
 ```
 
@@ -84,13 +84,13 @@ git config --global user.email "my.email@host.com"
 /home/ubuntu/.dotnet/tools/nukeeper repo https://github.com/justeat/AwsWatchman mygithubtoken --maxpr 30 --include ^AWSSDK. --consolidate --logfile /var/log/nukeeper.log
 ```
 
-Note that I use the same log file. This batch file also gets a line in the crontab to run it daily:
+Note that I output to the same log file. The batch file is marked executable with `chmod ugo+x awswatchmanupdateaws`.
+It also gets a line in the crontab to run it daily:
 
 ```crontab
 0 02 * * * /home/ubuntu/awswatchmanupdateaws
 ```
 
-It is marked executable with `chmod ugo+x awswatchmanupdateaws`.
 
 I do another one called `awswatchmanupdate` which does updates to all other packages:
 
@@ -102,9 +102,7 @@ git config --global user.email "my.email@host.com"
 /home/ubuntu/.dotnet/tools/nukeeper repo https://github.com/justeat/AwsWatchman mygithubtoken --maxpr 3 --exclude ^AWSSDK.  --logfile /var/log/nukeeper.log
 ```
 
-It is also marked executable with `chmod ugo+x awswatchmanupdate`.
-
-It also has a crontab
+It is also marked executable with `chmod ugo+x awswatchmanupdate`. And it also has a crontab for a daily run at a different time:
 
 ```crontab
 0 03 * * * /home/ubuntu/awswatchmanupdate
