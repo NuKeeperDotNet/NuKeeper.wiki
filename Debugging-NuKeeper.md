@@ -10,7 +10,7 @@ You should be able to run NuKeeper from source code on the command line using `d
 e.g. I have the code checked out at `C:\Code\NuKeeper`. I do
 
 ```bat
-cd C:\Code\NuKeeper
+cd C:\Code\NuKeeper\NuKeeper
 dotnet run inspect
 ```
 
