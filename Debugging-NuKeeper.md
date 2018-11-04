@@ -1,0 +1,30 @@
+![NuKeeper Logo](https://github.com/NuKeeperDotNet/NuKeeper/blob/master/assets/NuKeeperTopBar.jpg)
+
+
+# Debugging NuKeeper
+
+## command-line runs
+
+You should be able to run NuKeeper from source code on the command line using `dotnet`.
+
+e.g. I have the code checked out at `C:\Code\NuKeeper` I do
+
+```bat
+C:\Code\NuKeeper
+dotnet run inspect
+```
+
+This is the same as `nukeeper inspect C:\Code\NuKeeper` - it runs, the "inspect" command is given to the code, and the current folder is the default target . 
+
+When debugging, you often want detailed log verbosity. However `dotnet run inspect -v d` does not do what you want - it produces an enormous amount of build output. This is because you are running `dotnet` and it gets first look at the command-line. `dotnet` understands "-v d", in fact the NuKeeper option syntax is patterned after it, and so `dotnet` consumes this option and does not pass it to `NuKeeper`.
+
+The answer is to insert `--` as a separator before the options that must go to NuKeeper. e.g. `dotnet run -- inspect -v d`.
+
+## IDE Debugging
+
+You can also debug in the IDE. 
+
+E.g. in Visual Studio:
+* Set `NuKeeper.csproj` as the startup project by right-clicking and selecting "Set as StartUp project". 
+* Add command-line arguments: Right-click NuKeeper again, select "Properties" on the menu, then the "Debug" tab, and enter the "application arguments", e.g. `inspect -v d`. 
+* Now you can set breakpoints and run to them.
