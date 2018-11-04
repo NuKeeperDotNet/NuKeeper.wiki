@@ -24,7 +24,7 @@ The answer is to insert `--` as a separator before the options that must go to N
 You can also debug in the IDE.  In Visual Studio:
 
 * Set the `NuKeeper` project as the startup project by right-clicking and selecting "Set as StartUp project". 
-* Add command-line arguments for the run: 
+* Add command-line arguments for the run 
   * Open the project properties: Right-click `NuKeeper` again, select "Properties" on the menu.
   * Select the "Debug" tab of the project properties, and enter the "application arguments", e.g. `inspect -v d`. 
 * Now you can set breakpoints and run to them.
