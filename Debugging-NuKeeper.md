@@ -14,7 +14,7 @@ cd C:\Code\NuKeeper\NuKeeper
 dotnet run inspect
 ```
 
-This is the same as `nukeeper inspect C:\Code\NuKeeper` - it runs, the "inspect" command is given to the code, and the current folder is the default target . 
+This is the same as `nukeeper inspect C:\Code\NuKeeper\NuKeeper` - it runs, the "inspect" command is given to the code, and the current folder is the default target . 
 
 When debugging, you often want detailed log verbosity. However `dotnet run inspect -v d` does not do what you want - it produces an enormous amount of build output. This is because you are running `dotnet` and it gets first look at the command-line. `dotnet` understands "-v d", in fact the NuKeeper option syntax is patterned after it, and so `dotnet` consumes this option and does not pass it to `NuKeeper`.
 
@@ -25,6 +25,8 @@ The answer is to insert `--` as a separator before the options that must go to N
 You can also debug in the IDE. 
 
 E.g. in Visual Studio:
-* Set `NuKeeper.csproj` as the startup project by right-clicking and selecting "Set as StartUp project". 
-* Add command-line arguments: Right-click NuKeeper again, select "Properties" on the menu, then the "Debug" tab, and enter the "application arguments", e.g. `inspect -v d`. 
+* Set the `NuKeeper` project as the startup project by right-clicking and selecting "Set as StartUp project". 
+* Add command-line arguments for the run: 
+  * Open the project properties: Right-click `NuKeeper` again, select "Properties" on the menu.
+  * Select the "Debug" tab of the project properties, and enter the "application arguments", e.g. `inspect -v d`. 
 * Now you can set breakpoints and run to them.
