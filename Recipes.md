@@ -39,6 +39,7 @@ git config --global user.email "NuKeeper@MyEmailDomain.com"
 
 # install nukeeper
 dotnet tool install --global nukeeper
+
 # restart
 sudo shutdown -r now
 ```
@@ -56,7 +57,7 @@ nukeeper
 
 ### NuKeeper self-update
 
- I set up a daily check for an update to NuKeeper. It is in the file  `~/toolupdate` and the contents are
+`pwd` shows that I am in the user's home directory, i.e. `/home/ubuntu`. I set up a daily check for an update to NuKeeper. It is in the file  `~/toolupdate` and the contents are
 
 ```bash
 #!/bin/bash
@@ -67,7 +68,7 @@ Then I make it executable: `chmod ugo+x toolupdate`. I confirm that it can run w
 The output should be something like:
 
 ```text
-Tool 'nukeeper' was reinstalled with the latest stable version (version '0.9.1').
+Tool 'nukeeper' was reinstalled with the latest stable version (version '0.9.2').
 ```
 
 Then I schedule this to run first thing daily:
@@ -75,14 +76,16 @@ Then I schedule this to run first thing daily:
 
 ```crontab
 MAILTO=""
-0 01 * * * /home/ubuntu/toolupdate >> /var/log/nukeeper.log 2>&1
+0 01 * * * /home/ubuntu/toolupdate >> /var/log/nukeeper/toolupdate.log 2>&1
 ```
 
-This requires a log file for the output, so I create it and make it writable with
+This requires a place to store log file for the output, and we use a directory in the standard place, under `/var/log/`.
+so I create it and make it writable with
 
 ```bash
-sudo touch /var/log/nukeeper.log
-sudo chmod ugo+w /var/log/nukeeper.log
+sudo mkdir /var/log/nukeeper
+sudo touch /var/log/nukeeper/toolupdate.log
+sudo chmod ugo+rw /var/log/nukeeper/toolupdate.log
 ```
 
 ### NuKeeper runs
@@ -93,46 +96,45 @@ e.g. I make a file called `awswatchmanupdateaws`, to check the `AwsWatchman` pro
 
 ```bash
 #!/bin/bash
-git config --global user.name "Anthony Steele"
-git config --global user.email "my.email@host.com"
-
-/home/ubuntu/.dotnet/tools/nukeeper repo https://github.com/justeat/AwsWatchman mygithubtoken --maxpr 30 --include ^AWSSDK. --consolidate --logfile /var/log/nukeeper.log
+/home/ubuntu/.dotnet/tools/nukeeper repo https://github.com/justeat/AwsWatchman mygithubtoken --maxpr 30 --include ^AWSSDK. --consolidate --logfile /var/log/nukeeper/awswatchmanupdateaws.log
 ```
 
 Note that I output to the same log file. The batch file is marked executable with `chmod ugo+x awswatchmanupdateaws`.
+I make the log file with 
+```bash
+sudo touch /var/log/nukeeper/awswatchmanupdateaws.log
+sudo chmod ugo+rw /var/log/nukeeper/awswatchmanupdateaws.log
+```
 It also gets a line in the crontab to run it daily:
 
 ```crontab
 0 02 * * * /home/ubuntu/awswatchmanupdateaws
 ```
 
-
 I do another one called `awswatchmanupdate` which does updates to all other packages:
 
 ```bash
 #!/bin/bash
-git config --global user.name "Anthony Steele"
-git config --global user.email "my.email@host.com"
-
-/home/ubuntu/.dotnet/tools/nukeeper repo https://github.com/justeat/AwsWatchman mygithubtoken --maxpr 3 --exclude ^AWSSDK.  --logfile /var/log/nukeeper.log
+/home/ubuntu/.dotnet/tools/nukeeper repo https://github.com/justeat/AwsWatchman mygithubtoken --maxpr 3 --exclude ^AWSSDK.  --logfile /var/log/nukeeper/awswatchmanupdate.log
 ```
 
-It is also marked executable with `chmod ugo+x awswatchmanupdate`. And it also has a crontab for a daily run at a different time:
+It is also marked executable with `chmod ugo+x awswatchmanupdate`. And a log file. And it also has a crontab for a daily run at a different time:
 
 ```crontab
 0 03 * * * /home/ubuntu/awswatchmanupdate
 ```
 
-You can off course test these by running them, e.g. `./awswatchmanupdate` and then see the output with `cat /var/log/nukeeper.log`.
+You can of course test these by running them, e.g. 
+```bash
+ ./awswatchmanupdateaws
+ cat /var/log/nukeeper/awswatchmanupdateaws.log
+```
 
-I also do the "self-maintainence" on Nukeeper like this:
+I also do the "self-maintenance" on NuKeeper like this:
 
 ```bash
 #!/bin/bash
-git config --global user.name "Anthony Steele"
-git config --global user.email "my.email@host.com"
-
-/home/ubuntu/.dotnet/tools/nukeeper repo https://github.com/NuKeeperDotNet/NuKeeper.git mygithubtoken --logfile /var/log/nukeeper.log
+/home/ubuntu/.dotnet/tools/nukeeper repo https://github.com/NuKeeperDotNet/NuKeeper.git mygithubtoken --logfile /var/log/nukeeper/nukeeperupdate.log
 ```
 
 Still to do: I should look into running `logrotate` daily to manage that log file.
