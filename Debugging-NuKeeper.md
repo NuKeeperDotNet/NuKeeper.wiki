@@ -1,9 +1,8 @@
 ![NuKeeper Logo](https://github.com/NuKeeperDotNet/NuKeeper/blob/master/assets/NuKeeperTopBar.jpg)
 
-
 # Debugging NuKeeper
 
-## command-line runs
+## Command-line runs
 
 You should be able to run NuKeeper from source code on the command line using `dotnet`.
 
@@ -22,9 +21,8 @@ The answer is to insert `--` as a separator before the options that must go to N
 
 ## IDE Debugging
 
-You can also debug in the IDE. 
+You can also debug in the IDE.  In Visual Studio:
 
-E.g. in Visual Studio:
 * Set the `NuKeeper` project as the startup project by right-clicking and selecting "Set as StartUp project". 
 * Add command-line arguments for the run: 
   * Open the project properties: Right-click `NuKeeper` again, select "Properties" on the menu.
