@@ -15,9 +15,10 @@ dotnet run inspect
 
 This is the same as `nukeeper inspect C:\Code\NuKeeper\NuKeeper` - it runs, the "inspect" command is given to the code, and the current folder is the default target . 
 
-When debugging, you often want detailed log verbosity. However `dotnet run inspect -v d` does not do what you want - it produces an enormous amount of build output. This is because you are running `dotnet` and it gets first look at the command-line. `dotnet` understands "-v d", in fact the NuKeeper option syntax is patterned after it, and so `dotnet` consumes this option and does not pass it to `NuKeeper`.
+When debugging, you often want detailed log verbosity. However `dotnet run inspect -v d` does not do what you want - it produces an enormous amount of build output. This is because you are running `dotnet` and it gets first look at the command-line. `dotnet` understands `-v d`, in fact the NuKeeper option syntax is patterned after it, and so `dotnet` consumes this option, and does not pass it to `NuKeeper`.
 
-The answer is to insert `--` as a separator before the options that must go to NuKeeper. e.g. `dotnet run -- inspect -v d`.
+The answer is to insert `--` as a separator before the options that must go to NuKeeper. e.g. `dotnet run -- inspect -v d`.   
+[See the `dotnet run` documentation for more](https://docs.microsoft.com/en-us/dotnet/core/tools/dotnet-run).
 
 ## IDE debugging
 
