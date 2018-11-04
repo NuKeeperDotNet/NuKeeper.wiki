@@ -19,7 +19,7 @@ When debugging, you often want detailed log verbosity. However `dotnet run inspe
 
 The answer is to insert `--` as a separator before the options that must go to NuKeeper. e.g. `dotnet run -- inspect -v d`.
 
-## IDE Debugging
+## IDE debugging
 
 You can also debug in the IDE.  In Visual Studio:
 
