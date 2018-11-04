@@ -14,7 +14,7 @@ Take care to save a new key or use an existing key pair, as you will need to con
 The machine has a "Public DNS" in the form `ec2-serial.region.compute.amazonaws.com`.  
 When it starts, I can connect to it with ssh (in WSL) using e.g. `ssh -i ~/.ssh/awskeypair.pem ubuntu@ec2-serial.region.compute.amazonaws.com`. In fact I make a local batch file for this.  
 
-When I log in for the first time, I see this text on the command line:
+When I log in for the first time, I see text like this on the command line:
 ```text
 119 packages can be updated.
 17 updates are security updates.
@@ -57,7 +57,9 @@ nukeeper
 
 ### NuKeeper self-update
 
-`pwd` shows that I am in the user's home directory, i.e. `/home/ubuntu`. I set up a daily check for an update to NuKeeper. It is in the file  `~/toolupdate` and the contents are
+`pwd` shows that I am in the user's home directory, i.e. `/home/ubuntu`. I will keep bash script files here. 
+
+First I set up a daily check for an update to NuKeeper. It is in the file  `~/toolupdate` and the contents are
 
 ```bash
 #!/bin/bash
@@ -99,8 +101,8 @@ e.g. I make a file called `awswatchmanupdateaws`, to check the `AwsWatchman` pro
 /home/ubuntu/.dotnet/tools/nukeeper repo https://github.com/justeat/AwsWatchman mygithubtoken --maxpr 30 --include ^AWSSDK. --consolidate --logfile /var/log/nukeeper/awswatchmanupdateaws.log
 ```
 
-Note that I output to the same log file. The batch file is marked executable with `chmod ugo+x awswatchmanupdateaws`.
-I make the log file with 
+The batch file is marked executable with `chmod ugo+x awswatchmanupdateaws`.
+Note that I output to a new log file, in the same directory. I make the log file with 
 ```bash
 sudo touch /var/log/nukeeper/awswatchmanupdateaws.log
 sudo chmod ugo+rw /var/log/nukeeper/awswatchmanupdateaws.log
