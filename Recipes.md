@@ -14,14 +14,29 @@ Take care to save a new key or use an existing key pair, as you will need to con
 The machine has a "Public DNS" in the form `ec2-serial.region.compute.amazonaws.com`.  
 When it starts, I can connect to it with ssh (in WSL) using e.g. `ssh -i ~/.ssh/awskeypair.pem ubuntu@ec2-serial.region.compute.amazonaws.com`. In fact I make a local batch file for this.  
 
-When I log in for the first time, I execute:
+When I log in for the first time, I see this text on the command line:
+```text
+119 packages can be updated.
+17 updates are security updates.
+
+*** System restart required ***
+```
+So we will apply updates, set up NuKeeper and then restart the machine for the first, and hopefully last time.
+
+I execute:
 
 ```bash
 # updates
 sudo apt-get update
 sudo apt-get upgrade
+
 # install necessary dependencies
 sudo apt-get install libcurl3
+
+# necessary global git config
+git config --global user.name "NuKeeper Bot"
+git config --global user.email "NuKeeper@MyEmailDomain.com"
+
 # install nukeeper
 dotnet tool install --global nukeeper
 # restart
