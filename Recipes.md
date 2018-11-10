@@ -4,6 +4,20 @@
 
 The other pages give examples of running NuKeeper on your command line. But Nukeeper is most useful as _automation_ that can make pull requests or calculate metrics unattended. Here are examples.
 
+## NuKeeper in a docker container
+
+[Our docker image is here](https://hub.docker.com/r/nukeeper/nukeeper/). It is based on [this dockerfile](https://github.com/NuKeeperDotNet/NuKeeper/blob/master/Docker/Dockerfile).
+
+Inside the dockerfile you will want to do something like this:
+
+```docker
+RUN git config --global user.email $GIT_USER_EMAIL
+RUN git config --global user.name $GIT_USER_NAME
+RUN nukeeper ....
+```
+
+It may also be useful to keep your github token in the enviroment var `NuKeeper_github_token` in this case.
+
 ## NuKeeper on an AWS EC2 machine
 
 ### Preparing the machine
@@ -15,12 +29,14 @@ The machine has a "Public DNS" in the form `ec2-serial.region.compute.amazonaws.
 When it starts, I can connect to it with ssh (in WSL) using e.g. `ssh -i ~/.ssh/awskeypair.pem ubuntu@ec2-serial.region.compute.amazonaws.com`. In fact I make a local batch file for this.  
 
 When I log in for the first time, I see text like this on the command line:
+
 ```text
 119 packages can be updated.
 17 updates are security updates.
 
 *** System restart required ***
 ```
+
 So we will apply updates, set up NuKeeper and then restart the machine for the first, and hopefully last time.
 
 I execute:
@@ -57,7 +73,7 @@ nukeeper
 
 ### NuKeeper self-update
 
-`pwd` shows that I am in the user's home directory, i.e. `/home/ubuntu`. I will keep bash script files here. 
+`pwd` shows that I am in the user's home directory, i.e. `/home/ubuntu`. I will keep bash script files here.
 
 First I set up a daily check for an update to NuKeeper. It is in the file  `~/toolupdate` and the contents are
 
@@ -102,11 +118,13 @@ e.g. I make a file called `awswatchmanupdateaws`, to check the `AwsWatchman` pro
 ```
 
 The batch file is marked executable with `chmod ugo+x awswatchmanupdateaws`.
-Note that I output to a new log file, in the same directory. I make the log file with 
+Note that I output to a new log file, in the same directory. I make the log file with:
+
 ```bash
 sudo touch /var/log/nukeeper/awswatchmanupdateaws.log
 sudo chmod ugo+rw /var/log/nukeeper/awswatchmanupdateaws.log
 ```
+
 It also gets a line in the crontab to run it daily:
 
 ```crontab
@@ -126,7 +144,8 @@ It is also marked executable with `chmod ugo+x awswatchmanupdate`. And a log fil
 0 03 * * * /home/ubuntu/awswatchmanupdate
 ```
 
-You can of course test these by running them, e.g. 
+You can of course test these by running them, e.g.
+
 ```bash
  ./awswatchmanupdateaws
  cat /var/log/nukeeper/awswatchmanupdateaws.log
