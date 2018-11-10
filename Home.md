@@ -14,6 +14,8 @@ NuKeeper is [a global tool on NuGet](https://www.nuget.org/packages/NuKeeper/). 
 * [Getting Started](Getting-Started)
 * [Configuration](Configuration)
 * [Links](Links)
+* [Recipes](Recipes)
+* [Debugging NuKeeper](Debugging-NuKeeper)
 
 ## What
 
@@ -41,9 +43,10 @@ NuKeeper was designed from the start to work on .NET Core and .NET Full Framewor
 
 NuKeeper will also work in `.vbproj` and `.fsproj` project files.
 
-Private package sources are supported. To specify package sources other than the public NuGet.org feed, it is recommended that you use [a `NuGet.config` file](https://docs.microsoft.com/en-us/nuget/reference/nuget-config-file#packagesources) in your repository. It will be used by NuKeeper, and by other tools. NuKeeper also allows these sources to be specified on the command line. 
+Private package sources are supported. To specify package sources other than the public NuGet.org feed, it is recommended that you use [a `NuGet.config` file](https://docs.microsoft.com/en-us/nuget/reference/nuget-config-file#packagesources) in your repository. It will be used by NuKeeper, and by other tools. NuKeeper also allows these sources to be specified on the command line.
 
 Libraries:
+
 * [LibGit2Sharp](https://www.nuget.org/packages/LibGit2Sharp) for git automation.
 * [Octokit](https://www.nuget.org/packages/Octokit/) for GitHub automation.
 * [NuGet.Protocol](https://www.nuget.org/packages/NuGet.Protocol/) for NuGet api queries.
@@ -80,6 +83,16 @@ An example of this is [StyleCop.Analyzers](https://www.nuget.org/packages/StyleC
 This does not affect projects using `<PackageReference>` project file format, as that format replaces install scripts with [content transformations](https://docs.microsoft.com/en-us/nuget/create-packages/source-and-config-file-transformations), which are supported.
 
 ## When to use NuKeeper
+
+### Scope of NuKeeper
+
+NuKeeper, right from the start, aimed to be a package updater for all .NET scenarios. This means both .NET Core and .NET Full framework are supported; old and new project file format, and `.csproj`, `.vbproj` and `.fsproj` files are all supported. Additional custom package feeds are supported, as many larger companies use internal nuget feeds to manage internal artefacts.
+
+We do not plan to make NuKeeper a general update tool for multiple languages and package managers such as [Node.js NPM](https://www.npmjs.com/) and [Ruby gems](https://rubygems.org/). Such update management tools already exist, [and some are listed here](https://github.com/NuKeeperDotNet/NuKeeper/wiki/Links). These tools tend to have only basic .NET Core support and are not coded in c#. We feel that we would rather embrace the .NET project and package system to the exclusion of others, since no other tool covers this case as well.
+
+NuKeeper is free open source, but you will have to run it yourself to update your code.
+
+### Updating libraries
 
 If the project is a library that itself produces a NuGet package, it is usually best not to update it aggressively without cause. Consider carefully whether you want to force your users to also update entire dependency chains.
 
