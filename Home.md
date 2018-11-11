@@ -59,7 +59,7 @@ Command lines called: `nuget.exe` and/or `dotnet`.
 
 ### Source control
 
-NuKeeper works with GitHub and git, no other source control systems are supported for raising pull requests. You can however use the public `github.com`, or an internal hosted GitHub instance by specifying its location with the `--api` option. You can also apply changes locally with the `update` command.
+NuKeeper works with git, no other source control systems are supported for raising pull requests. You can however use the public `github.com`, or an internal hosted GitHub instance by specifying its location with the `--api` option. You can also apply changes locally with the `update` command.
 
 ### Betas
 
@@ -89,6 +89,11 @@ This does not affect projects using `<PackageReference>` project file format, as
 NuKeeper, right from the start, aimed to be a package updater for all .NET scenarios. This means both .NET Core and .NET Full framework are supported; old and new project file format, and `.csproj`, `.vbproj` and `.fsproj` files are all supported. Additional custom package feeds are supported, as many larger companies use internal nuget feeds to manage internal artefacts.
 
 We do not plan to make NuKeeper a general update tool for multiple languages and package managers such as [Node.js NPM](https://www.npmjs.com/) and [Ruby gems](https://rubygems.org/). Such update management tools already exist, [and some are listed here](https://github.com/NuKeeperDotNet/NuKeeper/wiki/Links). These tools tend to have only basic .NET Core support and are not coded in c#. We feel that we would rather embrace the .NET project and package system to the exclusion of others, since no other tool covers this case as well.
+
+NuKeeper was initially created raising Pull Requests for the GitHub collaboration platform, in both the public and internal enterprise versions, as this is what we used. The code was tightly coupled to [GitHub Octokit](https://github.com/octokit/octokit.net). However, due to demand for other back ends, and the submitted code; it is now a model where the source control platform is selected at runtime. Supported platforms are:
+
+* [GitHub](https://github.com/)
+* [Azure DevOps](https://azure.microsoft.com/en-gb/services/devops/) coming soon.
 
 NuKeeper is free open source, but you will have to run it yourself to update your code.
 
