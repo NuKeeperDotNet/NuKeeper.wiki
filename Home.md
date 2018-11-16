@@ -23,7 +23,7 @@ NuKeeper is [a global tool on NuGet](https://www.nuget.org/packages/NuKeeper/). 
 
 NuKeeper will compare the NuGet packages used in your solution to the latest versions available on [NuGet.org](https://www.nuget.org) or other package feeds, and:
 
-* List available NuGet package updates on .NET code on the local file system or on a collaboration server.
+* List available NuGet package updates on .NET code on the local file system or on a remote server.
 * Apply NuGet package updates to .NET code on the local file system.
 * Make pull requests containing updates to a collaboration server.
 
@@ -56,8 +56,8 @@ Command lines called: `nuget.exe` and/or `dotnet`.
 ### Source control
 
 NuKeeper works with git, no other source control systems are supported.
-Raising pull requests against several different collaboration platforms are supported.
-You can also apply changes locally with the `update` command.
+
+NuKeeper supports raising pull requests against several different public and internal hosted collaboration platforms. e.g. an internal hosted GitHub instance can be specified with the `--api` option. You can also apply changes locally with the `update` command.
 
 ### Betas
 
@@ -84,7 +84,7 @@ This does not affect projects using `<PackageReference>` project file format, as
 
 ### Scope of NuKeeper
 
-NuKeeper was designed right from the start to work on .NET Core and .NET Full Framework solutions. It can work on the new "Visual Studio 2017" format of `.csproj` files containing `<PackageReference>` elements, and on the older "Visual Studio 2015" format, with a `packages.config` file.
+NuKeeper, right from the start, aimed to be a package updater for all .NET scenarios. This means both .NET Core and .NET Full Framework are supported. It can work on the new "Visual Studio 2017" format of `.csproj` files containing `<PackageReference>` elements, and on the older "Visual Studio 2015" format, with a `packages.config` file.
 
 NuKeeper will work in  `.csproj`, `.vbproj` and `.fsproj` project files.
 
