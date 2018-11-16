@@ -94,8 +94,8 @@ We do not plan to make NuKeeper a general update tool for multiple languages and
 
 NuKeeper was initially created raising Pull Requests for the GitHub collaboration platform, in both the public and internal enterprise versions, as this is what we used. The code was tightly coupled to [GitHub Octokit](https://github.com/octokit/octokit.net). However, due to demand for other back ends, and the submitted code; it is now a model where the source control platform is selected at runtime. Supported platforms are:
 
-* [GitHub](https://github.com/)
-* [Azure DevOps](https://azure.microsoft.com/en-gb/services/devops/)
+* [GitHub](https://github.com/) with public `GitHub.com` or internally hosted GitHub enterprise.
+* [Azure DevOps](https://azure.microsoft.com/en-gb/services/devops/) on `dev.azure.com`  or `visualstudio.com`
 * [BitBucket.org](https://bitbucket.org/)
 
 NuKeeper is free open source, but you will have to run it yourself to update your code.
