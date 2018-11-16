@@ -21,29 +21,25 @@ NuKeeper is [a global tool on NuGet](https://www.nuget.org/packages/NuKeeper/). 
 
 **NuKeeper** automates the routine task of discovering and applying NuGet package updates.
 
-NuKeeper will compare the NuGet packages used in your solution to the latest versions available on [NuGet.org](https://www.nuget.org), and:
+NuKeeper will compare the NuGet packages used in your solution to the latest versions available on [NuGet.org](https://www.nuget.org) or other package feeds, and:
 
-* List available NuGet package updates on .NET code on the local file system or on a GitHub server.
+* List available NuGet package updates on .NET code on the local file system or on a collaboration server.
 * Apply NuGet package updates to .NET code on the local file system.
-* Make pull requests containing updates to code on a GitHub server.
+* Make pull requests containing updates to a collaboration server.
 
 ## Why
 
-Package update automation is necessary because .NET developers are bad at applying NuGet package updates. To increase visibility of package updates, and decrease cycle time.
+Package update automation is necessary because .NET developers are bad at applying NuGet package updates. We want to make it easier to find and apply these changes. To increase visibility of package updates, and decrease cycle time.
 
 Why do we deploy code changes frequently but seldom update NuGet packages? In [Continuous delivery](https://en.wikipedia.org/wiki/Continuous_delivery), we know that there is a vicious cycle of "deploys are infrequent and contain lots of changes, therefore deploys are hard and dangerous, therefore deploys are infrequent and contain lots of changes" and a virtuous cycle of "deploys are frequent and contain incremental changes, therefore deploys are easy and low risk, therefore deploys are frequent and contain incremental changes" and so we work hard to move into the second cycle, and afterwards, life is easier.
 
 But NuGet package updates are a form of change that should be deployed, and we likewise want to change the cycle from "NuGet package updates are infrequent and contain lots of package changes, therefore NuGet package updates are hard and dangerous..." to "NuGet package updates are frequent and contain small changes, therefore NuGet package updates are easy and routine...".
 
+The intention is that we leverage existing automation that can compile and test pull requests, and verify if these changes are good to merge.
+
 ## How
 
 NuKeeper is written in .NET Core 2.1, using HTTP APIs and command-line tools. It runs on Linux and on Windows.
-
-NuKeeper was designed from the start to work on .NET Core and .NET Full Framework solutions. It can work on the new "Visual Studio 2017" format of `.csproj` files, with `<PackageReference>` elements, and on the older "Visual Studio 2015" format, with a `packages.config` file.
-
-NuKeeper will also work in `.vbproj` and `.fsproj` project files.
-
-Private package sources are supported. To specify package sources other than the public NuGet.org feed, it is recommended that you use [a `NuGet.config` file](https://docs.microsoft.com/en-us/nuget/reference/nuget-config-file#packagesources) in your repository. It will be used by NuKeeper, and by other tools. NuKeeper also allows these sources to be specified on the command line.
 
 Libraries:
 
@@ -59,7 +55,9 @@ Command lines called: `nuget.exe` and/or `dotnet`.
 
 ### Source control
 
-NuKeeper works with git, no other source control systems are supported for raising pull requests. You can however use the public `github.com`, or an internal hosted GitHub instance by specifying its location with the `--api` option. You can also apply changes locally with the `update` command.
+NuKeeper works with git, no other source control systems are supported.
+Raising pull requests against several different collaboration platforms are supported.
+You can also apply changes locally with the `update` command.
 
 ### Betas
 
@@ -86,14 +84,19 @@ This does not affect projects using `<PackageReference>` project file format, as
 
 ### Scope of NuKeeper
 
-NuKeeper, right from the start, aimed to be a package updater for all .NET scenarios. This means both .NET Core and .NET Full framework are supported; old and new project file format, and `.csproj`, `.vbproj` and `.fsproj` files are all supported. Additional custom package feeds are supported, as many larger companies use internal nuget feeds to manage internal artefacts.
+NuKeeper was designed right from the start to work on .NET Core and .NET Full Framework solutions. It can work on the new "Visual Studio 2017" format of `.csproj` files containing `<PackageReference>` elements, and on the older "Visual Studio 2015" format, with a `packages.config` file.
+
+NuKeeper will work in  `.csproj`, `.vbproj` and `.fsproj` project files.
+
+Private package sources are supported, as many larger companies use internal nuget feeds to manage internal artefacts. To specify package sources other than the public NuGet.org feed, it is recommended that you use [a `NuGet.config` file](https://docs.microsoft.com/en-us/nuget/reference/nuget-config-file#packagesources) in your repository. It will be used by NuKeeper, and by other tools. NuKeeper also allows these sources to be specified on the command line.
 
 We do not plan to make NuKeeper a general update tool for multiple languages and package managers such as [Node.js NPM](https://www.npmjs.com/) and [Ruby gems](https://rubygems.org/). Such update management tools already exist, [and some are listed here](https://github.com/NuKeeperDotNet/NuKeeper/wiki/Links). These tools tend to have only basic .NET Core support and are not coded in c#. We feel that we would rather embrace the .NET project and package system to the exclusion of others, since no other tool covers this case as well.
 
 NuKeeper was initially created raising Pull Requests for the GitHub collaboration platform, in both the public and internal enterprise versions, as this is what we used. The code was tightly coupled to [GitHub Octokit](https://github.com/octokit/octokit.net). However, due to demand for other back ends, and the submitted code; it is now a model where the source control platform is selected at runtime. Supported platforms are:
 
 * [GitHub](https://github.com/)
-* [Azure DevOps](https://azure.microsoft.com/en-gb/services/devops/) coming soon.
+* [Azure DevOps](https://azure.microsoft.com/en-gb/services/devops/)
+* [BitBucket.org](https://bitbucket.org/)
 
 NuKeeper is free open source, but you will have to run it yourself to update your code.
 
