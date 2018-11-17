@@ -12,7 +12,7 @@ Options are e.g. either of the form `--option value` or `-o value` - they have a
 
 ## Inspect command
 
-The Inspect command is used to look at files already present on a file system and report possible updates, without any git or GitHub interaction, or changes made locally.
+The Inspect command is used to look at files already present on a file system and report possible updates, without any git or server interaction, or changes made locally.
 
 ```bat
 cd  c:\code\MyProject
@@ -27,7 +27,7 @@ nukeeper inspect c:\code\MyProject
 
 ## Update command
 
-The update command is used to look at files already present on a file system and apply an update locally, without any git or GitHub interaction. The path is an optional parameter as in `inspect`.
+The update command is used to look at files already present on a file system and apply an update locally, without any git or server interaction. The path is an optional parameter as in `inspect`.
 
 ```bat
 nukeeper update c:\code\MyProject
@@ -41,17 +41,25 @@ nukeeper update c:\code\MyProject --maxupdate 5
 
 ## Repository command
 
-The repository command is used to perform version checks and generate pull requests for a single repository. Point it at the https url of a GitHub repository, like this:
+|     Github         |     AzureDevOps    |      BitBucket     |       GitLab        |
+|:------------------:|:------------------:|:------------------:| :------------------:|
+| :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: |         :x:         |
+
+The repository command is used to perform version checks and generate pull requests for a single repository. Point it at the https url of a repository, like this:
 
 ```bat
-nukeeper repo <RepoUri> <GitToken>
+nukeeper repo <RepoUri> <Token>
 ```
 
-The repository Uri and the git token are command-specific required parameters.
+The repository Uri and the token are command-specific required parameters.
 
 The repository does not need to be already present on the machine. It will be fetched over git.
 
 ## Organisation command
+
+|     Github         |     AzureDevOps    |      BitBucket     |       GitLab        |
+|:------------------:|:------------------:|:------------------:| :------------------:|
+| :heavy_check_mark: |         :x:        |        :x:         |         :x:         |
 
 The Organisation command is used to perform the checks and generate pull requests for all repositories in the specified organisation that the provided `GitToken` has access to.
 
@@ -63,6 +71,10 @@ The organisation name and the git token are required command-specific parameters
 
 ## Global command
 
+|     Github         |     AzureDevOps    |      BitBucket     |       GitLab        |
+|:------------------:|:------------------:|:------------------:| :------------------:|
+| :heavy_check_mark: |        :x:         |        :x:         |         :x:         |
+
 The global command is used to apply updates to all repositories on a server. The limitations imposed are that
 
 * The GitHub API server cannot be the public `github.com` server, it must be a github enterprise server.
@@ -71,11 +83,12 @@ The global command is used to apply updates to all repositories on a server. The
 
 ## Environment Variables
 
-| Name                             | Required?                                                       | 
-|----------------------------------|-----------------------------------------------------------------|
-| NuKeeper_github_token            | Required for GitHub operations, unless provided on command line |
+Tokens can be provided on the command line or via the following Environment Variables
 
-* *NuKeeper_github_token* You will need to [create a GitHub personal access token](https://help.github.com/articles/creating-a-personal-access-token-for-the-command-line/) to authorise access to your GitHub server in order to raise pull requests. Be sure to check the "repo" scope when creating the token.
+| Name                             | Required?                            | Scopes  | Help |
+|----------------------------------|--------------------------------------|---------|------|  
+| NuKeeper_github_token            | Required for GitHub operations       | repo    |[GitHub](https://help.github.com/articles/creating-a-personal-access-token-for-the-command-line/)|
+| NuKeeper_azure_devops_token      | Required for Azure DevOps operations | code    |[Azure DevOps](https://docs.microsoft.com/en-us/azure/devops/organizations/accounts/use-personal-access-tokens-to-authenticate?view=vsts)|
 
  If you have just created the environment variables, remember to restart your terminal and IDE before proceeding.
 
@@ -97,7 +110,9 @@ The global command is used to apply updates to all repositories on a server. The
 | ouputdestination | od        | _all_                     | Console                 |
 | ouputfile        | of        | _all_                     | 'nukeeper.out'          |
 |                  |           |                           |                         |
-| api              | g         | `repo`, `org`, `global`   |[GitHub.com public api url](https://api.github.com/)|
+| api              | g         | `org`, `global`           |[GitHub.com public API Uri](https://api.github.com/)|
+| api              | g         | `repo`                    | Depends on repository Uri|
+| fork             | f         | `repo`, `org`, `global`   | PreferFork (Github) <br/> SingleRepository (AzureDevOps) |
 | fork             | f         | `repo`, `org`, `global`   | PreferFork              |
 | label            | l         | `repo`, `org`, `global`   | 'nukeeper'              |
 | maxpr            | p         | `repo`, `org`, `global`   | 3                       |
@@ -109,9 +124,7 @@ The global command is used to apply updates to all repositories on a server. The
 | includerepos     | ir        | `org`, `global`           | _null_                  |
 | excluderepos     | er        | `org`, `global`           | _null_                  |
 
-*  *age* The minimum package age. In order to not consume packages immediately after they are released, exclude updates that do not meet a minimum age.
-The default is 7 days.
-This age is the duration between the published date of the selected package update and now.
+* *age* The minimum package age. In order to not consume packages immediately after they are released, exclude updates that do not meet a minimum age.  The default is 7 days. This age is the duration between the published date of the selected package update and now.
  A value can be expressed in command options as an integer and a unit suffix,
 where the unit is one of `h` for hour, `d` for days, `w` for weeks. A zero with no unit is also allowed.
 Examples: `0` = zero, `12h` = 12 hours, `3d` = 3 days, `2w` = two weeks.
@@ -134,11 +147,11 @@ Examples: `0` = zero, `12h` = 12 hours, `3d` = 3 days, `2w` = two weeks.
 * *logfile* when set, log data will be appended to the named file instead of going to console.
 * *outputformat*. Format for output. One of: `None`, `Text`, `Csv`, `Metrics`,`Libyears`. Default is `Text`.
 * *outputdestination*: Where output is sent: One of: `Console`, `File`, `Off`. Default is `Console`.
-* *outputfilename* : Name of file to send output to. Used when output destination is `File`. default is `nukeeper.out`. 
+* *outputfilename* : Name of file to send output to. Used when output destination is `File`. default is `nukeeper.out`.
 
-* *api* This is the api endpoint for the GitHub instance you're targeting. If you are using an internal GitHub server and not the public one, you must set it to the api url for your GitHub server. The value will be e.g. `https://github.mycompany.com/api/v3`. 
+* *api* This is the api endpoint for the instance you're targeting. If you are using an internal server and not a public one, you must set it to the api url for your server. The value will be e.g. `https://github.mycompany.com/api/v3`.
 * *fork* Values are `PreferFork`, `PreferSingleRepository` and `SingleRepositoryOnly`. Prefer to make branches on a fork of the target repository, or on that repository itself. See the section "Branches, forks and pull requests" below.
-* *label* Label to apply to GitHub pull requests. Can be specified multiple times. 
+* *label* Label to apply to GitHub pull requests. Can be specified multiple times.
 * *maxpr* The maximum number of pull requests to raise on any repository. Used in Repository, Organisation and Global modes.
 * *maxrepo* The maximum number of repositories to change. Used in Organisation and Global mode.
 * *report* Values are `Off`, `On`, `ReportOnly`. This setting controls if a CSV report file of possible updates is generated. The default value `Off` means that no report is generated. `On` will generate it and then proceed with the run, `ReportOnly` is used to generate the report and then exit without making any PRs.
@@ -204,7 +217,7 @@ Nukeeper needs a repository that it can pull a copy of the code from, and a repo
 In the most general case, there are two repositories. The standard term for these is `upstream` and `origin`,
 but [bear in mind that `origin` is forked off `upstream`. `origin` is the working copy, and the canonical original is `upstream`](https://stackoverflow.com/questions/9257533/what-is-the-difference-between-origin-and-upstream-on-github). In the NuKeeper code these are sometimes referred to as the "pull fork" and "push fork" respectively, since we pull from the first and push to the second.
 
-### There are two possible workflows:
+### There are two possible workflows
 
 **Single-repository workflow**. The pull fork and push fork are the same repository. NuKeeper will pull from the repository, branch locally, make a change,  and push a change back to a branch on the same repository, then PR back to the `master` branch.
 
@@ -219,7 +232,7 @@ This workflow can be used if:
 
 This is automatic, NuKeeper will find the fork, or attempt to create it if it does not exist.
 
-The `ForkMode` option controls which workflows will be tried, and in what order. Values are `PreferFork`, `PreferSingleRepository` and `SingleRepositoryOnly`. The default is `PreferFork`.
+The `ForkMode` option controls which workflows will be tried, and in what order. Values are `PreferFork`, `PreferSingleRepository` and `SingleRepositoryOnly`.
 
 In `PreferFork` mode, both workflows will be tried, with the Fork workflow tried first.
 In `PreferSingleRepository` mode, both workflows will be tried, with the single-repository workflow tried first.
