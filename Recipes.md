@@ -16,7 +16,7 @@ RUN git config --global user.name $GIT_USER_NAME
 RUN nukeeper ....
 ```
 
-It may also be useful to keep your github token in the enviroment var `NuKeeper_github_token` in this case.
+It may also be useful to keep your token in the environment var `NuKeeper_github_token` or `NuKeeper_azure_devops_token` in this case.
 
 ## NuKeeper on an AWS EC2 machine
 
