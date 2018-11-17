@@ -73,6 +73,30 @@ NuKeeper will invoke `dotnet` or the `NuGet.exe` tool as needed to update packag
 
 Also, not all linux distributions are supported by [LibGit2Sharp](https://github.com/libgit2/libgit2sharp), which is a c# wrapper for the platform-specific binaries of [LibGit2](https://libgit2.github.com/).
 
+### Assembly Binding Redirects are a  problem
+
+Updates from NuKeeper can fail in .NET full framework projects because [Assembly Binding Redirects](https://docs.microsoft.com/en-us/dotnet/framework/configure-apps/redirect-assembly-versions) are not updated.
+Assembly Binding Redirects are those entries that you can find in a `web.config` or `app.config` file, e.g.:
+
+```xml
+<dependentAssembly> ... 
+  <assemblyIdentity> ... 
+    <bindingRedirect oldVersion="1.0.0.0-7.0.0.0" newVersion="8.0.0.0" />`
+```
+
+The problem when performing updates is that the assembly version numbers here might need to change, and the assembly version numbers are often not the same as the NuGet package version number. In fact they are not easy to work out from the NuGet package as there is no 1-1 correspondence.
+
+Current guidance is to not change the assembly version for each new NuGet package version: "[CONSIDER only including a major version in the AssemblyVersion](https://docs.microsoft.com/en-gb/dotnet/standard/library-guidance/versioning#assembly-version)"
+
+The common symptom of failure is code that compiles after the update, but won't run due to assembly binding failure at application start up.
+
+Workarounds to this issue are:
+
+* Update the Assembly Biding Redirects by hand after using NuKeeper.
+* Limit NuKeeper to minor version updates, and update well-behaved packages that follow the guidance to not change the assembly version on these updates.
+* Get rid of the Assembly Binding Redirects [by auto-generating them](https://docs.microsoft.com/en-us/dotnet/framework/configure-apps/how-to-enable-and-disable-automatic-binding-redirection).
+* Get rid of the Assembly Binding Redirects by targeting a .NET Standard or .NET Core version.
+
 ### Install scripts
 
 For projects using `packages.config`, `NuGet.exe` no longer runs `install.ps1` and `uninstall.ps1` scripts from command line.
