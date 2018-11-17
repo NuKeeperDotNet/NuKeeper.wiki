@@ -82,7 +82,7 @@ Assembly Binding Redirects are those entries that you can find in a `web.config`
     <bindingRedirect oldVersion="1.0.0.0-7.0.0.0" newVersion="8.0.0.0" />`
 ```
 
-NuKeeper does not update his file. The problem when performing updates is that the assembly version numbers here might need to change, and the assembly version numbers are often not the same as the NuGet package version number. In fact they are not easy to work out from the NuGet package as there is no 1-1 correspondence.
+NuKeeper does not update these config files. The problem here is that the assembly version numbers that might need to change are often not the same as the NuGet package version number. In fact they are not easy to work out from the NuGet package as there is no 1-1 correspondence.
 
 Current guidance is to not change the assembly version for each new NuGet package version: "[CONSIDER only including a major version in the AssemblyVersion](https://docs.microsoft.com/en-gb/dotnet/standard/library-guidance/versioning#assembly-version)"
 
