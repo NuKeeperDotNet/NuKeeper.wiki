@@ -71,8 +71,6 @@ However not all update cases work on all platforms. In short: You can update win
 
 NuKeeper will invoke `dotnet` or the `NuGet.exe` tool as needed to update packages. The "windows only" restriction is due to the older `.csproj` and `packages.config` file format requiring `NuGet.exe`, which is windows only. There are no plans to port `NuGet.exe`; `dotnet` is the portable replacement. This is another reason to update these projects to the new `<PackageReference>` style, so that they can be worked with using `dotnet` instead.
 
-Also, not all linux distributions are supported by [LibGit2Sharp](https://github.com/libgit2/libgit2sharp), which is a c# wrapper for the platform-specific binaries of [LibGit2](https://libgit2.github.com/).
-
 ### Assembly Binding Redirects are a  problem
 
 Updates from NuKeeper can fail in .NET full framework projects because [Assembly Binding Redirects](https://docs.microsoft.com/en-us/dotnet/framework/configure-apps/redirect-assembly-versions) are not updated.
@@ -84,7 +82,7 @@ Assembly Binding Redirects are those entries that you can find in a `web.config`
     <bindingRedirect oldVersion="1.0.0.0-7.0.0.0" newVersion="8.0.0.0" />`
 ```
 
-The problem when performing updates is that the assembly version numbers here might need to change, and the assembly version numbers are often not the same as the NuGet package version number. In fact they are not easy to work out from the NuGet package as there is no 1-1 correspondence.
+NuKeeper does not update his file. The problem when performing updates is that the assembly version numbers here might need to change, and the assembly version numbers are often not the same as the NuGet package version number. In fact they are not easy to work out from the NuGet package as there is no 1-1 correspondence.
 
 Current guidance is to not change the assembly version for each new NuGet package version: "[CONSIDER only including a major version in the AssemblyVersion](https://docs.microsoft.com/en-gb/dotnet/standard/library-guidance/versioning#assembly-version)"
 
@@ -92,7 +90,7 @@ The common symptom of failure is code that compiles after the update, but won't 
 
 Workarounds to this issue are:
 
-* Update the Assembly Biding Redirects by hand after using NuKeeper.
+* Update the Assembly Binding Redirects by hand after using NuKeeper.
 * Limit NuKeeper to minor version updates, and update well-behaved packages that follow the guidance to not change the assembly version on these updates.
 * Get rid of the Assembly Binding Redirects [by auto-generating them](https://docs.microsoft.com/en-us/dotnet/framework/configure-apps/how-to-enable-and-disable-automatic-binding-redirection).
 * Get rid of the Assembly Binding Redirects by targeting a .NET Standard or .NET Core version.
