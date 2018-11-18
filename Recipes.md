@@ -37,17 +37,20 @@ When I log in for the first time, I see text like this on the command line:
 *** System restart required ***
 ```
 
-So we will apply updates, set up NuKeeper and then restart the machine for the first, and hopefully last time.
-
-I execute:
+So we will first apply updates. Execute:
 
 ```bash
 # updates
 sudo apt-get update
 sudo apt-get upgrade
+```
 
+This process can take several minutes, and you will have to confirm with `Y` a few times. But there are no tricky choices - just confirm everything. Continue with setting up NuKeeper:
+
+```bash
 # install necessary dependencies
 sudo apt-get install libcurl3
+sudo apt-get install logrotate
 
 # necessary global git config
 git config --global user.name "NuKeeper Bot"
@@ -55,12 +58,16 @@ git config --global user.email "NuKeeper@MyEmailDomain.com"
 
 # install nukeeper
 dotnet tool install --global nukeeper
+```
 
+ And then restart the machine as requested, for the first, and hopefully last time.
+
+``` bash
 # restart
 sudo shutdown -r now
 ```
 
-This takes a while, and you will have to confirm a few times, and then the machine restarts. After connecting again, I can check for NuKeeper's successful install with:
+And then the machine restarts. After connecting again, I can check for NuKeeper's successful install with:
 
 ```bash
 # is dotnet installed?
@@ -75,7 +82,7 @@ nukeeper
 
 `pwd` shows that I am in the user's home directory, i.e. `/home/ubuntu`. I will keep bash script files here.
 
-First I set up a daily check for an update to NuKeeper. It is in the file  `~/toolupdate` and the contents are
+First I set up a daily check for an update to NuKeeper. It is in the file  `~/toolupdate`. I use `nano toolupdate` to edit this file. Use your favourite editor if you have a preference. The contents are
 
 ```bash
 #!/bin/bash
@@ -86,7 +93,7 @@ Then I make it executable: `chmod ugo+x toolupdate`. I confirm that it can run w
 The output should be something like:
 
 ```text
-Tool 'nukeeper' was reinstalled with the latest stable version (version '0.9.2').
+Tool 'nukeeper' was reinstalled with the latest stable version (version '0.10.0').
 ```
 
 Then I schedule this to run first thing daily:
@@ -94,16 +101,16 @@ Then I schedule this to run first thing daily:
 
 ```crontab
 MAILTO=""
-0 01 * * * /home/ubuntu/toolupdate >> /var/log/nukeeper/toolupdate.log 2>&1
+0 01 * * * /home/ubuntu/toolupdate
 ```
 
-This requires a place to store log file for the output, and we use a directory in the standard place, under `/var/log/`.
+We will need a place to store log file for the output, and we use a directory in the standard place, under `/var/log/`.
 so I create it and make it writable with
 
 ```bash
 sudo mkdir /var/log/nukeeper
-sudo touch /var/log/nukeeper/toolupdate.log
-sudo chmod ugo+rw /var/log/nukeeper/toolupdate.log
+sudo touch /var/log/nukeeper/nukeeper.log
+sudo chmod ugo+rw /var/log/nukeeper/nukeeper.log
 ```
 
 ### NuKeeper runs
@@ -114,18 +121,11 @@ e.g. I make a file called `awswatchmanupdateaws`, to check the `AwsWatchman` pro
 
 ```bash
 #!/bin/bash
-/home/ubuntu/.dotnet/tools/nukeeper repo https://github.com/justeat/AwsWatchman mygithubtoken --maxpr 30 --include ^AWSSDK. --consolidate --logfile /var/log/nukeeper/awswatchmanupdateaws.log
+/home/ubuntu/.dotnet/tools/nukeeper repo https://github.com/justeat/AwsWatchman mygithubtoken --maxpr 30 --include ^AWSSDK. --consolidate --logfile /var/log/nukeeper/nukeeper.log
 ```
 
 The batch file is marked executable with `chmod ugo+x awswatchmanupdateaws`.
-Note that I output to a new log file, in the same directory. I make the log file with:
-
-```bash
-sudo touch /var/log/nukeeper/awswatchmanupdateaws.log
-sudo chmod ugo+rw /var/log/nukeeper/awswatchmanupdateaws.log
-```
-
-It also gets a line in the crontab to run it daily:
+Note that I output to the log file. It also gets a line in the crontab to run it daily:
 
 ```crontab
 0 02 * * * /home/ubuntu/awswatchmanupdateaws
@@ -135,10 +135,10 @@ I do another one called `awswatchmanupdate` which does updates to all other pack
 
 ```bash
 #!/bin/bash
-/home/ubuntu/.dotnet/tools/nukeeper repo https://github.com/justeat/AwsWatchman mygithubtoken --maxpr 3 --exclude ^AWSSDK.  --logfile /var/log/nukeeper/awswatchmanupdate.log
+/home/ubuntu/.dotnet/tools/nukeeper repo https://github.com/justeat/AwsWatchman mygithubtoken --exclude ^AWSSDK.  --logfile /var/log/nukeeper/nukeeper.log
 ```
 
-It is also marked executable with `chmod ugo+x awswatchmanupdate`. And a log file. And it also has a crontab for a daily run at a different time:
+It is also marked executable with `chmod ugo+x awswatchmanupdate`. And it also has a crontab for a daily run at a different time:
 
 ```crontab
 0 03 * * * /home/ubuntu/awswatchmanupdate
@@ -148,14 +148,14 @@ You can of course test these by running them, e.g.
 
 ```bash
  ./awswatchmanupdateaws
- cat /var/log/nukeeper/awswatchmanupdateaws.log
+ cat /var/log/nukeeper/nukeeper.log
 ```
 
 I also do the "self-maintenance" on NuKeeper like this:
 
 ```bash
 #!/bin/bash
-/home/ubuntu/.dotnet/tools/nukeeper repo https://github.com/NuKeeperDotNet/NuKeeper.git mygithubtoken --logfile /var/log/nukeeper/nukeeperupdate.log
+/home/ubuntu/.dotnet/tools/nukeeper repo https://github.com/NuKeeperDotNet/NuKeeper.git mygithubtoken --logfile /var/log/nukeeper/nukeeper.log
 ```
 
-Still to do: I should look into running `logrotate` daily to manage that log file.
+And more along scheduled jobs these lines.
