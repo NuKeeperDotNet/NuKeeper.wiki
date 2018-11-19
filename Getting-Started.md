@@ -180,6 +180,7 @@ nukeeper repo https://github.com/myorg/myrepo token
 ```bat
 nukeeper repo https://dev.azure.com/{org}/{project}/_git/{repo}/ token
 ```
+The minimum scope of access associated for the token to make NuKeeper work is "Code (Read & write)".
 
 ### With Arguments
 
