@@ -49,7 +49,7 @@ This process can take several minutes, and you will have to confirm with `Y` a f
 
 ```bash
 # install necessary dependencies
-sudo apt-get install libcurl3
+sudo apt-get install libcurl4
 sudo apt-get install logrotate
 
 # necessary global git config
