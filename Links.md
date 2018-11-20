@@ -5,7 +5,7 @@
 * [Greenkeeper](https://greenkeeper.io/) is well-known for NPM package management in the node ecosystem. [npm-outdated](https://docs.npmjs.com/cli/outdated) is also used.
 * [Dependabot](https://dependabot.com/) is a commercial service that supports many platforms, including .NET Core.
 * [Renovate](https://renovatebot.com/) is another commercial multiplatform update automation tool that supports .NET Core.
-* [dotnet-outdated](https://github.com/jerriep/dotnet-outdated) is a global tool to find outdated packages in .NET Core code. It can alos perform updates.
+* [dotnet-outdated](https://github.com/jerriep/dotnet-outdated) is a global tool to find outdated packages in .NET Core code. It can also perform updates.
 
 ### Using NuKeeper
 
