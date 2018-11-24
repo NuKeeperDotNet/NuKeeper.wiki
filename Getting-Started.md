@@ -48,6 +48,7 @@ Found 2 package updates
 Microsoft.Extensions.Configuration.Json to 2.1.0 from 2.0.2 in 1 place since 13 days ago.
 Swashbuckle.AspNetCore to 2.5.0 from 2.4.0 in 1 place since 6 days ago.
 ```
+
 You can inspect a different folder:
 
 ```bat
@@ -106,7 +107,9 @@ The patterns are regular expressions. This is not a regular expression tutorial,
 
 * By default, it is substring match. e.g. `--include NLog` will include all package names that contain the text `NLog`.
 * You can [anchor](https://docs.microsoft.com/en-us/dotnet/standard/base-types/anchors-in-regular-expressions) the match with `^` at the start or `$` at the end to ensure that the package name starts and/or ends with the specified text. Using both start and end anchors means that it must be an exact match for the whole package name. e.g. `i=^NLog$` will include only the package `NLog`.
-* You can use `|` as an "or" to match one of several things. However since on the command line the `|` has special meaning to pipe command output, you have to escape it as `^|`. e.g.  exclude updates to framework packages: `--exclude (Microsoft^|System^|NETStandard^|AspNet)`
+* You can use `|` as an "or" to match one of several things. However since on the command line the `|` has special meaning to pipe command output, you have to escape it.
+  * On the command line on windows you escape the `|`  as `^|`. e.g.  to exclude updates to framework packages: `--exclude (Microsoft^|System^|AspNet)`.
+  * In the bash shell on linux, you instead escape by wrapping the whole argument in single quotes, e.g.   `--exclude '(Microsoft|System|AspNet)'`.
 
 ### Restricting updates
 
