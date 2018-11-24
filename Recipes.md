@@ -4,6 +4,10 @@
 
 The other pages give examples of running NuKeeper on your command line. But Nukeeper is most useful as _automation_ that can make pull requests or calculate metrics unattended. Here are examples.
 
+## NuKeeper in Azure Devops
+
+The [Azure Devops extension for runing Nukeeper is here](https://marketplace.visualstudio.com/items?itemName=nukeeper.nukeeper), with [source here](https://github.com/NuKeeperDotNet/NuKeeper-AzureDevops-extension).
+
 ## NuKeeper in a docker container
 
 [Our docker image is here](https://hub.docker.com/r/nukeeper/nukeeper/). It is based on [this dockerfile](https://github.com/NuKeeperDotNet/NuKeeper/blob/master/Docker/Dockerfile).
