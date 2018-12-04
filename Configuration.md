@@ -192,7 +192,7 @@ In both cases, the default destination is `Console`, unless a file name is given
 
 ## Options stored in file
 
-Some options can be stored in a file, in order to make the commandline shorter or re-use values across runs. If a file is found in the current folder with name `nukeeper.settings.json` then the following settings can be read from file: `Age`, `Api`, `Consolidate`, `Include`, `Exclude`, `Verbosity`, `Change`, `IncludeRepos`, `ExcludeRepos`, `Label`, `LogFile`, `OutputFormat`, `OutputDestination`, `OutputFileName`,  `MaxPr`, `MaxRepo`. Keys in the file are not case sensitive. The value for `Label` should be an array of strings, and other values are either number, bool or string as appropriate.
+Some options can be stored in a file, in order to make the commandline shorter or re-use values across runs. If a file is found in the current folder with name `nukeeper.settings.json` then the following settings can be read from file: `Age`, `Api`, `Consolidate`, `Include`, `Exclude`, `ForkMode`, `Verbosity`, `Change`, `IncludeRepos`, `ExcludeRepos`, `Label`, `LogFile`, `OutputFormat`, `OutputDestination`, `OutputFileName`,  `MaxPr`, `MaxRepo`. Keys in the file are not case sensitive. The value for `Label` should be an array of strings, and other values are either number, bool or string as appropriate.
 
 When a value is present on both commandline and file, command-line values will take precedence over the file values, i.e. the fallback sequence is the first command-line value, then file, then the default.
 
