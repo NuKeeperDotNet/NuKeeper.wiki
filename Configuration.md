@@ -116,7 +116,6 @@ Tokens can be provided on the command line or via the following Environment Vari
 | fork             | f         | `repo`, `org`, `global`   | PreferFork              |
 | label            | l         | `repo`, `org`, `global`   | 'nukeeper'              |
 | maxpr            | p         | `repo`, `org`, `global`   | 3                       |
-| report           | r         | `repo`, `org`, `global`   | Off                     |
 | consolidate      | co        | `repo`, `org`, `global`   | false                   |
 |                  |           |                           |                         |
 | maxrepo          | x         | `org`, `global`           | 10                      |
@@ -154,7 +153,6 @@ Examples: `0` = zero, `12h` = 12 hours, `3d` = 3 days, `2w` = two weeks.
 * *label* Label to apply to GitHub pull requests. Can be specified multiple times.
 * *maxpr* The maximum number of pull requests to raise on any repository. Used in Repository, Organisation and Global modes.
 * *maxrepo* The maximum number of repositories to change. Used in Organisation and Global mode.
-* *report* Values are `Off`, `On`, `ReportOnly`. This setting controls if a CSV report file of possible updates is generated. The default value `Off` means that no report is generated. `On` will generate it and then proceed with the run, `ReportOnly` is used to generate the report and then exit without making any PRs.
 * *consolidate* Consolidate updates into a single pull request, instead of the default of 1 pull request per package.
 
 * *maxupdate* The default value is 1. When changed, multiple updates can be applied in a single `update` run. If multiple applicable updates are found, up to this number will be applied.
