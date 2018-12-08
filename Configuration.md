@@ -99,6 +99,7 @@ Tokens can be provided on the command line or via the following Environment Vari
 | help             | h         | _all_                     |                         |
 | age              | a         | _all_                     | 7d                      |
 | change           | c         | _all_                     | Major                   |
+| useprerelease    | up        | _all_                     | FromPrerelease          |
 | exclude          | e         | _all_                     | _null_                  |
 | include          | i         | _all_                     | _null_                  |
 | source           | s         | _all_                     |[NuGet.org public api url](https://api.nuget.org/v3/index.json)|
@@ -131,6 +132,8 @@ Examples: `0` = zero, `12h` = 12 hours, `3d` = 3 days, `2w` = two weeks.
 * *change* The greatest level of update that is allowed to packages, based on the version number difference. Values are:  `Major`, `Minor`, `Patch`.
  See [Semver](http://semver.org/) for what these mean.
  The default value `Major` will allow updates to the overall latest version even if it means accepting a new major version.
+
+* *UsePrerelease* Should NuKeeer suggest updates to a pre-release (beta) package version. Values are `Always`, `Never`, `FromPrerelease`. The default is `FromPrerelease`, meaning that only a package that is currently used at a pre-release version will be updated to a later pre-release version.
 
   For example, if you are currently using package `Foo` at version `1.2.3` and these new versions are available: `1.2.4` - a patch version change, `1.3.0` - a minor version change and `2.0.0` - a new major version.
   * If the allowed version change is `Major` (the default) you will get an update to the overall latest version, i.e. `2.0.0`.
