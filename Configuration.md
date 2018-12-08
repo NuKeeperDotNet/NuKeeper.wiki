@@ -90,6 +90,8 @@ Tokens can be provided on the command line or via the following Environment Vari
 | NuKeeper_github_token            | Required for GitHub operations       | repo    |[GitHub](https://help.github.com/articles/creating-a-personal-access-token-for-the-command-line/)|
 | NuKeeper_azure_devops_token      | Required for Azure DevOps operations | code    |[Azure DevOps](https://docs.microsoft.com/en-us/azure/devops/organizations/accounts/use-personal-access-tokens-to-authenticate?view=vsts)|
 
+The environment variables `tmp` and `temp` will control where NuKeeper creates temporary files  [as per this document](https://docs.microsoft.com/en-us/dotnet/api/system.io.path.gettemppath?view=netstandard-2.0), when checking out git repos. You can use this to set a shorter temprary folder path if need be.
+
  If you have just created the environment variables, remember to restart your terminal and IDE before proceeding.
 
 ## Options
@@ -193,7 +195,7 @@ In both cases, the default destination is `Console`, unless a file name is given
 
 ## Options stored in file
 
-Some options can be stored in a file, in order to make the commandline shorter or re-use values across runs. If a file is found in the current folder with name `nukeeper.settings.json` then the following settings can be read from file: `Age`, `Api`, `Consolidate`, `Include`, `Exclude`, `ForkMode`, `Verbosity`, `Change`, `IncludeRepos`, `ExcludeRepos`, `Label`, `LogFile`, `OutputFormat`, `OutputDestination`, `OutputFileName`,  `MaxPr`, `MaxRepo`. Keys in the file are not case sensitive. The value for `Label` should be an array of strings, and other values are either number, bool or string as appropriate.
+Some options can be stored in a file, in order to make the commandline shorter or re-use values across runs. If a file is found in the current folder with name `nukeeper.settings.json` then the following settings can be read from file: `Age`, `Api`, `Change`, `Consolidate`, `Exclude`, `ForkMode`, `Include`,  `Verbosity`, `IncludeRepos`, `ExcludeRepos`, `Label`, `LogFile`, `OutputFormat`, `OutputDestination`, `OutputFileName`,  `MaxPr`, `MaxRepo`, `UsePrerelease`. Keys in the file are not case sensitive. The value for `Label` should be an array of strings, and other values are either number, bool or string as appropriate.
 
 When a value is present on both commandline and file, command-line values will take precedence over the file values, i.e. the fallback sequence is the first command-line value, then file, then the default.
 
@@ -203,7 +205,7 @@ e.g.
 {
   "age": "8d",
   "api": "https://github.contoso.com/api/v3",
-  "onsolidate": true,
+  "consolidate": true,
   "exclude": "^Microsoft.AspNetCore",
   "label": [ "automated", "nukeeper" ],
   "maxPr": 10,
