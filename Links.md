@@ -2,6 +2,7 @@
 
 ### Other tools similar to NuKeeper
 
+* The dotnet sdk commandline tools support package inspecttion. As of the end of 2018, you can run [`dotnet list package --outdated`](https://github.com/NuGet/Home/wiki/dotnet-list-package). 
 * [Greenkeeper](https://greenkeeper.io/) is well-known for NPM package management in the node ecosystem. [npm-outdated](https://docs.npmjs.com/cli/outdated) is also used.
 * [Dependabot](https://dependabot.com/) is a commercial service that supports many platforms, including .NET Core.
 * [Renovate](https://renovatebot.com/) is another commercial multiplatform update automation tool that supports .NET Core.
