@@ -51,6 +51,13 @@ The repository command is used to perform version checks and generate pull reque
 nukeeper repo <RepoUri> <Token>
 ```
 
+Or at the local repository if it's a **AzureDevops or VSTS repository**:
+
+```bat
+nukeeper repo . <Token>
+nukeeper repo C:/repos/myrepo <Token>
+```
+
 The repository Uri and the token are command-specific required parameters.
 
 The repository does not need to be already present on the machine. It will be fetched over git.
