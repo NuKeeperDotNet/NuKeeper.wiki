@@ -127,6 +127,7 @@ The environment variables `tmp` and `temp` will control where NuKeeper creates t
 | label            | l         | `repo`, `org`, `global`   | 'nukeeper'              |
 | maxpr            | p         | `repo`, `org`, `global`   | 3                       |
 | consolidate      | co        | `repo`, `org`, `global`   | false                   |
+| platform         | t         | `repo`, `org`, `global`   | _null_                  |
 |                  |           |                           |                         |
 | maxrepo          | x         | `org`, `global`           | 10                      |
 | maxupdate        | m         | `update`                  | 1                       |
@@ -166,6 +167,7 @@ Examples: `0` = zero, `12h` = 12 hours, `3d` = 3 days, `2w` = two weeks.
 * *maxpr* The maximum number of pull requests to raise on any repository. Used in Repository, Organisation and Global modes.
 * *maxrepo* The maximum number of repositories to change. Used in Organisation and Global mode.
 * *consolidate* Consolidate updates into a single pull request, instead of the default of 1 pull request per package.
+* *platform* One of `GitHub`, `AzureDevOps`, `Bitbucket`, `BitbucketLocal`. Determines which kind of source control api will be used. This is typicaly infered from the api url structure, but since this does not always work, it can be specified here if neccessary.
 
 * *maxupdate* The default value is 1. When changed, multiple updates can be applied in a single `update` run. If multiple applicable updates are found, up to this number will be applied.
 * *includerepos* A regex to filter repositories by name. Only consider repositories where the name matches this regex pattern. Used in Organisation and Global mode.
@@ -202,7 +204,7 @@ In both cases, the default destination is `Console`, unless a file name is given
 
 ## Options stored in file
 
-Some options can be stored in a file, in order to make the commandline shorter or re-use values across runs. If a file is found in the current folder with name `nukeeper.settings.json` then the following settings can be read from file: `Age`, `Api`, `Change`, `Consolidate`, `Exclude`, `ForkMode`, `Include`,  `Verbosity`, `IncludeRepos`, `ExcludeRepos`, `Label`, `LogFile`, `OutputFormat`, `OutputDestination`, `OutputFileName`,  `MaxPr`, `MaxRepo`, `UsePrerelease`. Keys in the file are not case sensitive. The value for `Label` should be an array of strings, and other values are either number, bool or string as appropriate.
+Some options can be stored in a file, in order to make the commandline shorter or re-use values across runs. If a file is found in the current folder with name `nukeeper.settings.json` then the following settings can be read from file: `Age`, `Api`, `Change`, `Consolidate`, `Exclude`, `ForkMode`, `Include`,  `Verbosity`, `IncludeRepos`, `ExcludeRepos`, `Label`, `LogFile`, `OutputFormat`, `OutputDestination`, `OutputFileName`,  `MaxPr`, `MaxRepo`, `Platform`,`UsePrerelease`. Keys in the file are not case sensitive. The value for `Label` should be an array of strings, and other values are either number, bool or string as appropriate.
 
 When a value is present on both commandline and file, command-line values will take precedence over the file values, i.e. the fallback sequence is the first command-line value, then file, then the default.
 
