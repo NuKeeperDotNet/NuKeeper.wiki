@@ -4,7 +4,7 @@ Getting Started With NuKeeper. A guide focused on examples, from simple on upwar
 
 # Getting NuKeeper
 
-You will first need [.NET Core 2.1 installed](https://www.microsoft.com/net).
+You will first need [.NET Core 2.1 or later installed](https://www.microsoft.com/net).
 
 NuKeeper [can be found on NuGet as a global tool](https://www.nuget.org/packages/NuKeeper/). The [source is on GitHub](https://github.com/NuKeeperDotNet/NuKeeper).
 
