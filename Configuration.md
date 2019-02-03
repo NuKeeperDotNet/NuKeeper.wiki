@@ -8,7 +8,9 @@ Command must be one of `inspect`, `update`, `repo`, `org`, `global`.  if no comm
 
 Command arguments are specific to each command, and are documented there.  
 
-Options are e.g. either of the form `--option value` or `-o value` - they have a short name used with a single dash, and an equivalent a long name used with a double dash. A value is supplied after a space. E.g. `-a 7d` and `--age 7d` both set the `age` option to the value `7d`. Not every option applies to every command. Options typically do not need to be supplied in every run, they have sensible defaults.
+Options are either of the form e.g. `--option value` or `-o value` - they have a long name used with a double dash, and might have an equivalent  short name used with a single dash.  The short name is always a single character, and due to this limitation only some options have a short name.
+
+A value is supplied after a space. E.g. `-a 7d` and `--age 7d` both set the `age` option to the value `7d`. Not every option applies to every command. Options typically do not need to be supplied in every run, they have sensible defaults.
 
 ## Inspect command
 
@@ -108,31 +110,31 @@ The environment variables `tmp` and `temp` will control where NuKeeper creates t
 | help             | h         | _all_                     |                         |
 | age              | a         | _all_                     | 7d                      |
 | change           | c         | _all_                     | Major                   |
-| useprerelease    | up        | _all_                     | FromPrerelease          |
+| useprerelease    |           | _all_                     | FromPrerelease          |
 | exclude          | e         | _all_                     | _null_                  |
 | include          | i         | _all_                     | _null_                  |
 | source           | s         | _all_                     |[NuGet.org public api url](https://api.nuget.org/v3/index.json)|
 |                  |           |                           |                         |
 | verbosity        | v         | _all_                     | Normal                  |
-| logdestination   | ld        | _all_                     | Console                 |
-| logfile          | lf        | _all_                     | 'nukeeper.log'          |
-| ouputformat      | om        | _all_                     | Text                    |
-| ouputdestination | od        | _all_                     | Console                 |
-| ouputfile        | of        | _all_                     | 'nukeeper.out'          |
+| logdestination   |           | _all_                     | Console                 |
+| logfile          |           | _all_                     | 'nukeeper.log'          |
+| ouputformat      |           | _all_                     | Text                    |
+| ouputdestination |           | _all_                     | Console                 |
+| ouputfile        |           | _all_                     | 'nukeeper.out'          |
 |                  |           |                           |                         |
 | api              | g         | `org`, `global`           |[GitHub.com public API Uri](https://api.github.com/)|
 | api              | g         | `repo`                    | Depends on repository Uri|
 | fork             | f         | `repo`, `org`, `global`   | PreferFork (Github) <br/> SingleRepository (AzureDevOps) |
 | fork             | f         | `repo`, `org`, `global`   | PreferFork              |
 | label            | l         | `repo`, `org`, `global`   | 'nukeeper'              |
-| maxpr            | p         | `repo`, `org`, `global`   | 3                       |
-| consolidate      | co        | `repo`, `org`, `global`   | false                   |
-| platform         | t         | `repo`, `org`, `global`   | _null_                  |
+| maxpackageupdates| p         | `repo`, `org`, `global`   | 3                       |
+| consolidate      | n         | `repo`, `org`, `global`   | false                   |
+| platform         |           | `repo`, `org`, `global`   | _null_                  |
 |                  |           |                           |                         |
-| maxrepo          | x         | `org`, `global`           | 10                      |
-| maxupdate        | m         | `update`                  | 1                       |
-| includerepos     | ir        | `org`, `global`           | _null_                  |
-| excluderepos     | er        | `org`, `global`           | _null_                  |
+| maxrepo          |           | `org`, `global`           | 10                      |
+| maxupdate        |           | `update`                  | 1                       |
+| includerepos     |           | `org`, `global`           | _null_                  |
+| excluderepos     |           | `org`, `global`           | _null_                  |
 
 * *age* The minimum package age. In order to not consume packages immediately after they are released, exclude updates that do not meet a minimum age.  The default is 7 days. This age is the duration between the published date of the selected package update and now.
  A value can be expressed in command options as an integer and a unit suffix,
@@ -164,9 +166,9 @@ Examples: `0` = zero, `12h` = 12 hours, `3d` = 3 days, `2w` = two weeks.
 * *api* This is the api endpoint for the instance you're targeting. If you are using an internal server and not a public one, you must set it to the api url for your server. The value will be e.g. `https://github.mycompany.com/api/v3`.
 * *fork* Values are `PreferFork`, `PreferSingleRepository` and `SingleRepositoryOnly`. Prefer to make branches on a fork of the target repository, or on that repository itself. See the section "Branches, forks and pull requests" below.
 * *label* Label to apply to GitHub pull requests. Can be specified multiple times.
-* *maxpr* The maximum number of pull requests to raise on any repository. Used in Repository, Organisation and Global modes.
+* *maxpackageupdates* The maximum number of package updates to apply on any repository. Used in Repository, Organisation and Global modes. If the `--consolidate` flag is used, these wll be consolidated into one Pull Request. If not, then there will be one Pull Request per update applied.  
 * *maxrepo* The maximum number of repositories to change. Used in Organisation and Global mode.
-* *consolidate* Consolidate updates into a single pull request, instead of the default of 1 pull request per package.
+* *consolidate* Consolidate updates into a single pull request, instead of the default of 1 pull request per package update applied.
 * *platform* One of `GitHub`, `AzureDevOps`, `Bitbucket`, `BitbucketLocal`. Determines which kind of source control api will be used. This is typicaly infered from the api url structure, but since this does not always work, it can be specified here if neccessary.
 
 * *maxupdate* The default value is 1. When changed, multiple updates can be applied in a single `update` run. If multiple applicable updates are found, up to this number will be applied.
