@@ -10,7 +10,7 @@ Command arguments are specific to each command, and are documented there.
 
 Options are either of the form e.g. `--option value` or `-o value` - they have a long name used with a double dash, and might have an equivalent  short name used with a single dash.  The short name is always a single character, and due to this limitation only some options have a short name.
 
-A value is supplied after a space. E.g. `-a 7d` and `--age 7d` both set the `age` option to the value `7d`. Not every option applies to every command. Options typically do not need to be supplied in every run, they have sensible defaults.
+A value is supplied after a space (or [other formats that that library supports](https://natemcmaster.github.io/CommandLineUtils/docs/options.html?tabs=using-attributes)). E.g. `-a 7d` and `--age 7d` both set the `age` option to the value `7d`. Not every option applies to every command. Options typically do not need to be supplied in every run, they have sensible defaults.
 
 ## Inspect command
 
