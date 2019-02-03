@@ -61,11 +61,11 @@ NuKeeper supports raising pull requests against several different public and int
 
 ### Betas
 
-When the package version used is a prerelease (AKA a beta), later betas or release versions will be found and applied. When the package version used is _not_ a beta, they will not.
+By default, when the package version used is a prerelease (AKA a beta), later betas or release versions will be found and applied. When the package version used is _not_ a beta, they will not. This behaviour can be controlled with the `--useprerelease` option.
 
 ### Package tools required
 
-You will need the command line version of `dotnet` installed. NuKeeper can run on all platforms where `dotnet` runs, including Windows, linux and MacOS. Inspection should work on all of these platforms.
+You will need the command line version of `dotnet` 2.1 or later installed. NuKeeper can run on all platforms where `dotnet` runs, including Windows, linux and MacOS. Inspection should work on all of these platforms.
 
 However not all update cases work on all platforms. In short: You can update windows-only code on windows, and update cross-platform code on any platform.  
 
