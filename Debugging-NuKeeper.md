@@ -21,6 +21,8 @@ With `dotnet run inspect -v d`, you are running `dotnet` and it gets first look 
 
 The answer is to insert `--` as a separator before the options that must go to the program that `dotnet` is runnng. Often we start commandlines with `dotnet run --` just to be clear, rather than thinking about if `dotnet` will consume a particular option or not.
 
+This works for any options. e.g. `dotnet run --help` will give you help about `dotnet run`, and `dotnet run -- --help` will run the NuKeeper code and produce help output from it.
+
 [See the `dotnet run` documentation for more](https://docs.microsoft.com/en-us/dotnet/core/tools/dotnet-run).
 
 ## IDE debugging
