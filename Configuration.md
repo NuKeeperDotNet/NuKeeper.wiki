@@ -127,12 +127,11 @@ The environment variables `tmp` and `temp` will control where NuKeeper creates t
 | fork             | f         | `repo`, `org`, `global`   | PreferFork (Github) <br/> SingleRepository (AzureDevOps) |
 | fork             | f         | `repo`, `org`, `global`   | PreferFork              |
 | label            | l         | `repo`, `org`, `global`   | 'nukeeper'              |
-| maxpackageupdates| p         | `repo`, `org`, `global`   | 3                       |
+| maxpackageupdates| m         | `repo`, `org`, `global`, `update`| 3, or 1 when the command is `update` |
 | consolidate      | n         | `repo`, `org`, `global`   | false                   |
 | platform         |           | `repo`, `org`, `global`   | _null_                  |
 |                  |           |                           |                         |
 | maxrepo          |           | `org`, `global`           | 10                      |
-| maxupdate        |           | `update`                  | 1                       |
 | includerepos     |           | `org`, `global`           | _null_                  |
 | excluderepos     |           | `org`, `global`           | _null_                  |
 
@@ -166,12 +165,11 @@ Examples: `0` = zero, `12h` = 12 hours, `3d` = 3 days, `2w` = two weeks.
 * *api* This is the api endpoint for the instance you're targeting. If you are using an internal server and not a public one, you must set it to the api url for your server. The value will be e.g. `https://github.mycompany.com/api/v3`.
 * *fork* Values are `PreferFork`, `PreferSingleRepository` and `SingleRepositoryOnly`. Prefer to make branches on a fork of the target repository, or on that repository itself. See the section "Branches, forks and pull requests" below.
 * *label* Label to apply to GitHub pull requests. Can be specified multiple times.
-* *maxpackageupdates* The maximum number of package updates to apply on any repository. Used in Repository, Organisation and Global modes. If the `--consolidate` flag is used, these wll be consolidated into one Pull Request. If not, then there will be one Pull Request per update applied.  
+* *maxpackageupdates* The maximum number of package updates to apply. In `repo`,`org` and `global` commands, this limits the number of updates per repository. If the `--consolidate` flag is used, these wll be consolidated into one Pull Request. If not, then there will be one Pull Request per update applied. In the `update` command, The default value is 1. When changed, multiple updates can be applied in a single `update` run, up to this number.
 * *maxrepo* The maximum number of repositories to change. Used in Organisation and Global mode.
 * *consolidate* Consolidate updates into a single pull request, instead of the default of 1 pull request per package update applied.
 * *platform* One of `GitHub`, `AzureDevOps`, `Bitbucket`, `BitbucketLocal`. Determines which kind of source control api will be used. This is typicaly infered from the api url structure, but since this does not always work, it can be specified here if neccessary.
 
-* *maxupdate* The default value is 1. When changed, multiple updates can be applied in a single `update` run. If multiple applicable updates are found, up to this number will be applied.
 * *includerepos* A regex to filter repositories by name. Only consider repositories where the name matches this regex pattern. Used in Organisation and Global mode.
 * *excluderepos* A regex to filter repositories by name. Do not consider repositories where the name matches this regex pattern. Used in Organisation and Global mode.
 
@@ -206,7 +204,7 @@ In both cases, the default destination is `Console`, unless a file name is given
 
 ## Options stored in file
 
-Some options can be stored in a file, in order to make the commandline shorter or re-use values across runs. If a file is found in the current folder with name `nukeeper.settings.json` then the following settings can be read from file: `Age`, `Api`, `Change`, `Consolidate`, `Exclude`, `ForkMode`, `Include`,  `Verbosity`, `IncludeRepos`, `ExcludeRepos`, `Label`, `LogFile`, `OutputFormat`, `OutputDestination`, `OutputFileName`,  `MaxPr`, `MaxRepo`, `Platform`,`UsePrerelease`. Keys in the file are not case sensitive. The value for `Label` should be an array of strings, and other values are either number, bool or string as appropriate.
+Some options can be stored in a file, in order to make the commandline shorter or re-use values across runs. If a file is found in the current folder with name `nukeeper.settings.json` then the following settings can be read from file: `Age`, `Api`, `Change`, `Consolidate`, `Exclude`, `ForkMode`, `Include`,  `Verbosity`, `IncludeRepos`, `ExcludeRepos`, `Label`, `LogFile`, `OutputFormat`, `OutputDestination`, `OutputFileName`,  `MaxPackageUpdates`, `MaxRepo`, `Platform`,`UsePrerelease`. Keys in the file are not case sensitive. The value for `Label` should be an array of strings, and other values are either number, bool or string as appropriate.
 
 When a value is present on both commandline and file, command-line values will take precedence over the file values, i.e. the fallback sequence is the first command-line value, then file, then the default.
 
@@ -219,7 +217,7 @@ e.g.
   "consolidate": true,
   "exclude": "^Microsoft.AspNetCore",
   "label": [ "automated", "nukeeper" ],
-  "maxPr": 10,
+  "MaxPackageUpdates": 10,
   "outputFormat": "Metrics"
 }
 ```
