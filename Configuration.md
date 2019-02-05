@@ -127,7 +127,7 @@ The environment variables `tmp` and `temp` will control where NuKeeper creates t
 | fork             | f         | `repo`, `org`, `global`   | PreferFork (Github) <br/> SingleRepository (AzureDevOps) |
 | fork             | f         | `repo`, `org`, `global`   | PreferFork              |
 | label            | l         | `repo`, `org`, `global`   | 'nukeeper'              |
-| maxpackageupdates| m         | `repo`, `org`, `global`, `update`| 3, or 1 when the command is `update` |
+| maxpackageupdates| m         | `repo`, `org`, `global`, `update`| 3, or when the command is `update`, 1 |
 | consolidate      | n         | `repo`, `org`, `global`   | false                   |
 | platform         |           | `repo`, `org`, `global`   | _null_                  |
 |                  |           |                           |                         |
