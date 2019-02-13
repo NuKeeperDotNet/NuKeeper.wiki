@@ -160,7 +160,7 @@ Examples: `0` = zero, `12h` = 12 hours, `3d` = 3 days, `2w` = two weeks.
 * *logfile* when set, log data will be appended to the named file instead of going to console.
 * *outputformat*. Format for output. One of: `None`, `Text`, `Csv`, `Metrics`,`Libyears`. Default is `Text`.
 * *outputdestination*: Where output is sent: One of: `Console`, `File`, `Off`. Default is `Console`.
-* *outputfilename* : Name of file to send output to. Used when output destination is `File`. default is `nukeeper.out`.
+* *outputfile* : Name of file to send output to. Used when output destination is `File`. default is `nukeeper.out`.
 
 * *api* This is the api endpoint for the instance you're targeting. If you are using an internal server and not a public one, you must set it to the api url for your server. The value will be e.g. `https://github.mycompany.com/api/v3`.
 * *fork* Values are `PreferFork`, `PreferSingleRepository` and `SingleRepositoryOnly`. Prefer to make branches on a fork of the target repository, or on that repository itself. See the section "Branches, forks and pull requests" below.
