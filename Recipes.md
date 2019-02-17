@@ -125,7 +125,7 @@ e.g. I make a file called `awswatchmanupdateaws`, to check the `AwsWatchman` pro
 
 ```bash
 #!/bin/bash
-/home/ubuntu/.dotnet/tools/nukeeper repo https://github.com/justeat/AwsWatchman mygithubtoken --maxpr 30 --include ^AWSSDK. --consolidate --logfile /var/log/nukeeper/nukeeper.log
+/home/ubuntu/.dotnet/tools/nukeeper repo https://github.com/justeat/AwsWatchman mygithubtoken --include ^AWSSDK. --maxpackageupdates 100 --consolidate --logfile /var/log/nukeeper/nukeeper.log
 ```
 
 The batch file is marked executable with `chmod ugo+x awswatchmanupdateaws`.
