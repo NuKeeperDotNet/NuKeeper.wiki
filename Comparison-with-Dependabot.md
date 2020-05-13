@@ -15,6 +15,7 @@ NuKeeper was created when no automated tool existed for .NET. We wrote a tool we
 * You need to filter and update packages by name
 * You need to update .NET Framework ("Classic") projects
 * You still use [`packages.config`](https://github.com/dependabot/dependabot-core/issues/1422)
+* You want to inspect inspect .NET code for outdated packages, to list them or gather report or metrics, but not take automated action.
 
 # Key differences
 
